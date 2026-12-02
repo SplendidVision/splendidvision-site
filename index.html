@@ -142,6 +142,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       <a class="wordmark" href="#top">Splendidvision</a>
       <div class="navlinks">
         <a href="#signals">Signals</a>
+        <a href="audit.html">Audit</a>
         <a href="#how">How it works</a>
         <a href="#follow">Follow</a>
       </div>
@@ -150,8 +151,9 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       <h1>Strength and weakness, flagged every hour.</h1>
       <p class="lede">Splendidvision's proprietary system scans more than 500 US stocks and ETFs for prices entering areas of strength and weakness, the zones that tend to drive what price does next, then posts what it finds.</p>
       <div class="actions">
-        <a class="btn primary" data-x href="https://x.com/splendid_vision" target="_blank" rel="noopener noreferrer">Follow @splendid_vision on X</a>
+        <a class="btn primary" data-x href="https://x.com/SpIendidVision" target="_blank" rel="noopener noreferrer">Follow @SpIendidVision on X</a>
         <a class="btn ghost" href="#signals">See the latest signals</a>
+        <a class="btn ghost" href="audit.html">Performance audit</a>
       </div>
       <dl class="facts">
         <div><dt>Charts</dt><dd>Hourly, daily, weekly, monthly</dd></div>
@@ -181,8 +183,8 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         </tbody>
       </table>
     </div>
-    <noscript><p class="legend">The signals table needs JavaScript. Follow <a href="https://x.com/splendid_vision">@splendid_vision on X</a> for updates.</p></noscript>
-    <p class="legend"><strong>Direction</strong> is the side the system is watching for. <strong>Downside</strong> means price has entered an area of strength and a pullback is the setup. <strong>Upside</strong> means price has entered an area of weakness and a bounce is the setup. <strong>Chart</strong> is the bar size the signal was measured on. Signals carry no price targets.</p>
+    <noscript><p class="legend">The signals table needs JavaScript. Follow <a href="https://x.com/SpIendidVision">@SpIendidVision on X</a> for updates.</p></noscript>
+    <p class="legend"><strong>Direction</strong> is the side the system is watching for. <strong>Downside</strong> means price has entered an area of strength and a pullback is the setup. <strong>Upside</strong> means price has entered an area of weakness and a bounce is the setup. <strong>Chart</strong> is the bar size the signal was measured on. The table lists names and direction only, with no price levels. See how past calls have fared in the <a href="audit.html">performance audit</a>.</p>
   </section>
 
   <section class="wrap section" id="how" aria-labelledby="how-h" style="padding-top:0">
@@ -254,7 +256,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       <div class="card">
         <h3>X</h3>
         <p>The strongest hourly setups, posted as they appear. Names and direction only.</p>
-        <a class="btn primary" data-x href="https://x.com/splendid_vision" target="_blank" rel="noopener noreferrer">@splendid_vision</a>
+        <a class="btn primary" data-x href="https://x.com/SpIendidVision" target="_blank" rel="noopener noreferrer">@SpIendidVision</a>
       </div>
       <div class="card" id="discord-card" hidden>
         <h3>Discord</h3>
@@ -275,7 +277,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 
 <footer>
   <div class="wrap">
-    <span>&copy; 2026 Splendidvision</span>
+    <span>&copy; 2026 Splendidvision · <a href="audit.html">Performance audit</a></span>
     <span>No cookies. No tracking.</span>
   </div>
 </footer>
@@ -284,7 +286,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 (function () {
   // Settings you may want to change
   var CONFIG = {
-    X_URL: 'https://x.com/splendid_vision',
+    X_URL: 'https://x.com/SpIendidVision',
     DISCORD_URL: '',            // paste your Discord invite link here to show the Discord card
     SIGNALS_URL: 'signals.json',
     MAX_ROWS: 60
@@ -380,7 +382,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     rowsEl.textContent = '';
     var tr = document.createElement('tr');
     tr.className = 'empty';
-    var td = cell('td', '', 'The latest signals could not be loaded. Follow @splendid_vision on X for updates.');
+    var td = cell('td', '', 'The latest signals could not be loaded. Follow @SpIendidVision on X for updates.');
     td.colSpan = 4;
     tr.appendChild(td);
     rowsEl.appendChild(tr);

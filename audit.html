@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Performance audit · Splendidvision</title>
+<meta name="description" content="Every call Splendidvision's scan has posted, scored afterwards against real prices and updated after each trading day's close.">
+<meta name="theme-color" content="#05070d">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Performance audit · Splendidvision">
+<meta property="og:description" content="Every call the scan has posted, scored afterwards against real prices.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2305070d'/%3E%3Cpath d='M16 5l2.6 7.4L26 16l-7.4 2.6L16 27l-2.6-8.4L6 16l7.4-3.6z' fill='%23e5b76f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Same night-sky look as the home page. Chart-type colors are the validated dark-surface categorical set (blue, orange, aqua, yellow). */
+  --bg: #05070d;
+  --panel: #0b101d;
+  --line: #1c2539;
+  --ink: #e9edf7;
+  --muted: #9aa5bd;
+  --accent: #e5b76f;
+  --up: #6fd8a4;
+  --down: #f0907f;
+  --c-hourly: #338ced;
+  --c-daily: #e76624;
+  --c-weekly: #00a888;
+  --c-monthly: #d28e05;
+  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 1.0625rem; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.wrap { width: 100%; max-width: 1040px; margin-inline: auto; padding-inline: max(16px, 4vw); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 600; line-height: 1.15; text-wrap: balance; margin: 0; }
+h2 { font-size: clamp(1.6rem, 3.4vw, 2.1rem); }
+p { margin: 0; }
+
+/* Hero */
+.hero { position: relative; overflow: hidden; background: var(--bg); }
+#sky { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.hero-inner { position: relative; z-index: 1; padding-bottom: clamp(72px, 11vw, 120px); }
+.topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding-block: 22px; }
+.wordmark { color: var(--ink); text-decoration: none; font-weight: 700; font-size: 1rem; letter-spacing: 0.32em; text-transform: uppercase; }
+.navlinks { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 0.95rem; }
+.navlinks a { color: var(--muted); text-decoration: none; }
+.navlinks a:hover { color: var(--ink); }
+.navlinks a[aria-current="page"] { color: var(--ink); border-bottom: 1px solid var(--accent); }
+.hero-copy { padding-top: clamp(28px, 6vw, 60px); max-width: 720px; }
+.eyebrow { margin-bottom: 14px; color: var(--accent); font-size: 0.82rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; }
+.hero h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); letter-spacing: -0.01em; }
+.lede { margin-top: 20px; color: #cdd5e6; font-size: clamp(1.05rem, 2.2vw, 1.2rem); max-width: 60ch; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.btn { display: inline-flex; align-items: center; min-height: 46px; padding: 0 20px; border-radius: 999px; font-weight: 600; font-size: 1rem; text-decoration: none; border: 1px solid transparent; }
+.btn.primary { background: var(--accent); color: #1a1205; }
+.btn.primary:hover { background: #f0c887; }
+.btn.ghost { color: var(--ink); border-color: #3a4560; background: rgba(5, 7, 13, 0.45); }
+.btn.ghost:hover { border-color: var(--accent); }
+
+/* Sections */
+.section { padding-block: clamp(40px, 7vw, 72px); }
+.section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 24px; margin-bottom: 18px; }
+.meta { color: var(--muted); font-size: 0.95rem; font-variant-numeric: tabular-nums; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.chip { font: inherit; font-size: 0.92rem; color: var(--muted); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; min-height: 36px; cursor: pointer; font-variant-numeric: tabular-nums; }
+.chip:hover { color: var(--ink); border-color: #3a4560; }
+.chip[aria-pressed="true"] { color: #1a1205; background: var(--accent); border-color: var(--accent); font-weight: 600; }
+.view-note { color: var(--muted); font-size: 0.93rem; max-width: 80ch; margin-bottom: 18px; }
+.note { margin-bottom: 16px; padding: 12px 14px; border: 1px dashed #5b4a2a; border-radius: 8px; color: #e8d3a8; background: rgba(229, 183, 111, 0.07); font-size: 0.95rem; }
+
+.panel { padding: 18px 20px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); min-width: 0; }
+.panel h3 { font-family: var(--font-body); font-size: 0.9rem; font-weight: 600; color: var(--muted); letter-spacing: 0.02em; }
+.panel h3.big { font-family: var(--font-display); font-size: 1.15rem; color: var(--ink); letter-spacing: 0; }
+.panel .sub { margin-top: 2px; color: var(--muted); font-size: 0.85rem; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(205px, 1fr)); gap: 16px; }
+.num { font-variant-numeric: tabular-nums; }
+.pos { color: var(--up); }
+.neg { color: var(--down); }
+.hero-num { margin-top: 10px; font-size: 2.6rem; line-height: 1.1; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.kpi-sub { margin-top: 8px; color: #c3ccdf; font-size: 0.9rem; }
+.kpi-sub.dim { color: var(--muted); }
+.donut-row { display: flex; align-items: center; gap: 16px; margin-top: 12px; }
+.donut-row svg { flex: none; }
+.legend-col { display: grid; gap: 6px; font-size: 0.9rem; color: #c3ccdf; }
+.legend-col > div { white-space: nowrap; }
+.legend-col b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.sw { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 7px; vertical-align: 0; }
+.dim { color: var(--muted); }
+.vs { margin-top: 14px; display: grid; gap: 14px; }
+.vs-line { display: flex; justify-content: space-between; font-size: 0.92rem; color: #c3ccdf; }
+.vs-line b { font-variant-numeric: tabular-nums; }
+.track { margin-top: 6px; height: 9px; border-radius: 5px; background: #172036; overflow: hidden; }
+.fill { height: 100%; border-radius: 5px; }
+
+.stack { display: grid; gap: 16px; margin-top: 16px; }
+.grid2 { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.calls { list-style: none; margin: 10px 0 0; padding: 0; }
+.call { display: flex; align-items: center; gap: 12px; padding: 9px 0; border-top: 1px solid #141b2d; }
+.res { flex: none; width: 46px; text-align: center; padding: 3px 0; border-radius: 999px; font-size: 0.8rem; font-weight: 700; border: 1px solid transparent; }
+.res.hit { color: var(--up); background: rgba(111, 216, 164, 0.1); border-color: rgba(111, 216, 164, 0.35); }
+.res.miss { color: var(--down); background: rgba(240, 144, 127, 0.1); border-color: rgba(240, 144, 127, 0.35); }
+.call .who { flex: 1; min-width: 0; }
+.call .who b { letter-spacing: 0.04em; }
+.call .who span, .call .amt span { display: block; color: var(--muted); font-size: 0.82rem; line-height: 1.35; }
+.call .amt { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.call .amt b { font-size: 1rem; }
+
+.bars-scroll { margin-top: 12px; overflow-x: auto; padding-bottom: 4px; }
+.bars { position: relative; display: flex; gap: 2px; min-width: 100%; }
+.bcol { flex: 1 0 36px; min-width: 36px; }
+.bplot { position: relative; height: 230px; }
+.zero { position: absolute; left: 0; right: 0; height: 1px; background: #33405e; }
+.bar { position: absolute; left: 50%; width: min(44px, 64%); transform: translateX(-50%); min-height: 2px; }
+.blabel { position: absolute; left: -6px; right: -6px; text-align: center; font-size: 0.68rem; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bdate { margin-top: 6px; text-align: center; color: var(--muted); font-size: 0.75rem; white-space: nowrap; }
+.foot-line { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; color: var(--muted); font-size: 0.85rem; }
+details.tbl { margin-top: 10px; color: var(--muted); font-size: 0.85rem; }
+details.tbl summary { cursor: pointer; width: fit-content; }
+details.tbl table { margin-top: 8px; border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+details.tbl th, details.tbl td { text-align: left; padding: 4px 8px 4px 0; border-bottom: 1px solid #141b2d; font-weight: 400; }
+details.tbl th { color: var(--ink); font-weight: 600; }
+
+.rate-list { display: grid; gap: 14px; margin-top: 12px; }
+.rate-head { display: flex; justify-content: space-between; align-items: center; font-size: 0.95rem; }
+.rate-head b { font-variant-numeric: tabular-nums; }
+.rate-sub { margin-top: 4px; color: var(--muted); font-size: 0.82rem; font-variant-numeric: tabular-nums; }
+.rule { margin: 16px 0 12px; border: 0; border-top: 1px solid var(--line); }
+
+/* Method */
+.method { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.method li { padding: 18px 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+.method h3 { font-size: 1.15rem; margin-bottom: 6px; }
+.method p { color: #c3ccdf; font-size: 0.97rem; }
+
+/* Disclaimer and footer */
+.disclaimer { border-top: 1px solid var(--line); padding-block: 36px; }
+.disclaimer h2 { font-size: 1.15rem; margin-bottom: 10px; }
+.disclaimer p { color: var(--muted); font-size: 0.95rem; max-width: 84ch; }
+.disclaimer p + p { margin-top: 10px; }
+footer { border-top: 1px solid var(--line); padding-block: 26px 40px; color: var(--muted); font-size: 0.9rem; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+
+@media (max-width: 860px) { .grid2 { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { .hero-num { font-size: 2.2rem; } .panel { padding: 16px; } }
+</style>
+</head>
+<body>
+
+<header class="hero" id="top">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="wrap hero-inner">
+    <nav class="topbar" aria-label="Primary">
+      <a class="wordmark" href="index.html">Splendidvision</a>
+      <div class="navlinks">
+        <a href="index.html">&larr; Home</a>
+        <a href="index.html#signals">Signals</a>
+        <a href="audit.html" aria-current="page">Audit</a>
+      </div>
+    </nav>
+    <div class="hero-copy">
+      <p class="eyebrow">Performance audit</p>
+      <h1>Every call, scored in the open.</h1>
+      <p class="lede">Each call the scan posts is checked afterwards against real prices. Hits, misses and profit are counted the same way for every call, and this page is refreshed after the close of each trading day.</p>
+      <div class="actions">
+        <a class="btn primary" href="index.html">&larr; Back to home</a>
+        <a class="btn ghost" href="#method">How calls are scored</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="wrap section" id="results" aria-labelledby="results-h">
+    <div class="section-head">
+      <h2 id="results-h">Results</h2>
+      <p class="meta" id="meta" aria-live="polite">Loading the audit…</p>
+    </div>
+    <div class="chips" id="views" role="group" aria-label="Which calls to include" hidden></div>
+    <p class="view-note" id="view-note"></p>
+    <div class="note" id="error" hidden></div>
+    <noscript><p class="view-note">The audit needs JavaScript to draw its charts. Follow <a href="https://x.com/SpIendidVision">@SpIendidVision on X</a> for updates, or go back to the <a href="index.html">home page</a>.</p></noscript>
+
+    <div id="board" hidden>
+      <div class="kpis">
+        <div class="panel">
+          <h3>Profit on $100 calls</h3>
+          <div class="hero-num" id="k-profit"></div>
+          <p class="kpi-sub" id="k-profit-sub"></p>
+          <p class="kpi-sub dim">One $100 position per call, before costs.</p>
+        </div>
+        <div class="panel">
+          <h3>Hit rate</h3>
+          <div class="donut-row">
+            <svg width="104" height="104" viewBox="0 0 104 104" role="img" id="donut"></svg>
+            <div class="legend-col" id="donut-legend"></div>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>Average hit vs average miss</h3>
+          <div class="vs" id="vs"></div>
+        </div>
+        <div class="panel">
+          <h3>Average per call</h3>
+          <div class="hero-num" id="k-avg"></div>
+          <p class="kpi-sub" id="k-avg-sub"></p>
+        </div>
+      </div>
+
+      <div class="stack">
+        <div class="panel">
+          <h3 class="big">Daily results</h3>
+          <p class="sub" id="days-sub"></p>
+          <div class="bars-scroll"><div class="bars" id="bars" role="img" aria-label="Profit per scan day"></div></div>
+          <div class="foot-line"><span id="best"></span><span id="worst"></span></div>
+          <details class="tbl"><summary>View as a table</summary>
+            <table><thead><tr><th scope="col">Day</th><th scope="col">Calls scored</th><th scope="col">Profit per $100</th></tr></thead><tbody id="days-table"></tbody></table>
+          </details>
+        </div>
+        <div class="grid2">
+        <div class="panel">
+          <h3 class="big">Latest calls</h3>
+          <p class="sub" id="latest-sub">Most recently scored, newest first · per $100</p>
+          <ul class="calls" id="calls"></ul>
+        </div>
+        <div class="panel">
+          <h3 class="big">Hit rate by chart</h3>
+          <p class="sub">Scored calls · profit per $100</p>
+          <div class="rate-list" id="by-chart"></div>
+          <hr class="rule">
+          <h3>By direction</h3>
+          <div class="rate-list" id="by-dir"></div>
+        </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" id="method" aria-labelledby="method-h" style="padding-top:0">
+    <div class="section-head"><h2 id="method-h">How calls are scored</h2></div>
+    <ol class="method">
+      <li>
+        <h3>Recorded when posted</h3>
+        <p>Each call is logged with its ticker, direction, chart and the price at the time of the scan, before anyone can know how it turns out.</p>
+      </li>
+      <li>
+        <h3>Scored against real prices</h3>
+        <p>A call is a hit when price reaches the level the system projected for it before the call's deadline, judged on one-minute prices. Deadlines are a little over an hour for hourly calls, the next trading day for daily, the following Friday for weekly, and the end of the next month for monthly.</p>
+      </li>
+      <li>
+        <h3>Misses are closed, not hidden</h3>
+        <p>A call that has not hit by its deadline is closed at the last price before it. Every miss counts at that price, so a miss can be a small loss, a large one, or occasionally a small gain.</p>
+      </li>
+      <li>
+        <h3>$100 per call, before costs</h3>
+        <p>Upside calls are scored as buys and Downside calls as short sales, $100 each. Downside profit is measured on the $100 entry value. Commissions, fees, borrowing costs, taxes and slippage are not included.</p>
+      </li>
+      <li>
+        <h3>Where the prices come from</h3>
+        <p>From Dec 1 the prices come from Schwab market data and include pre-market and after-hours trades. Earlier days used regular-hours data from another provider.</p>
+      </li>
+      <li>
+        <h3>Open calls wait</h3>
+        <p>Calls whose deadline has not come yet, such as monthly calls, stay open and are counted once they settle. They are never counted as hits in advance.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="disclaimer" aria-labelledby="disc-h">
+    <div class="wrap">
+      <h2 id="disc-h">Important</h2>
+      <p>These are hypothetical results. Splendidvision calculated them after the fact from the calls its automated scan posted and from third-party market data. They assume a $100 position in every call, entered at the posted price and closed at the projected level or at the deadline. Nobody traded these calls exactly as shown, and real trading would be affected by timing, liquidity, spreads, commissions, fees and taxes.</p>
+      <p>The sample is small and covers a short period. Past results do not predict future results, and trading involves a risk of loss. Nothing on this page is investment, legal or tax advice, or an offer to buy or sell any security. Do your own research and speak with a licensed professional before you make decisions.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><a href="index.html">&larr; Back to home</a></span>
+    <span>&copy; 2026 Splendidvision · No cookies. No tracking.</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var CONFIG = { AUDIT_URL: 'audit.json', LATEST_DAYS: 15 };
+  var COLORS = { Hourly: 'var(--c-hourly)', Daily: 'var(--c-daily)', Weekly: 'var(--c-weekly)', Monthly: 'var(--c-monthly)' };
+  var MINUS = '−';
+  var doc = null, view = 'all';
+
+  function $(id) { return document.getElementById(id); }
+  function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; }
+  function clear(n) { n.textContent = ''; }
+  function money(v, plus) {
+    if (v === null || v === undefined || isNaN(v)) return '–';
+    var s = '$' + Math.abs(v).toFixed(2);
+    if (v < 0) return MINUS + s;
+    return (plus === false ? '' : '+') + s;
+  }
+  function tone(v) { return v > 0 ? 'pos' : (v < 0 ? 'neg' : ''); }
+  function pct(v) { return v === null || v === undefined ? '–' : v.toFixed(1) + '%'; }
+  var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  function dayText(iso) { var p = iso.slice(0, 10).split('-'); return MONTHS[+p[1] - 1] + ' ' + (+p[2]); }
+  function clock(hhmm) { var h = +hhmm.slice(0, 2), m = hhmm.slice(3, 5); return ((h + 11) % 12 + 1) + ':' + m + ' ' + (h >= 12 ? 'PM' : 'AM'); }
+  function callText(iso) { return dayText(iso) + ', ' + clock(iso.slice(11, 16)); }
+  function updatedText(iso) {
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return '';
+    return new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }).format(d) + ' ET';
+  }
+  function plural(n, one, many) { return n + ' ' + (n === 1 ? one : many); }
+
+  function renderMeta() {
+    var v = doc.views[view], bits = [];
+    if (doc.scored_through) bits.push('Scored through ' + dayText(doc.scored_through));
+    if (doc.updated) bits.push('updated ' + updatedText(doc.updated));
+    $('meta').textContent = bits.join(' · ') + (bits.length ? ' · ' : '') + 'refreshed after each trading day’s close';
+    var all = doc.views.all, cur = doc.views.current;
+    if (view === 'all') {
+      $('view-note').textContent = 'Every call the scan has posted since ' + dayText(doc.first_day) + ', scored the same way. The first two days (Nov 19–20) came before the minimum-distance rule added on Nov 20, so they include some very small targets that are no longer posted. Switch to “Under today’s filters” to see all days with that rule applied.';
+    } else {
+      $('view-note').textContent = 'The scan’s current minimum-distance rule (a target at least $0.20 from the call price, or more than 1% away; SPX exempt) applied to every call, earlier days included. ' + plural(all.calls - cur.calls, 'call is', 'calls are') + ' left out.';
+    }
+  }
+
+  function renderKpis(v) {
+    var p = $('k-profit'); p.textContent = money(v.profit); p.className = 'hero-num ' + tone(v.profit);
+    $('k-profit-sub').textContent = 'across ' + plural(v.settled, 'scored call', 'scored calls') + (v.open ? ' (' + v.open + ' still open)' : '');
+
+    var C = 2 * Math.PI * 44, hits = v.settled ? v.hits / v.settled : 0, gap = 2;
+    var svg = $('donut'); clear(svg);
+    svg.setAttribute('aria-label', 'Hit rate ' + pct(v.hit_rate) + ': ' + v.hits + ' hits and ' + v.misses + ' misses out of ' + v.settled + ' scored calls');
+    var g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    g.setAttribute('transform', 'rotate(-90 52 52)'); g.setAttribute('fill', 'none'); g.setAttribute('stroke-width', '12');
+    function arc(color, from, len) {
+      if (len <= 0) return;
+      var c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      c.setAttribute('cx', 52); c.setAttribute('cy', 52); c.setAttribute('r', 44); c.setAttribute('stroke', color);
+      c.setAttribute('stroke-dasharray', Math.max(len, 0.1) + ' ' + C); c.setAttribute('stroke-dashoffset', -from);
+      g.appendChild(c);
+    }
+    var hl = hits * C, ml = C - hl;
+    if (v.misses === 0 || v.hits === 0) { arc(v.hits ? '#6fd8a4' : '#f0907f', 0, C); }
+    else { arc('#6fd8a4', 0, hl - gap); arc('#f0907f', hl, ml - gap); }
+    svg.appendChild(g);
+    var t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    t.setAttribute('x', 52); t.setAttribute('y', 58); t.setAttribute('text-anchor', 'middle'); t.setAttribute('fill', '#e9edf7');
+    t.setAttribute('style', 'font-size:19px;font-weight:700;font-family:Source Sans 3,system-ui,sans-serif');
+    t.textContent = v.hit_rate === null ? '–' : v.hit_rate.toFixed(1) + '%';
+    svg.appendChild(t);
+    var lg = $('donut-legend'); clear(lg);
+    [['#6fd8a4', v.hits, 'hits'], ['#f0907f', v.misses, 'misses']].forEach(function (r) {
+      var d = el('div'); var s = el('span', 'sw'); s.style.background = r[0]; d.appendChild(s);
+      d.appendChild(el('b', '', String(r[1]))); d.appendChild(document.createTextNode(' ' + r[2])); lg.appendChild(d);
+    });
+    lg.appendChild(el('div', 'dim', 'of ' + v.settled + ' scored'));
+
+    var vs = $('vs'); clear(vs);
+    var top = Math.max(Math.abs(v.avg_hit || 0), Math.abs(v.avg_miss || 0)) || 1;
+    [['Average hit', v.avg_hit, '#6fd8a4'], ['Average miss', v.avg_miss, '#f0907f']].forEach(function (r) {
+      var box = el('div'), line = el('div', 'vs-line'), val = el('b', tone(r[1]), money(r[1]));
+      line.appendChild(el('span', '', r[0])); line.appendChild(val); box.appendChild(line);
+      var tr = el('div', 'track'), f = el('div', 'fill'); f.style.width = (Math.abs(r[1] || 0) / top * 100) + '%'; f.style.background = r[2];
+      tr.appendChild(f); box.appendChild(tr); vs.appendChild(box);
+    });
+    vs.appendChild(el('p', 'rate-sub', 'per $100 call'));
+
+    var a = $('k-avg'); a.textContent = money(v.avg_per_call); a.className = 'hero-num ' + tone(v.avg_per_call);
+    $('k-avg-sub').textContent = 'per $100 call' + (v.avg_minutes_to_target ? ' · ' + v.avg_minutes_to_target + ' min on average to reach a target' : '');
+  }
+
+  function renderCalls(v) {
+    var ul = $('calls'); clear(ul);
+    if (!v.latest.length) { ul.appendChild(el('li', 'dim', 'No scored calls yet.')); return; }
+    v.latest.forEach(function (c) {
+      var li = el('li', 'call');
+      li.appendChild(el('span', 'res ' + c.result, c.result === 'hit' ? 'Hit' : 'Miss'));
+      var who = el('div', 'who'); who.appendChild(el('b', '', c.ticker));
+      var arrow = c.direction === 'Upside' ? '▲ ' : '▼ ';
+      who.appendChild(el('span', '', arrow + c.direction + ' · ' + c.chart + ' · ' + callText(c.time)));
+      li.appendChild(who);
+      var amt = el('div', 'amt'); amt.appendChild(el('b', tone(c.pnl), money(c.pnl))); amt.appendChild(el('span', '', c.note));
+      li.appendChild(amt); ul.appendChild(li);
+    });
+  }
+
+  function renderDays(v) {
+    var wrap = $('bars'); clear(wrap);
+    var days = v.daily.slice(-CONFIG.LATEST_DAYS);
+    $('days-sub').textContent = 'Profit per $100 per call · ' + v.positive_days + ' of ' + v.daily.length + ' days positive' + (v.daily.length > days.length ? ' · latest ' + days.length + ' shown' : '');
+    var tb = $('days-table'); clear(tb);
+    v.daily.forEach(function (d) {
+      var tr = el('tr'); tr.appendChild(el('th', '', dayText(d.date))); tr.appendChild(el('td', '', String(d.settled))); tr.appendChild(el('td', '', money(d.profit))); tb.appendChild(tr);
+    });
+    if (!days.length) { wrap.textContent = 'No scored days yet.'; return; }
+    var H = 230, pad = 20, maxPos = 0, maxNeg = 0;
+    days.forEach(function (d) { if (d.profit > maxPos) maxPos = d.profit; if (d.profit < maxNeg) maxNeg = d.profit; });
+    var range = (maxPos + Math.abs(maxNeg)) || 1, usable = H - 2 * pad;
+    var zeroY = pad + (maxPos / range) * usable;
+    wrap.style.minWidth = (days.length * 38) + 'px';
+    wrap.setAttribute('aria-label', 'Profit per scan day, ' + days.length + ' days');
+    days.forEach(function (d) {
+      var col = el('div', 'bcol'); col.title = dayText(d.date) + ': ' + money(d.profit) + ' per $100 per call, ' + plural(d.settled, 'call', 'calls') + ' scored';
+      var plot = el('div', 'bplot');
+      var z = el('div', 'zero'); z.style.top = zeroY + 'px'; plot.appendChild(z);
+      var h = Math.max(2, Math.abs(d.profit) / range * usable), up = d.profit >= 0;
+      var bar = el('div', 'bar'); bar.style.height = h + 'px'; bar.style.background = up ? 'var(--up)' : 'var(--down)';
+      bar.style.top = (up ? zeroY - h : zeroY) + 'px'; bar.style.borderRadius = up ? '4px 4px 0 0' : '0 0 4px 4px'; plot.appendChild(bar);
+      var lab = el('div', 'blabel ' + (up ? 'pos' : 'neg'), (up ? '+' : MINUS) + Math.abs(d.profit).toFixed(2));
+      lab.style.top = (up ? zeroY - h - 18 : zeroY + h + 3) + 'px'; plot.appendChild(lab);
+      col.appendChild(plot); col.appendChild(el('div', 'bdate', dayText(d.date))); wrap.appendChild(col);
+    });
+    function line(id, label, d) {
+      var s = $(id); clear(s);
+      if (!d) return;
+      s.appendChild(document.createTextNode(label + ' ' + dayText(d.date) + ' ')); s.appendChild(el('b', tone(d.profit), money(d.profit)));
+    }
+    line('best', 'Best day', v.best_day); line('worst', 'Worst day', v.worst_day);
+  }
+
+  function rateRow(g, color) {
+    var box = el('div'), head = el('div', 'rate-head'), left = el('span');
+    var s = el('span', 'sw'); s.style.background = color; left.appendChild(s); left.appendChild(document.createTextNode(g.name));
+    head.appendChild(left); head.appendChild(el('b', '', pct(g.rate))); box.appendChild(head);
+    var tr = el('div', 'track'), f = el('div', 'fill'); f.style.width = (g.rate || 0) + '%'; f.style.background = color; tr.appendChild(f); box.appendChild(tr);
+    var sub = el('p', 'rate-sub'); sub.appendChild(document.createTextNode(g.hits + ' of ' + g.settled + ' · '));
+    sub.appendChild(el('span', tone(g.profit), money(g.profit))); box.appendChild(sub);
+    return box;
+  }
+  function renderRates(v) {
+    var a = $('by-chart'), b = $('by-dir'); clear(a); clear(b);
+    v.by_chart.forEach(function (g) { a.appendChild(rateRow(g, COLORS[g.name] || '#8a93a6')); });
+    v.by_direction.forEach(function (g) { b.appendChild(rateRow(g, '#8a93a6')); });
+  }
+
+  function render() {
+    var v = doc.views[view];
+    renderMeta();
+    if (!v.settled) { $('board').hidden = true; $('error').textContent = 'No scored calls yet. The first results appear after the next close.'; $('error').hidden = false; return; }
+    $('error').hidden = true; $('board').hidden = false;
+    renderKpis(v); renderCalls(v); renderDays(v); renderRates(v);
+  }
+
+  function buildViews() {
+    var box = $('views'); clear(box);
+    [['all', 'All scored calls'], ['current', 'Under today’s filters']].forEach(function (r) {
+      var b = el('button', 'chip', r[1]); b.type = 'button'; b.setAttribute('aria-pressed', r[0] === view ? 'true' : 'false');
+      b.addEventListener('click', function () {
+        view = r[0];
+        box.querySelectorAll('.chip').forEach(function (c) { c.setAttribute('aria-pressed', c === b ? 'true' : 'false'); });
+        render();
+      });
+      box.appendChild(b);
+    });
+    box.hidden = false;
+  }
+
+  fetch(CONFIG.AUDIT_URL, { cache: 'no-store' })
+    .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(function (data) {
+      if (!data || !data.views || !data.views.all || !data.views.current) throw new Error('unexpected file');
+      doc = data; buildViews(); render();
+    })
+    .catch(function () {
+      $('meta').textContent = 'Audit unavailable';
+      $('error').textContent = 'The audit could not be loaded right now. Please try again later, or follow @SpIendidVision on X for updates.';
+      $('error').hidden = false;
+    });
+
+  /* ---------- Sky (same as the home page) ---------- */
+  var canvas = $('sky');
+  if (!canvas || !canvas.getContext) return;
+  var ctx = canvas.getContext('2d');
+  var hero = canvas.parentElement;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var W = 0, H = 0, dpr = 1, stars = [];
+
+  function lcg(seed) {
+    var s = seed >>> 0;
+    return function () { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; return s / 4294967296; };
+  }
+  function ridge(rnd, rough) {
+    var pts = [0.5, 0.5], d = 0.9, i, j, next;
+    for (i = 0; i < 7; i++) {
+      next = [];
+      for (j = 0; j < pts.length - 1; j++) {
+        next.push(pts[j]);
+        next.push((pts[j] + pts[j + 1]) / 2 + (rnd() - 0.5) * d);
+      }
+      next.push(pts[pts.length - 1]);
+      pts = next;
+      d *= rough;
+    }
+    var mn = Math.min.apply(null, pts), mx = Math.max.apply(null, pts);
+    return pts.map(function (v) { return (v - mn) / ((mx - mn) || 1); });
+  }
+
+  var rnd = lcg(20261202);
+  var far = ridge(rnd, 0.52);
+  var near = ridge(rnd, 0.5);
+  for (var i = 0; i < 300; i++) {
+    stars.push({ x: rnd(), y: Math.pow(rnd(), 1.3) * 0.82, r: 0.3 + rnd() * 1.1, a: 0.35 + rnd() * 0.65, p: rnd() * 6.28, s: 0.6 + rnd() * 1.6 });
+  }
+
+  function size() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = hero.clientWidth;
+    H = hero.clientHeight;
+    canvas.width = Math.round(W * dpr);
+    canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  function fillRidge(pts, amp, color) {
+    ctx.beginPath();
+    ctx.moveTo(0, H);
+    for (var k = 0; k < pts.length; k++) ctx.lineTo(k / (pts.length - 1) * W, H - pts[k] * amp);
+    ctx.lineTo(W, H);
+    ctx.closePath();
+    ctx.fillStyle = color;
+    ctx.fill();
+  }
+  function draw(t) {
+    ctx.clearRect(0, 0, W, H);
+    var g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, '#03050a'); g.addColorStop(0.6, '#080d1b'); g.addColorStop(1, '#16141c');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+
+    ctx.save();
+    ctx.translate(W * 0.74, H * 0.32); ctx.rotate(-0.55); ctx.scale(1, 0.16);
+    var m = ctx.createRadialGradient(0, 0, 0, 0, 0, W * 0.7);
+    m.addColorStop(0, 'rgba(200,210,255,0.22)'); m.addColorStop(0.5, 'rgba(150,165,230,0.08)'); m.addColorStop(1, 'rgba(150,165,230,0)');
+    ctx.fillStyle = m; ctx.beginPath(); ctx.arc(0, 0, W * 0.7, 0, 6.2832); ctx.fill();
+    ctx.restore();
+
+    var gl = ctx.createRadialGradient(W * 0.5, H * 0.92, 0, W * 0.5, H * 0.92, W * 0.6);
+    gl.addColorStop(0, 'rgba(229,183,111,0.22)'); gl.addColorStop(1, 'rgba(229,183,111,0)');
+    ctx.fillStyle = gl; ctx.fillRect(0, 0, W, H);
+
+    for (var n = 0; n < stars.length; n++) {
+      var s = stars[n];
+      var tw = reduce ? 1 : (0.78 + 0.22 * Math.sin(t / 1000 * s.s + s.p));
+      ctx.globalAlpha = s.a * tw;
+      ctx.fillStyle = '#eef1ff';
+      ctx.beginPath(); ctx.arc(s.x * W, s.y * H, s.r, 0, 6.2832); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+
+    var amp = Math.min(H * 0.2, 130);
+    fillRidge(far, amp, '#0b1122');
+    fillRidge(near, amp * 0.6, '#05070d');
+  }
+
+  size(); draw(0);
+  if (!reduce) {
+    var last = 0;
+    (function loop(t) {
+      if (!document.hidden && t - last > 33) { draw(t); last = t; }
+      requestAnimationFrame(loop);
+    })(0);
+  }
+  function redraw() { size(); draw(performance.now()); }
+  if (window.ResizeObserver) new ResizeObserver(redraw).observe(hero);
+  else window.addEventListener('resize', redraw);
+})();
+</script>
+</body>
+</html>
