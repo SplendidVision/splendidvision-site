@@ -197,14 +197,14 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         </li>
         <li>
           <div>
-            <h3>Measure the stretch</h3>
-            <p>For each chart it compares the latest price with the average of the last 20 bars and states the gap in standard deviations. This is the Bollinger Band Z-score. Beyond 2.5 means the price sits unusually far from its recent average.</p>
+            <h3>A proprietary projection model</h3>
+            <p>Every chart is run through Splendidvision's own system, which is built on future projection modeling. Rather than only describing where price has been, it models where price could be heading.</p>
           </div>
         </li>
         <li>
           <div>
-            <h3>Look one bar ahead</h3>
-            <p>It slides the 20-bar window forward one bar and recomputes the bands. A setup is kept only if the price would still sit outside the 2-standard-deviation band, even after the bands widen to take in another stretched bar.</p>
+            <h3>Time, price, action and statistics</h3>
+            <p>The model weighs time, price, price action and statistics together to decide whether a setup is worth flagging. The method is proprietary and its details are not published.</p>
           </div>
         </li>
         <li>
@@ -216,22 +216,34 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       </ol>
 
       <figure class="figure">
-        <svg viewBox="0 26 400 146" role="img" aria-label="Illustration: a price line rises out of the top of a shaded band around its 20-bar average, and the band's projected upper edge for the next bar still sits below the price.">
-          <polygon fill="rgba(125,150,230,0.26)" points="20,92 50,91 80,90 110,89 140,88 170,87 200,86 230,85 260,84 290,83 320,82 345,81 345,149 320,150 290,151 260,152 230,153 200,154 170,155 140,156 110,157 80,158 50,159 20,160"/>
-          <polyline fill="none" stroke="#e5b76f" stroke-width="1.6" stroke-dasharray="5 4" points="20,126 50,125 80,124 110,123 140,122 170,121 200,120 230,119 260,118 290,117 320,116 345,115"/>
-          <polyline fill="none" stroke="#f1f4fb" stroke-width="2" stroke-linejoin="round" points="20,128 50,120 80,132 110,118 140,126 170,114 200,124 230,112 260,106 290,92 320,70 345,52"/>
-          <line x1="345" y1="81" x2="378" y2="70" stroke="rgba(125,150,230,0.9)" stroke-width="1.5" stroke-dasharray="3 3"/>
-          <circle cx="345" cy="52" r="4" fill="#f1f4fb"/>
-          <circle cx="378" cy="70" r="3.5" fill="none" stroke="rgba(125,150,230,0.95)" stroke-width="1.5"/>
-          <text x="338" y="42" text-anchor="end" fill="#e9edf7" font-size="13" font-family="Source Sans 3, system-ui, sans-serif">Z above +2.5</text>
-          <text x="394" y="96" text-anchor="end" fill="#9aa5bd" font-size="12" font-family="Source Sans 3, system-ui, sans-serif">next-bar band</text>
+        <svg viewBox="0 26 400 146" role="img" aria-label="Diagram: time, price, action and statistics feed into the Splendidvision projection model, which produces a signal.">
+          <g fill="rgba(125,150,230,0.14)" stroke="rgba(125,150,230,0.55)" stroke-width="1.2">
+            <rect x="12" y="36" width="96" height="26" rx="6"/>
+            <rect x="12" y="70" width="96" height="26" rx="6"/>
+            <rect x="12" y="104" width="96" height="26" rx="6"/>
+            <rect x="12" y="138" width="96" height="26" rx="6"/>
+          </g>
+          <g fill="none" stroke="rgba(125,150,230,0.7)" stroke-width="1.4">
+            <path d="M108 49 L160 91"/>
+            <path d="M108 83 L160 95"/>
+            <path d="M108 117 L160 103"/>
+            <path d="M108 151 L160 107"/>
+            <path d="M262 99 L318 99"/>
+            <path d="M312 93 L320 99 L312 105"/>
+          </g>
+          <rect x="160" y="69" width="102" height="60" rx="8" fill="rgba(229,183,111,0.12)" stroke="#e5b76f" stroke-width="1.5"/>
+          <circle cx="354" cy="99" r="28" fill="rgba(241,244,251,0.08)" stroke="#f1f4fb" stroke-width="1.5"/>
+          <g fill="#e9edf7" font-size="13" font-family="Source Sans 3, system-ui, sans-serif" text-anchor="middle">
+            <text x="60" y="54">Time</text>
+            <text x="60" y="88">Price</text>
+            <text x="60" y="122">Action</text>
+            <text x="60" y="156">Statistics</text>
+            <text x="211" y="93">Projection</text>
+            <text x="211" y="110">model</text>
+            <text x="354" y="104">Signal</text>
+          </g>
         </svg>
-        <ul class="key" aria-hidden="true">
-          <li><i class="price"></i>Price</li>
-          <li><i class="avg"></i>20-bar average</li>
-          <li><i class="band"></i>±2 standard deviations</li>
-        </ul>
-        <figcaption>An illustration of the idea, not real data.</figcaption>
+        <figcaption>A simplified view of how the pieces fit together.</figcaption>
       </figure>
     </div>
   </section>
