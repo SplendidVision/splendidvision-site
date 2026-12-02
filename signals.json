@@ -1,21 +1,150 @@
 {
-  "updated": "2026-12-01T12:50:00-05:00",
-  "sample": true,
-  "note": "Preview data. These are real calls from the December 1, 2026 scans (through 12:50 PM), shown so you can see the layout. The live feed replaces them.",
+  "updated": "2026-12-02T15:00:00-05:00",
+  "sample": false,
   "signals": [
-    { "time": "2026-12-01T12:50:00-05:00", "ticker": "DDOG", "direction": "Downside", "timeframe": "Hourly" },
-    { "time": "2026-12-01T12:50:00-05:00", "ticker": "LYV",  "direction": "Downside", "timeframe": "Daily" },
-    { "time": "2026-12-01T11:50:00-05:00", "ticker": "LII",  "direction": "Upside",   "timeframe": "Hourly" },
-    { "time": "2026-12-01T11:50:00-05:00", "ticker": "ODFL", "direction": "Downside", "timeframe": "Hourly" },
-    { "time": "2026-12-01T11:50:00-05:00", "ticker": "AMD",  "direction": "Downside", "timeframe": "Hourly" },
-    { "time": "2026-12-01T11:50:00-05:00", "ticker": "NUE",  "direction": "Downside", "timeframe": "Hourly" },
-    { "time": "2026-12-01T10:50:00-05:00", "ticker": "CAH",  "direction": "Upside",   "timeframe": "Hourly" },
-    { "time": "2026-12-01T10:50:00-05:00", "ticker": "MCK",  "direction": "Upside",   "timeframe": "Hourly" },
-    { "time": "2026-12-01T10:50:00-05:00", "ticker": "ELV",  "direction": "Upside",   "timeframe": "Hourly" },
-    { "time": "2026-12-01T09:50:00-05:00", "ticker": "BE",   "direction": "Downside", "timeframe": "Hourly" },
-    { "time": "2026-12-01T09:50:00-05:00", "ticker": "NCLH", "direction": "Downside", "timeframe": "Hourly" },
-    { "time": "2026-12-01T09:50:00-05:00", "ticker": "CPRT", "direction": "Upside",   "timeframe": "Hourly" },
-    { "time": "2026-12-01T09:50:00-05:00", "ticker": "TPR",  "direction": "Downside", "timeframe": "Hourly" },
-    { "time": "2026-12-01T09:50:00-05:00", "ticker": "TRGP", "direction": "Downside", "timeframe": "Hourly" }
+    {
+      "time": "2026-12-02T15:00:00-05:00",
+      "ticker": "LVS",
+      "direction": "Upside",
+      "timeframe": "Daily"
+    },
+    {
+      "time": "2026-12-02T15:00:00-05:00",
+      "ticker": "UPS",
+      "direction": "Downside",
+      "timeframe": "Daily"
+    },
+    {
+      "time": "2026-12-02T14:00:00-05:00",
+      "ticker": "TGT",
+      "direction": "Downside",
+      "timeframe": "Hourly"
+    },
+    {
+      "time": "2026-12-02T13:00:00-05:00",
+      "ticker": "LH",
+      "direction": "Downside",
+      "timeframe": "Daily"
+    },
+    {
+      "time": "2026-12-02T12:00:00-05:00",
+      "ticker": "VRSN",
+      "direction": "Downside",
+      "timeframe": "Weekly"
+    },
+    {
+      "time": "2026-12-02T12:00:00-05:00",
+      "ticker": "VRSN",
+      "direction": "Downside",
+      "timeframe": "Daily"
+    },
+    {
+      "time": "2026-12-02T11:00:00-05:00",
+      "ticker": "ARE",
+      "direction": "Upside",
+      "timeframe": "Hourly"
+    },
+    {
+      "time": "2026-12-02T11:00:00-05:00",
+      "ticker": "SWKS",
+      "direction": "Upside",
+      "timeframe": "Hourly"
+    },
+    {
+      "time": "2026-12-02T11:00:00-05:00",
+      "ticker": "HUM",
+      "direction": "Downside",
+      "timeframe": "Hourly"
+    },
+    {
+      "time": "2026-12-02T10:00:00-05:00",
+      "ticker": "CRL",
+      "direction": "Downside",
+      "timeframe": "Hourly"
+    },
+    {
+      "time": "2026-12-02T10:00:00-05:00",
+      "ticker": "MRNA",
+      "direction": "Downside",
+      "timeframe": "Hourly"
+    },
+    {
+      "time": "2026-12-02T10:00:00-05:00",
+      "ticker": "IQV",
+      "direction": "Downside",
+      "timeframe": "Hourly"
+    },
+    {
+      "time": "2026-12-02T10:00:00-05:00",
+      "ticker": "STX",
+      "direction": "Downside",
+      "timeframe": "Hourly"
+    },
+    {
+      "time": "2026-12-02T10:00:00-05:00",
+      "ticker": "VST",
+      "direction": "Downside",
+      "timeframe": "Hourly"
+    },
+    {
+      "time": "2026-12-02T10:00:00-05:00",
+      "ticker": "AMGN",
+      "direction": "Downside",
+      "timeframe": "Hourly"
+    },
+    {
+      "time": "2026-12-02T10:00:00-05:00",
+      "ticker": "VRTX",
+      "direction": "Downside",
+      "timeframe": "Hourly"
+    },
+    {
+      "time": "2026-12-02T10:00:00-05:00",
+      "ticker": "APO",
+      "direction": "Downside",
+      "timeframe": "Hourly"
+    },
+    {
+      "time": "2026-12-02T10:00:00-05:00",
+      "ticker": "DASH",
+      "direction": "Downside",
+      "timeframe": "Hourly"
+    },
+    {
+      "time": "2026-12-02T10:00:00-05:00",
+      "ticker": "WST",
+      "direction": "Downside",
+      "timeframe": "Hourly"
+    },
+    {
+      "time": "2026-12-02T10:00:00-05:00",
+      "ticker": "REGN",
+      "direction": "Downside",
+      "timeframe": "Hourly"
+    },
+    {
+      "time": "2026-12-02T10:00:00-05:00",
+      "ticker": "TT",
+      "direction": "Downside",
+      "timeframe": "Hourly"
+    },
+    {
+      "time": "2026-12-02T10:00:00-05:00",
+      "ticker": "BA",
+      "direction": "Downside",
+      "timeframe": "Hourly"
+    },
+    {
+      "time": "2026-12-02T10:00:00-05:00",
+      "ticker": "ILMN",
+      "direction": "Downside",
+      "timeframe": "Hourly"
+    },
+    {
+      "time": "2026-12-02T10:00:00-05:00",
+      "ticker": "MSCI",
+      "direction": "Downside",
+      "timeframe": "Hourly"
+    }
   ]
 }
