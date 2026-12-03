@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy · Splendidvision</title>
+<meta name="description" content="What the Splendidvision website collects, why, and how to turn it off.">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2305070d'/%3E%3Cpath d='M16 5l2.6 7.4L26 16l-7.4 2.6L16 27l-2.6-8.4L6 16l7.4-3.6z' fill='%23e5b76f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #05070d;
+  --panel: #0b101d;
+  --line: #1c2539;
+  --ink: #e9edf7;
+  --muted: #9aa5bd;
+  --accent: #e5b76f;
+  --up: #6fd8a4;
+  --down: #f0907f;
+  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  background: radial-gradient(ellipse 80% 40% at 50% 0%, #121a31 0%, var(--bg) 70%) no-repeat, var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.wrap { width: 100%; max-width: 780px; margin-inline: auto; padding-inline: max(16px, 4vw); }
+h1, h2 { font-family: var(--font-display); font-weight: 600; line-height: 1.15; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 2.8rem); }
+h2 { font-size: 1.4rem; margin-top: 38px; margin-bottom: 8px; }
+p, ul { margin: 0 0 12px; }
+ul { padding-left: 1.2em; }
+li { margin-bottom: 6px; }
+.topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding-block: 22px; }
+.wordmark { color: var(--ink); text-decoration: none; font-weight: 700; font-size: 1rem; letter-spacing: 0.32em; text-transform: uppercase; }
+.navlinks { display: flex; gap: 22px; font-size: 0.95rem; }
+.navlinks a { color: var(--muted); text-decoration: none; }
+.navlinks a:hover { color: var(--ink); }
+.eyebrow { margin-top: clamp(32px, 6vw, 64px); color: var(--accent); font-weight: 700; font-size: 0.8rem; letter-spacing: 0.16em; text-transform: uppercase; }
+.lede { color: #cdd5e6; margin-top: 12px; }
+.updated { color: var(--muted); font-size: 0.95rem; margin-top: 8px; }
+.choice { margin-top: 18px; padding: 18px 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.choice p { margin: 0; flex: 1 1 300px; }
+.btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; font: inherit; font-weight: 600; cursor: pointer; border: 1px solid var(--accent); background: transparent; color: var(--ink); }
+.btn:hover { background: rgba(229, 183, 111, 0.14); }
+.btn[disabled] { opacity: 0.45; cursor: not-allowed; }
+.muted { color: var(--muted); }
+footer { border-top: 1px solid var(--line); margin-top: 56px; padding-block: 26px 40px; color: var(--muted); font-size: 0.9rem; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+</style>
+<script src="analytics.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+  <nav class="topbar" aria-label="Primary">
+    <a class="wordmark" href="index.html">Splendidvision</a>
+    <div class="navlinks">
+      <a href="index.html">&larr; Home</a>
+      <a href="audit.html">Audit</a>
+    </div>
+  </nav>
+
+  <main>
+    <p class="eyebrow">Privacy</p>
+    <h1>What this site collects, and your choices.</h1>
+    <p class="lede">Short version: we count visits and clicks with Google Analytics to see how the site is used. We don't ask for your name or email, we have no accounts or forms, we run no ads, and we don't sell anything about you.</p>
+    <p class="updated">Last updated December 3, 2026.</p>
+
+    <h2>Your choice</h2>
+    <div class="choice">
+      <p id="choice-text" aria-live="polite">Checking…</p>
+      <button class="btn" id="choice-btn" type="button" hidden></button>
+    </div>
+    <p class="muted" style="margin-top:10px">This switch applies to this browser only. Blocking cookies in your browser settings also stops the counting.</p>
+
+    <h2>What Google Analytics receives</h2>
+    <ul>
+      <li>The pages you open on this site and the buttons and links you click.</li>
+      <li>Your approximate location (country and city), worked out from your IP address.</li>
+      <li>Your device type, browser, screen size and language, and the page you came from.</li>
+      <li>A random identifier stored in a cookie, so we can tell a returning visitor from a new one. The cookies are named <code>_ga</code> and <code>_ga_</code> followed by letters and numbers, and last up to two years.</li>
+    </ul>
+    <p>We use the reports only to understand and improve the site: how many people visit, which countries they come from, which parts get used and whether people come back. Only the site owner sees them. Google processes this data for us under its own terms. We do not use Google's advertising features and we do not turn on ad personalization. Data is kept in Google Analytics for the period set there, no longer than 14 months.</p>
+
+    <h2>When we ask first</h2>
+    <p>If your browser looks to be in the European Economic Area, the United Kingdom or Switzerland, nothing is sent to Google and no cookie is set until you choose Accept. We judge this from your browser's time zone and language settings, so you may be asked in other places too. If your browser sends a Do Not Track or Global Privacy Control signal, we leave analytics off whatever else is set.</p>
+
+    <h2>Other things you should know</h2>
+    <ul>
+      <li>The site is hosted on GitHub Pages. GitHub may collect your IP address and technical details when it delivers a page, as described in GitHub's privacy statement.</li>
+      <li>The pages download fonts from Google Fonts, so your browser contacts Google for them.</li>
+      <li>Links to X and other sites lead to services we don't control. Their privacy rules apply there.</li>
+      <li>This site is not directed at children.</li>
+    </ul>
+
+    <h2>Questions</h2>
+    <p>Message us on X at <a href="https://x.com/SpIendidVision" target="_blank" rel="noopener noreferrer">@SpIendidVision</a> (the "I" in the name is a capital i). If this page changes, the date at the top changes too.</p>
+  </main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span><a href="index.html">&larr; Back to home</a></span>
+    <span>&copy; 2026 Splendidvision</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var textEl = document.getElementById('choice-text');
+  var btn = document.getElementById('choice-btn');
+
+  function paint() {
+    var a = window.svAnalytics;
+    if (!a) { textEl.textContent = 'Analytics could not be checked in this browser.'; btn.hidden = true; return; }
+    var s = a.status();
+    btn.hidden = false;
+    btn.disabled = false;
+    if (s.mode === 'off') {
+      textEl.textContent = 'Analytics are switched off on this site.';
+      btn.hidden = true;
+    } else if (s.blockedBySignal) {
+      textEl.textContent = 'Analytics are off because your browser sends a Do Not Track or Global Privacy Control signal.';
+      btn.hidden = true;
+    } else if (s.ownerBrowser) {
+      textEl.textContent = 'This browser is excluded from the counts (the site owner’s browser).';
+      btn.hidden = true;
+    } else if (s.on) {
+      textEl.textContent = 'Analytics are on in this browser.';
+      btn.textContent = 'Turn analytics off';
+      btn.onclick = function () { a.set('denied'); setTimeout(paint, 0); };
+    } else {
+      textEl.textContent = s.choice === 'denied' ? 'Analytics are off in this browser.' : 'Analytics are off in this browser until you choose.';
+      btn.textContent = 'Turn analytics on';
+      btn.onclick = function () { a.set('granted'); setTimeout(paint, 0); };
+    }
+  }
+
+  if (document.readyState === 'complete') paint();
+  else window.addEventListener('load', paint);
+})();
+</script>
+</body>
+</html>

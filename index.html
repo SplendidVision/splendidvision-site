@@ -132,6 +132,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   th, td { padding: 10px 12px; }
 }
 </style>
+<script src="analytics.js" defer></script>
 </head>
 <body>
 
@@ -141,19 +142,19 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     <nav class="topbar" aria-label="Primary">
       <a class="wordmark" href="#top">Splendidvision</a>
       <div class="navlinks">
-        <a href="#signals">Signals</a>
-        <a href="audit.html">Audit</a>
-        <a href="#how">How it works</a>
-        <a href="#follow">Follow</a>
+        <a href="#signals" data-track="nav_signals">Signals</a>
+        <a href="audit.html" data-track="nav_audit">Audit</a>
+        <a href="#how" data-track="nav_how">How it works</a>
+        <a href="#follow" data-track="nav_follow">Follow</a>
       </div>
     </nav>
     <div class="hero-copy">
       <h1>Strength and weakness, flagged every hour.</h1>
       <p class="lede">Splendidvision's proprietary system scans more than 500 US stocks and ETFs for prices entering areas of strength and weakness, the zones that tend to drive what price does next, then posts what it finds.</p>
       <div class="actions">
-        <a class="btn primary" data-x href="https://x.com/SpIendidVision" target="_blank" rel="noopener noreferrer">Follow @SpIendidVision on X</a>
-        <a class="btn ghost" href="#signals">See the latest signals</a>
-        <a class="btn ghost" href="audit.html">Performance audit</a>
+        <a class="btn primary" data-x data-track="click_x_hero" href="https://x.com/SpIendidVision" target="_blank" rel="noopener noreferrer">Follow @SpIendidVision on X</a>
+        <a class="btn ghost" href="#signals" data-track="click_signals_hero">See the latest signals</a>
+        <a class="btn ghost" href="audit.html" data-track="click_audit_hero">Performance audit</a>
       </div>
       <dl class="facts">
         <div><dt>Charts</dt><dd>Hourly, daily, weekly, monthly</dd></div>
@@ -184,7 +185,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       </table>
     </div>
     <noscript><p class="legend">The signals table needs JavaScript. Follow <a href="https://x.com/SpIendidVision">@SpIendidVision on X</a> for updates.</p></noscript>
-    <p class="legend"><strong>Direction</strong> is the side the system is watching for. <strong>Downside</strong> means price has entered an area of strength and a pullback is the setup. <strong>Upside</strong> means price has entered an area of weakness and a bounce is the setup. <strong>Chart</strong> is the bar size the signal was measured on. The table lists names and direction only, with no price levels. See how past calls have fared in the <a href="audit.html">performance audit</a>.</p>
+    <p class="legend"><strong>Direction</strong> is the side the system is watching for. <strong>Downside</strong> means price has entered an area of strength and a pullback is the setup. <strong>Upside</strong> means price has entered an area of weakness and a bounce is the setup. <strong>Chart</strong> is the bar size the signal was measured on. The table lists names and direction only, with no price levels. See how past calls have fared in the <a href="audit.html" data-track="click_audit_legend">performance audit</a>.</p>
   </section>
 
   <section class="wrap section" id="how" aria-labelledby="how-h" style="padding-top:0">
@@ -256,12 +257,12 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       <div class="card">
         <h3>X</h3>
         <p>The strongest hourly setups, posted as they appear. Names and direction only.</p>
-        <a class="btn primary" data-x href="https://x.com/SpIendidVision" target="_blank" rel="noopener noreferrer">@SpIendidVision</a>
+        <a class="btn primary" data-x data-track="click_x_follow_card" href="https://x.com/SpIendidVision" target="_blank" rel="noopener noreferrer">@SpIendidVision</a>
       </div>
       <div class="card" id="discord-card" hidden>
         <h3>Discord</h3>
         <p>Every scan, across all four chart sizes.</p>
-        <a class="btn primary" id="discord-link" href="#" target="_blank" rel="noopener noreferrer">Join the Discord</a>
+        <a class="btn primary" id="discord-link" data-track="click_discord" href="#" target="_blank" rel="noopener noreferrer">Join the Discord</a>
       </div>
     </div>
   </section>
@@ -277,8 +278,8 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 
 <footer>
   <div class="wrap">
-    <span>&copy; 2026 Splendidvision · <a href="audit.html">Performance audit</a></span>
-    <span>No cookies. No tracking.</span>
+    <span>&copy; 2026 Splendidvision · <a href="audit.html" data-track="click_audit_footer">Performance audit</a></span>
+    <span><a href="privacy.html" data-track="click_privacy_footer">Privacy</a></span>
   </div>
 </footer>
 
@@ -366,6 +367,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       b.type = 'button';
       b.className = 'chip';
       b.id = 'chip-' + n.toLowerCase();
+      b.setAttribute('data-track', 'filter_' + n.toLowerCase());
       b.textContent = n + ' ' + counts[n];
       b.setAttribute('aria-pressed', n === filter ? 'true' : 'false');
       b.addEventListener('click', function () {
