@@ -1,7 +1,19 @@
 {
-  "updated": "2026-12-03T12:00:00-05:00",
+  "updated": "2026-12-03T13:00:00-05:00",
   "sample": false,
   "signals": [
+    {
+      "time": "2026-12-03T13:00:00-05:00",
+      "ticker": "NXPI",
+      "direction": "Downside",
+      "timeframe": "Weekly"
+    },
+    {
+      "time": "2026-12-03T13:00:00-05:00",
+      "ticker": "NOC",
+      "direction": "Downside",
+      "timeframe": "Daily"
+    },
     {
       "time": "2026-12-03T12:00:00-05:00",
       "ticker": "CSCO",
