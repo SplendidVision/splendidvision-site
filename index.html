@@ -74,6 +74,17 @@ p { margin: 0; }
 
 /* Sections */
 .section { padding-block: clamp(48px, 8vw, 84px); }
+
+/* Transparency */
+.trust-wrap { padding-top: clamp(32px, 5vw, 56px); }
+.trust { display: grid; grid-template-columns: 1fr 1.2fr; gap: 24px clamp(28px, 5vw, 64px); align-items: start; padding: clamp(24px, 4vw, 44px); border: 1px solid var(--line); border-radius: 16px; background: linear-gradient(160deg, #0e1526 0%, var(--panel) 65%); }
+.trust-eyebrow { margin-bottom: 10px; color: var(--accent); font-weight: 700; font-size: 0.8rem; letter-spacing: 0.16em; text-transform: uppercase; }
+.trust h2 { font-size: clamp(1.8rem, 3.8vw, 2.6rem); }
+.trust ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.trust li { position: relative; padding-left: 28px; font-size: 1.1rem; color: #dfe5f3; }
+.trust li::before { content: ''; position: absolute; left: 3px; top: 0.6em; width: 9px; height: 9px; background: var(--accent); transform: rotate(45deg); border-radius: 1px; }
+.credo { margin-top: 24px; padding-top: 18px; border-top: 1px solid #2a3450; font-family: var(--font-display); font-style: italic; font-size: clamp(1.15rem, 2.2vw, 1.35rem); line-height: 1.35; color: #f3dcb4; }
+.trust-link { display: inline-block; margin-top: 16px; font-weight: 600; }
 .section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 24px; margin-bottom: 22px; }
 .meta { color: var(--muted); font-size: 0.95rem; font-variant-numeric: tabular-nums; }
 .note { margin-bottom: 16px; padding: 12px 14px; border: 1px dashed #5b4a2a; border-radius: 8px; color: #e8d3a8; background: rgba(229, 183, 111, 0.07); font-size: 0.95rem; }
@@ -129,6 +140,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 
 @media (max-width: 760px) {
   .how { grid-template-columns: 1fr; }
+  .trust { grid-template-columns: 1fr; }
   th, td { padding: 10px 12px; }
 }
 </style>
@@ -142,6 +154,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     <nav class="topbar" aria-label="Primary">
       <a class="wordmark" href="#top">Splendidvision</a>
       <div class="navlinks">
+        <a href="#transparency" data-track="nav_transparency">Transparency</a>
         <a href="#signals" data-track="nav_signals">Signals</a>
         <a href="audit.html" data-track="nav_audit">Audit</a>
         <a href="#how" data-track="nav_how">How it works</a>
@@ -166,6 +179,26 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 </header>
 
 <main>
+  <section class="wrap trust-wrap" id="transparency" aria-labelledby="transparency-h">
+    <div class="trust">
+      <div>
+        <p class="trust-eyebrow">Our promise</p>
+        <h2 id="transparency-h">At SplendidVision, transparency matters.</h2>
+      </div>
+      <div>
+        <ul>
+          <li>My charts are authentic.</li>
+          <li>My predictions are timestamped.</li>
+          <li>My results are documented.</li>
+          <li>My performance includes both successes and failures.</li>
+          <li>Graphics may be enhanced for readability, but the underlying market data is never altered.</li>
+        </ul>
+        <p class="credo">Credibility should be earned, not advertised.</p>
+        <a class="trust-link" href="audit.html" data-track="click_audit_transparency">See how every call is scored &rarr;</a>
+      </div>
+    </div>
+  </section>
+
   <section class="wrap section" id="signals" aria-labelledby="signals-h">
     <div class="section-head">
       <h2 id="signals-h">Latest signals</h2>
