@@ -1,7 +1,61 @@
 {
-  "updated": "2026-12-03T11:00:00-05:00",
+  "updated": "2026-12-03T12:00:00-05:00",
   "sample": false,
   "signals": [
+    {
+      "time": "2026-12-03T12:00:00-05:00",
+      "ticker": "CSCO",
+      "direction": "Downside",
+      "timeframe": "Daily"
+    },
+    {
+      "time": "2026-12-03T12:00:00-05:00",
+      "ticker": "NBIS",
+      "direction": "Downside",
+      "timeframe": "Hourly"
+    },
+    {
+      "time": "2026-12-03T12:00:00-05:00",
+      "ticker": "WMB",
+      "direction": "Downside",
+      "timeframe": "Daily"
+    },
+    {
+      "time": "2026-12-03T12:00:00-05:00",
+      "ticker": "ARM",
+      "direction": "Downside",
+      "timeframe": "Hourly"
+    },
+    {
+      "time": "2026-12-03T12:00:00-05:00",
+      "ticker": "NTAP",
+      "direction": "Downside",
+      "timeframe": "Hourly"
+    },
+    {
+      "time": "2026-12-03T12:00:00-05:00",
+      "ticker": "AKAM",
+      "direction": "Downside",
+      "timeframe": "Daily"
+    },
+    {
+      "time": "2026-12-03T12:00:00-05:00",
+      "ticker": "AMD",
+      "direction": "Downside",
+      "timeframe": "Hourly"
+    },
+    {
+      "time": "2026-12-03T12:00:00-05:00",
+      "ticker": "MLM",
+      "direction": "Downside",
+      "timeframe": "Hourly"
+    },
+    {
+      "time": "2026-12-03T12:00:00-05:00",
+      "ticker": "TER",
+      "direction": "Downside",
+      "timeframe": "Hourly"
+    },
     {
       "time": "2026-12-03T11:00:00-05:00",
       "ticker": "PANW",
