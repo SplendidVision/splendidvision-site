@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trading Expectancy Calculator · Splendidvision</title>
+<meta name="description" content="A high win rate can still lose money. Enter a win rate and the average size of wins and losses to see the expected return per trade and the break-even win rate.">
+<meta name="theme-color" content="#05070d">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Trading Expectancy Calculator · Splendidvision">
+<meta property="og:description" content="What is a win rate really worth? See the expected return per trade and the break-even win rate.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2305070d'/%3E%3Cpath d='M16 5l2.6 7.4L26 16l-7.4 2.6L16 27l-2.6-8.4L6 16l7.4-3.6z' fill='%23e5b76f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tools.css">
+<link rel="stylesheet" href="site.css">
+<noscript><style>[data-menu]{display:none}.menu-fallback{display:inline!important}</style></noscript>
+<style>
+.hero-inner { padding-bottom: clamp(48px, 8vw, 88px); }
+.section.tight { padding-top: clamp(24px, 4vw, 40px); }
+
+/* Calculator card */
+.calc-card { padding: clamp(18px, 3vw, 28px); }
+.calc-card h2 { font-size: clamp(1.4rem, 3vw, 1.8rem); }
+.calc-sub { margin-top: 4px; color: var(--muted); font-size: 0.95rem; }
+.calc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(16px, 3vw, 28px); margin-top: 20px; align-items: start; }
+@media (max-width: 860px) { .calc { grid-template-columns: minmax(0, 1fr); } }
+
+/* Inputs */
+.ctl + .ctl { margin-top: 22px; }
+.ctl-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.ctl-head label { font-weight: 600; }
+.field { display: inline-flex; align-items: center; gap: 2px; min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; background: #080c17; color: var(--ink); }
+.field:focus-within { border-color: var(--accent); outline: 2px solid var(--accent); outline-offset: 2px; }
+.field[data-invalid] { border-color: var(--down); }
+.field input { width: 5.2ch; min-width: 0; padding: 0; border: 0; background: transparent; color: var(--ink); font: inherit; font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; -moz-appearance: textfield; appearance: textfield; }
+.field input:focus-visible { outline: 0; }
+.field input::-webkit-outer-spin-button, .field input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.field .unit { color: var(--muted); font-weight: 600; }
+.hint { margin-top: 2px; color: var(--muted); font-size: 0.88rem; }
+.hint[data-err] { color: var(--down); }
+
+.rng { --pct: 50%; display: block; width: 100%; height: 44px; margin: 0; padding: 0; background: transparent; cursor: pointer; -webkit-appearance: none; appearance: none; }
+.rng::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(to right, var(--accent) var(--pct), #22304d var(--pct)); }
+.rng::-moz-range-track { height: 6px; border-radius: 3px; background: #22304d; }
+.rng::-moz-range-progress { height: 6px; border-radius: 3px; background: var(--accent); }
+.rng::-webkit-slider-thumb { -webkit-appearance: none; box-sizing: border-box; width: 22px; height: 22px; margin-top: -8px; border-radius: 50%; border: 2px solid var(--accent); background: #f4e6c8; box-shadow: 0 0 0 4px rgba(229, 183, 111, 0.15); }
+.rng::-moz-range-thumb { box-sizing: border-box; width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--accent); background: #f4e6c8; box-shadow: 0 0 0 4px rgba(229, 183, 111, 0.15); }
+.rng:focus-visible { outline-offset: 0; border-radius: 8px; }
+
+/* Results */
+.results { padding: 18px 20px; border: 1px solid var(--line); border-radius: 12px; background: #080c17; min-width: 0; }
+.results h3 { font-family: var(--font-body); font-size: 0.9rem; font-weight: 600; color: var(--muted); letter-spacing: 0.02em; }
+.big { margin-top: 6px; font-size: clamp(2.6rem, 8vw, 3.3rem); line-height: 1.1; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.big.neg { color: var(--down); }
+.big.pos { color: var(--up); }
+.pill { display: inline-block; margin-top: 8px; padding: 2px 12px; border: 1px solid transparent; border-radius: 999px; font-size: 0.85rem; font-weight: 700; }
+.pill.neg { color: var(--down); background: rgba(240, 144, 127, 0.1); border-color: rgba(240, 144, 127, 0.35); }
+.pill.pos { color: var(--up); background: rgba(111, 216, 164, 0.1); border-color: rgba(111, 216, 164, 0.35); }
+.pill.zero { color: var(--ink); border-color: var(--line); }
+.formula { margin-top: 8px; color: var(--muted); font-size: 0.88rem; font-variant-numeric: tabular-nums; }
+.kv { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+.kv span { color: #c3ccdf; }
+.kv b { font-size: 1.5rem; font-variant-numeric: tabular-nums; }
+.bars { display: grid; gap: 14px; margin-top: 16px; }
+.bar-head { display: flex; justify-content: space-between; gap: 12px; font-size: 0.92rem; color: #c3ccdf; }
+.bar-head b { font-variant-numeric: tabular-nums; }
+.fill { transition: width 0.25s ease; }
+@media (prefers-reduced-motion: reduce) { .fill { transition: none; } }
+.summary { margin-top: 16px; color: #cdd5e6; font-size: 0.97rem; }
+.foot { margin-top: 12px; color: var(--muted); font-size: 0.85rem; }
+.res-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.copy-status { min-height: 1.5em; margin-top: 8px; color: var(--muted); font-size: 0.88rem; }
+details.post { margin-top: 6px; color: var(--muted); font-size: 0.88rem; }
+details.post summary { cursor: pointer; width: fit-content; }
+details.post p { margin-top: 8px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; color: #c3ccdf; overflow-wrap: anywhere; user-select: all; }
+</style>
+<script src="analytics.js" defer></script>
+<script src="site.js" defer></script>
+</head>
+<body>
+
+<header class="hero" id="top">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="wrap hero-inner">
+    <nav class="topbar" aria-label="Primary">
+      <a class="wordmark" href="index.html" data-track="nav_wordmark">Splendidvision</a>
+      <div class="navlinks">
+        <a href="index.html" data-track="nav_home">&larr; Home</a>
+        <a href="index.html#signals" data-track="nav_signals">Signals</a>
+        <a href="audit.html" data-track="nav_audit">Audit</a>
+        <div class="menu" data-menu>
+          <button class="menu-btn" type="button" aria-expanded="false" aria-controls="tools-menu" data-current>Tools <svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="menu-list" id="tools-menu" hidden>
+            <a href="expectancy.html" aria-current="page" data-track="nav_tools_expectancy"><strong>Trading Expectancy Calculator</strong><span>What a win rate is really worth</span></a>
+            <hr class="menu-sep">
+            <a class="menu-all" href="tools.html" data-track="nav_tools_all">All tools</a>
+          </div>
+        </div>
+        <a class="menu-fallback" href="tools.html" aria-current="page">Tools</a>
+      </div>
+    </nav>
+    <div class="hero-copy">
+      <p class="eyebrow">Tools</p>
+      <h1>Trading Expectancy Calculator</h1>
+      <p class="lede">A high win rate can still lose money. Set a win rate and the average size of wins and losses to see what each trade is expected to return, and the win rate it takes just to break even.</p>
+      <div class="actions">
+        <a class="btn primary" href="#calculator" data-track="click_calculator_hero">Try the calculator</a>
+        <a class="btn ghost" href="tools.html" data-track="click_tools_hero">&larr; All tools</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="wrap section tight" id="calculator" aria-labelledby="calc-h">
+    <div class="panel calc-card">
+      <h2 id="calc-h">Trading expectancy calculator</h2>
+      <p class="calc-sub">Illustrative mathematical model, not actual SplendidVision results.</p>
+      <noscript><p class="calc-sub">The calculator needs JavaScript to recalculate. The numbers shown are for the starting example.</p></noscript>
+
+      <div class="calc">
+        <div class="inputs">
+          <div class="ctl">
+            <div class="ctl-head">
+              <label for="w-num">Win rate</label>
+              <span class="field" id="w-field"><input id="w-num" type="number" inputmode="decimal" min="0" max="100" step="1" value="85" aria-describedby="w-hint"><span class="unit" aria-hidden="true">%</span></span>
+            </div>
+            <input class="rng" id="w-range" type="range" min="0" max="100" step="1" value="85" aria-label="Win rate, slider" style="--pct:85%">
+            <p class="hint" id="w-hint">How often a trade ends as a winner.</p>
+          </div>
+
+          <div class="ctl">
+            <div class="ctl-head">
+              <label for="a-num">Average winning return</label>
+              <span class="field" id="a-field"><span class="unit" aria-hidden="true">+</span><input id="a-num" type="number" inputmode="decimal" min="0.01" max="100" step="0.1" value="0.5" aria-describedby="a-hint"><span class="unit" aria-hidden="true">%</span></span>
+            </div>
+            <input class="rng" id="a-range" type="range" min="0.1" max="20" step="0.1" value="0.5" aria-label="Average winning return, slider" style="--pct:2.01%">
+            <p class="hint" id="a-hint">The typical gain on a winning trade, as a percent of the amount put in.</p>
+          </div>
+
+          <div class="ctl">
+            <div class="ctl-head">
+              <label for="l-num">Average losing return</label>
+              <span class="field" id="l-field"><span class="unit" aria-hidden="true">&minus;</span><input id="l-num" type="number" inputmode="decimal" min="0.01" max="100" step="0.1" value="6.0" aria-describedby="l-hint"><span class="unit" aria-hidden="true">%</span></span>
+            </div>
+            <input class="rng" id="l-range" type="range" min="0.1" max="30" step="0.1" value="6.0" aria-label="Average losing return, slider" style="--pct:19.7%">
+            <p class="hint" id="l-hint">The typical loss on a losing trade. Enter the size; it is applied as a loss.</p>
+          </div>
+        </div>
+
+        <div class="results" aria-labelledby="res-h">
+          <h3 id="res-h">Expected return per trade</h3>
+          <div class="big neg num" id="r-total">&minus;0.48%</div>
+          <span class="pill neg" id="r-status">Negative expectancy</span>
+          <p class="formula num" id="r-formula">85% &times; 0.5% &minus; 15% &times; 6.0%</p>
+
+          <div class="kv"><span>Break-even win rate</span><b id="r-be">92.3%</b></div>
+
+          <div class="bars">
+            <div>
+              <div class="bar-head"><span>Expected contribution from winners</span><b class="pos" id="r-win">+0.42%</b></div>
+              <div class="track" aria-hidden="true"><div class="fill" id="f-win" style="width:47.2%;background:var(--up)"></div></div>
+            </div>
+            <div>
+              <div class="bar-head"><span>Expected contribution from losers</span><b class="neg" id="r-loss">&minus;0.90%</b></div>
+              <div class="track" aria-hidden="true"><div class="fill" id="f-loss" style="width:100%;background:var(--down)"></div></div>
+            </div>
+          </div>
+
+          <p class="summary" id="r-summary">Winning 85% of trades with average wins of +0.5% and average losses of &minus;6.0% gives an expected return of &minus;0.48% per trade. At those sizes a win rate of 92.3% is needed to break even; 85% is 7.3 points below that.</p>
+          <p class="foot">Assumes comparable capital exposure per trade. Excludes fees, slippage and compounding.</p>
+
+          <div class="res-actions">
+            <button class="btn primary" type="button" id="copy" data-track="calc_copy_post">Copy illustrative post</button>
+            <button class="btn ghost" type="button" id="reset" data-track="calc_reset">Reset</button>
+          </div>
+          <p class="copy-status" id="copy-status" role="status"></p>
+          <details class="post" id="post-box">
+            <summary>See the post text</summary>
+            <p id="post-text"></p>
+          </details>
+        </div>
+      </div>
+      <p class="sr-only" id="live" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="wrap section" id="how" aria-labelledby="how-h">
+    <div class="section-head">
+      <h2 id="how-h">How to read it</h2>
+    </div>
+    <ul class="cards">
+      <li>
+        <h3>Expected return per trade</h3>
+        <p>The average result of one trade if the same win rate and the same average sizes held over many trades. It is the win rate times the average win, minus the loss rate times the average loss.</p>
+      </li>
+      <li>
+        <h3>Break-even win rate</h3>
+        <p>The win rate at which the expected return is exactly zero for the sizes you entered: the average loss divided by the average win plus the average loss. The larger the average loss is next to the average win, the higher this number climbs.</p>
+      </li>
+      <li>
+        <h3>What a high win rate can hide</h3>
+        <p>A win rate says how often a trade wins, not how much it makes or gives back. A run of small wins can be erased by a few large losses. Expectancy puts frequency and size together.</p>
+      </li>
+      <li>
+        <h3>What it leaves out</h3>
+        <p>Fees, slippage, taxes, compounding, position sizing, the order of wins and losses, and how widely real results scatter around an average. It also assumes the averages you enter keep holding, which real markets rarely guarantee.</p>
+      </li>
+    </ul>
+  </section>
+
+  <section class="disclaimer" aria-labelledby="disc-h">
+    <div class="wrap">
+      <h2 id="disc-h">Important</h2>
+      <p>This calculator is an illustrative mathematical model for general information and education only. It uses only the numbers you enter. It does not use real trading data, and its output is not a result, a forecast or a recommendation. Nothing here is investment, legal or tax advice, or an offer to buy or sell any security.</p>
+      <p>The model assumes comparable capital exposure per trade and leaves out fees, slippage, taxes and compounding. Past results do not predict future results, and trading involves a risk of loss. For how the scan's actual calls have been scored, see the <a href="audit.html" data-track="click_audit_disclaimer">Performance audit</a>. Do your own research and speak with a licensed professional before you make decisions.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><a href="tools.html" data-track="click_tools_footer">&larr; All tools</a> · <a href="index.html" data-track="click_home_footer">Home</a></span>
+    <span>&copy; 2026 Splendidvision · <a href="audit.html" data-track="click_audit_footer">Performance audit</a> · <a href="privacy.html" data-track="click_privacy_footer">Privacy</a></span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  var CONFIG = { SHARE_URL: 'splendidvision.com/expectancy', POST_LIMIT: 280 };
+  var DEFAULTS = { w: 85, a: 0.5, l: 6 };
+  var MINUS = '−';
+
+  /* ---------- The math ---------- */
+  // Round half away from zero. The tiny nudge keeps values like 0.475 (stored as 0.47499999...) from rounding the wrong way.
+  function roundHalfAway(x, dp) {
+    var f = Math.pow(10, dp);
+    var v = Math.round((Math.abs(x) + 1e-9) * f) / f;
+    return x < 0 && v !== 0 ? -v : v;
+  }
+
+  // w is the win rate in percent. a and l are the average win and the average loss size, in percent.
+  function compute(w, a, l) {
+    var p = w / 100;
+    var winExact = p * a;
+    var lossExact = -(1 - p) * l;
+    var totalExact = winExact + lossExact;
+    var total = roundHalfAway(totalExact, 2);
+    var loss = roundHalfAway(lossExact, 2);
+    // Winners are shown as total minus losers, so the two bars always add up to the headline number.
+    var win = roundHalfAway(total - loss, 2);
+    var beExact = (a + l) > 0 ? l / (a + l) * 100 : 0;
+    var biggest = Math.max(winExact, -lossExact);
+    return {
+      w: w, a: a, l: l,
+      total: total, win: win, loss: loss,
+      be: roundHalfAway(beExact, 1),
+      gap: roundHalfAway(Math.abs(w - beExact), 1),
+      aboveBe: w >= beExact,
+      winFill: biggest > 0 ? winExact / biggest * 100 : 0,
+      lossFill: biggest > 0 ? -lossExact / biggest * 100 : 0,
+      status: total > 0 ? 'pos' : total < 0 ? 'neg' : 'zero'
+    };
+  }
+
+  /* ---------- Text ---------- */
+  function sign(x) { return x > 0 ? '+' : x < 0 ? MINUS : ''; }
+  function signed(x, dp) { return sign(x) + Math.abs(x).toFixed(dp) + '%'; }
+  function trim1(x) { var r = roundHalfAway(x, 1); return Math.abs(r - Math.round(r)) < 1e-9 ? String(Math.round(r)) : r.toFixed(1); }
+  function size(x) { var r = roundHalfAway(x, 2); return Math.abs(r * 10 - Math.round(r * 10)) < 1e-9 ? r.toFixed(1) : r.toFixed(2); }
+
+  function statusText(s) { return s === 'pos' ? 'Positive expectancy' : s === 'neg' ? 'Negative expectancy' : 'About break-even'; }
+
+  function summaryText(r) {
+    var where = r.gap === 0 ? 'about equal to that' : trim1(r.gap) + ' points ' + (r.aboveBe ? 'above' : 'below') + ' that';
+    return 'Winning ' + trim1(r.w) + '% of trades with average wins of +' + size(r.a) + '% and average losses of ' + MINUS + size(r.l) +
+      '% gives an expected return of ' + signed(r.total, 2) + ' per trade. At those sizes a win rate of ' + r.be.toFixed(1) +
+      '% is needed to break even; ' + trim1(r.w) + '% is ' + where + '.';
+  }
+
+  function postText(r) {
+    var url = CONFIG.SHARE_URL;
+    var s1 = 'Illustrative math, not actual results: win ' + trim1(r.w) + '% of trades at +' + size(r.a) + '% and lose ' + trim1(100 - r.w) +
+      '% at ' + MINUS + size(r.l) + '%, and the expected return is ' + signed(r.total, 2) + ' per trade.';
+    var s2 = ' The break-even win rate for those sizes is ' + r.be.toFixed(1) + '%.';
+    var s3 = " A win rate alone doesn't show edge.";
+    var tail = ' ' + url;
+    var text = s1 + s2 + s3 + tail;
+    if (text.length > CONFIG.POST_LIMIT) text = s1 + s2 + tail;
+    if (text.length > CONFIG.POST_LIMIT) text = s1 + tail;
+    return text;
+  }
+
+  /* ---------- Page wiring ---------- */
+  function $(id) { return document.getElementById(id); }
+  var rows = {
+    w: { num: $('w-num'), rng: $('w-range'), field: $('w-field'), hint: $('w-hint'), min: 0, max: 100, dp: 1, label: 'Win rate', valuetext: function (v) { return trim1(v) + ' percent'; }, shown: function (v) { return String(roundHalfAway(v, 1)); }, range: 'Enter a number from 0 to 100.' },
+    a: { num: $('a-num'), rng: $('a-range'), field: $('a-field'), hint: $('a-hint'), min: 0.01, max: 100, dp: 2, label: 'Average winning return', valuetext: function (v) { return 'plus ' + size(v) + ' percent'; }, shown: function (v) { return size(v); }, range: 'Enter a number from 0.01 to 100.' },
+    l: { num: $('l-num'), rng: $('l-range'), field: $('l-field'), hint: $('l-hint'), min: 0.01, max: 100, dp: 2, label: 'Average losing return', valuetext: function (v) { return 'minus ' + size(v) + ' percent'; }, shown: function (v) { return size(v); }, range: 'Enter a number from 0.01 to 100.' }
+  };
+  var hintText = { w: rows.w.hint.textContent, a: rows.a.hint.textContent, l: rows.l.hint.textContent };
+  var state = { w: DEFAULTS.w, a: DEFAULTS.a, l: DEFAULTS.l };
+  var used = false, liveTimer = 0, copyTimer = 0;
+
+  function clamp(v, lo, hi) { return Math.min(Math.max(v, lo), hi); }
+
+  function setPct(k) {
+    var row = rows[k];
+    var lo = parseFloat(row.rng.min), hi = parseFloat(row.rng.max);
+    row.rng.style.setProperty('--pct', (clamp((state[k] - lo) / (hi - lo), 0, 1) * 100).toFixed(2) + '%');
+  }
+
+  function setInvalid(k, msg) {
+    var row = rows[k];
+    if (msg) {
+      row.field.setAttribute('data-invalid', '');
+      row.num.setAttribute('aria-invalid', 'true');
+      row.hint.textContent = msg;
+      row.hint.setAttribute('data-err', '');
+    } else {
+      row.field.removeAttribute('data-invalid');
+      row.num.removeAttribute('aria-invalid');
+      row.hint.textContent = hintText[k];
+      row.hint.removeAttribute('data-err');
+    }
+  }
+
+  function track(name, label) {
+    try { if (window.svAnalytics && window.svAnalytics.track) window.svAnalytics.track(name, { label: label }); } catch (e) { /* ignore */ }
+  }
+  function firstUse(label) { if (!used) { used = true; track('calc_use', label); } }
+
+  function render() {
+    var r = compute(state.w, state.a, state.l);
+    var total = $('r-total');
+    total.textContent = signed(r.total, 2);
+    total.className = 'big num' + (r.status === 'zero' ? '' : ' ' + r.status);
+    var pill = $('r-status');
+    pill.textContent = statusText(r.status);
+    pill.className = 'pill ' + r.status;
+    $('r-formula').textContent = trim1(r.w) + '% × ' + size(r.a) + '% ' + MINUS + ' ' + trim1(100 - r.w) + '% × ' + size(r.l) + '%';
+    $('r-be').textContent = r.be.toFixed(1) + '%';
+    $('r-win').textContent = signed(r.win, 2);
+    $('r-loss').textContent = signed(r.loss, 2);
+    $('f-win').style.width = r.winFill.toFixed(1) + '%';
+    $('f-loss').style.width = r.lossFill.toFixed(1) + '%';
+    $('r-summary').textContent = summaryText(r);
+    $('post-text').textContent = postText(r);
+    ['w', 'a', 'l'].forEach(function (k) {
+      setPct(k);
+      rows[k].rng.setAttribute('aria-valuetext', rows[k].valuetext(state[k]));
+    });
+    clearTimeout(liveTimer);
+    liveTimer = setTimeout(function () {
+      $('live').textContent = 'Expected return per trade ' + signed(r.total, 2) + '. Break-even win rate ' + r.be.toFixed(1) + '%.';
+    }, 700);
+    return r;
+  }
+
+  function setValue(k, v, from) {
+    var row = rows[k];
+    state[k] = v;
+    if (from !== 'num') row.num.value = row.shown(v);
+    if (from !== 'rng') row.rng.value = String(clamp(v, parseFloat(row.rng.min), parseFloat(row.rng.max)));
+    setInvalid(k, null);
+    render();
+  }
+
+  ['w', 'a', 'l'].forEach(function (k) {
+    var row = rows[k];
+
+    row.rng.addEventListener('input', function () {
+      var v = parseFloat(row.rng.value);
+      if (isNaN(v)) return;
+      firstUse(row.label);
+      setValue(k, v, 'rng');
+      row.num.value = row.shown(v);
+    });
+
+    row.num.addEventListener('input', function () {
+      firstUse(row.label);
+      var raw = row.num.value.trim();
+      var v = Math.abs(parseFloat(raw));   // a minus sign typed by mistake is read as the size
+      if (raw === '' || isNaN(v)) { setInvalid(k, row.range); return; }
+      if (v < row.min || v > row.max) { setInvalid(k, row.range); return; }
+      v = roundHalfAway(v, row.dp);
+      setValue(k, v, 'num');
+    });
+
+    // On leaving the box, put a sensible number back in it.
+    row.num.addEventListener('change', function () {
+      var v = Math.abs(parseFloat(row.num.value));
+      if (isNaN(v)) v = state[k];
+      v = roundHalfAway(clamp(v, row.min, row.max), row.dp);
+      setValue(k, v, 'blur');
+      row.num.value = row.shown(v);
+    });
+  });
+
+  $('reset').addEventListener('click', function () {
+    setValue('w', DEFAULTS.w, 'blur'); setValue('a', DEFAULTS.a, 'blur'); setValue('l', DEFAULTS.l, 'blur');
+    rows.w.num.value = rows.w.shown(DEFAULTS.w);
+    rows.a.num.value = rows.a.shown(DEFAULTS.a);
+    rows.l.num.value = rows.l.shown(DEFAULTS.l);
+    setStatus('Back to the starting example.');
+  });
+
+  /* ---------- Copy the post ---------- */
+  function setStatus(msg) { $('copy-status').textContent = msg; }
+
+  function legacyCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '0';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function copyPost() {
+    var text = postText(compute(state.w, state.a, state.l));
+    var btn = $('copy');
+
+    function done() {
+      btn.textContent = 'Copied ✓';
+      setStatus('Copied. Paste it into a post. It says the numbers are illustrative.');
+      clearTimeout(copyTimer);
+      copyTimer = setTimeout(function () { btn.textContent = 'Copy illustrative post'; setStatus(''); }, 2500);
+    }
+    function failed() {
+      var box = $('post-box');
+      box.open = true;
+      var sel = window.getSelection();
+      if (sel && document.createRange) {
+        var range = document.createRange();
+        range.selectNodeContents($('post-text'));
+        sel.removeAllRanges();
+        sel.addRange(range);
+      }
+      setStatus('Could not copy automatically. The text is selected below; press Ctrl+C or Cmd+C.');
+    }
+
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(done, function () { legacyCopy(text) ? done() : failed(); });
+    } else {
+      legacyCopy(text) ? done() : failed();
+    }
+  }
+  $('copy').addEventListener('click', copyPost);
+
+  // Exposed so the math can be checked directly.
+  window.svExpectancy = { compute: compute, postText: postText, summaryText: summaryText };
+
+  render();
+})();
+</script>
+<script src="sky.js"></script>
+</body>
+</html>

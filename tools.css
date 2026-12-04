@@ -1,0 +1,75 @@
+/* Base look for the Tools pages (tools.html and every tool). Same night-sky style as the home and audit pages.
+   A tool page links this file and adds only what is specific to that tool. */
+:root {
+  --bg: #05070d;
+  --panel: #0b101d;
+  --line: #1c2539;
+  --ink: #e9edf7;
+  --muted: #9aa5bd;
+  --accent: #e5b76f;
+  --up: #6fd8a4;
+  --down: #f0907f;
+  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 1.0625rem; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.wrap { width: 100%; max-width: 1040px; margin-inline: auto; padding-inline: max(16px, 4vw); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 600; line-height: 1.15; text-wrap: balance; margin: 0; }
+h2 { font-size: clamp(1.6rem, 3.4vw, 2.1rem); }
+p { margin: 0; }
+
+/* Hero */
+.hero { position: relative; overflow: hidden; background: var(--bg); }
+#sky { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.hero-inner { position: relative; z-index: 1; padding-bottom: clamp(72px, 11vw, 120px); }
+.topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding-block: 22px; }
+.wordmark { color: var(--ink); text-decoration: none; font-weight: 700; font-size: 1rem; letter-spacing: 0.32em; text-transform: uppercase; }
+.navlinks a { color: var(--muted); text-decoration: none; }
+.navlinks a:hover { color: var(--ink); }
+.navlinks a[aria-current="page"] { color: var(--ink); border-bottom: 1px solid var(--accent); }
+.hero-copy { padding-top: clamp(28px, 6vw, 60px); max-width: 720px; }
+.eyebrow { margin-bottom: 14px; color: var(--accent); font-size: 0.82rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; }
+.hero h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); letter-spacing: -0.01em; }
+.lede { margin-top: 20px; color: #cdd5e6; font-size: clamp(1.05rem, 2.2vw, 1.2rem); max-width: 60ch; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 20px; border-radius: 999px; font: inherit; font-weight: 600; font-size: 1rem; text-decoration: none; border: 1px solid transparent; cursor: pointer; }
+.btn.primary { background: var(--accent); color: #1a1205; }
+.btn.primary:hover { background: #f0c887; }
+.btn.ghost { color: var(--ink); border-color: #3a4560; background: rgba(5, 7, 13, 0.45); }
+.btn.ghost:hover { border-color: var(--accent); }
+
+/* Sections and panels */
+.section { padding-block: clamp(40px, 7vw, 72px); }
+.section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 24px; margin-bottom: 18px; }
+.meta { color: var(--muted); font-size: 0.95rem; }
+.panel { padding: 20px 22px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); min-width: 0; }
+.panel h3 { font-size: 1.15rem; }
+.num { font-variant-numeric: tabular-nums; }
+.pos { color: var(--up); }
+.neg { color: var(--down); }
+.dim { color: var(--muted); }
+.track { margin-top: 6px; height: 9px; border-radius: 5px; background: #172036; overflow: hidden; }
+.fill { height: 100%; border-radius: 5px; }
+
+/* Cards on the Tools page and the "how to read it" notes */
+.cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.cards li { padding: 18px 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+.cards h3 { font-size: 1.15rem; margin-bottom: 6px; }
+.cards p { color: #c3ccdf; font-size: 0.97rem; }
+.cards p + p { margin-top: 8px; }
+
+/* Disclaimer and footer */
+.disclaimer { border-top: 1px solid var(--line); padding-block: 36px; }
+.disclaimer h2 { font-size: 1.15rem; margin-bottom: 10px; }
+.disclaimer p { color: var(--muted); font-size: 0.95rem; max-width: 84ch; }
+.disclaimer p + p { margin-top: 10px; }
+footer { border-top: 1px solid var(--line); padding-block: 26px 40px; color: var(--muted); font-size: 0.9rem; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }

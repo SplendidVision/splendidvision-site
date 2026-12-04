@@ -1,0 +1,25 @@
+/* Shared by every page: the top menu, including the Tools dropdown.
+   Each page keeps its own inline styles; this file only adds what the pages have in common. */
+
+.topbar .navlinks { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; font-size: 0.95rem; }
+
+.menu { position: relative; display: inline-block; }
+.menu-btn { appearance: none; -webkit-appearance: none; background: none; border: 0; border-radius: 0; padding: 0; margin: 0; font: inherit; color: var(--muted); cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.menu-btn:hover, .menu-btn[aria-expanded="true"] { color: var(--ink); }
+.menu-btn[data-current] { color: var(--ink); border-bottom: 1px solid var(--accent); }
+.menu-btn svg { width: 10px; height: 6px; flex: none; transition: transform 0.15s ease; }
+.menu-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
+@media (prefers-reduced-motion: reduce) { .menu-btn svg { transition: none; } }
+
+.menu-list { position: absolute; top: calc(100% + 12px); left: 0; z-index: 40; width: max-content; min-width: 272px; max-width: calc(100vw - 24px); padding: 6px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55); }
+.menu-list[hidden] { display: none; }
+.topbar .menu-list a { display: block; padding: 10px 12px; border: 0; border-radius: 8px; color: var(--ink); text-decoration: none; line-height: 1.3; }
+.topbar .menu-list a:hover, .topbar .menu-list a:focus-visible { color: var(--ink); background: rgba(229, 183, 111, 0.13); }
+.topbar .menu-list a[aria-current="page"] { background: rgba(229, 183, 111, 0.08); border: 0; }
+.topbar .menu-list a strong { display: block; font-weight: 600; }
+.topbar .menu-list a span { display: block; margin-top: 2px; color: var(--muted); font-size: 0.84rem; }
+.topbar .menu-list .menu-sep { margin: 6px 8px; border: 0; border-top: 1px solid var(--line); }
+.topbar .menu-list a.menu-all { color: var(--muted); font-size: 0.92rem; }
+
+/* Without JavaScript the dropdown cannot open, so a plain link to the Tools page stands in for it. */
+.menu-fallback { display: none; }

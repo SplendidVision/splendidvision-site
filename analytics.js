@@ -131,6 +131,8 @@
 
   /* ---------- For the privacy page ---------- */
   var api = window.svAnalytics = {
+    /* Lets other scripts on the site send an event. It does nothing unless analytics is allowed and loaded. */
+    track: track,
     status: function () {
       return {
         on: loaded && !disabled,
