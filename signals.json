@@ -1,7 +1,115 @@
 {
-  "updated": "2026-12-03T15:00:00-05:00",
+  "updated": "2026-12-04T10:00:00-05:00",
   "sample": false,
   "signals": [
+    {
+      "time": "2026-12-04T10:00:00-05:00",
+      "ticker": "HPQ",
+      "direction": "Downside",
+      "timeframe": "Hourly"
+    },
+    {
+      "time": "2026-12-04T10:00:00-05:00",
+      "ticker": "ULTA",
+      "direction": "Downside",
+      "timeframe": "Hourly"
+    },
+    {
+      "time": "2026-12-04T10:00:00-05:00",
+      "ticker": "ADBE",
+      "direction": "Downside",
+      "timeframe": "Hourly"
+    },
+    {
+      "time": "2026-12-04T10:00:00-05:00",
+      "ticker": "GWW",
+      "direction": "Downside",
+      "timeframe": "Hourly"
+    },
+    {
+      "time": "2026-12-04T10:00:00-05:00",
+      "ticker": "ILMN",
+      "direction": "Upside",
+      "timeframe": "Hourly"
+    },
+    {
+      "time": "2026-12-04T10:00:00-05:00",
+      "ticker": "WDAY",
+      "direction": "Downside",
+      "timeframe": "Hourly"
+    },
+    {
+      "time": "2026-12-04T10:00:00-05:00",
+      "ticker": "BALL",
+      "direction": "Downside",
+      "timeframe": "Hourly"
+    },
+    {
+      "time": "2026-12-04T10:00:00-05:00",
+      "ticker": "CTSH",
+      "direction": "Downside",
+      "timeframe": "Hourly"
+    },
+    {
+      "time": "2026-12-04T10:00:00-05:00",
+      "ticker": "ROP",
+      "direction": "Downside",
+      "timeframe": "Hourly"
+    },
+    {
+      "time": "2026-12-04T10:00:00-05:00",
+      "ticker": "AMT",
+      "direction": "Downside",
+      "timeframe": "Hourly"
+    },
+    {
+      "time": "2026-12-04T10:00:00-05:00",
+      "ticker": "TYL",
+      "direction": "Downside",
+      "timeframe": "Hourly"
+    },
+    {
+      "time": "2026-12-04T10:00:00-05:00",
+      "ticker": "SHW",
+      "direction": "Downside",
+      "timeframe": "Hourly"
+    },
+    {
+      "time": "2026-12-04T10:00:00-05:00",
+      "ticker": "AWK",
+      "direction": "Downside",
+      "timeframe": "Hourly"
+    },
+    {
+      "time": "2026-12-04T10:00:00-05:00",
+      "ticker": "TPL",
+      "direction": "Downside",
+      "timeframe": "Hourly"
+    },
+    {
+      "time": "2026-12-04T10:00:00-05:00",
+      "ticker": "ESS",
+      "direction": "Downside",
+      "timeframe": "Hourly"
+    },
+    {
+      "time": "2026-12-04T10:00:00-05:00",
+      "ticker": "SNA",
+      "direction": "Downside",
+      "timeframe": "Hourly"
+    },
+    {
+      "time": "2026-12-04T10:00:00-05:00",
+      "ticker": "SPX",
+      "direction": "Upside",
+      "timeframe": "Hourly"
+    },
+    {
+      "time": "2026-12-04T10:00:00-05:00",
+      "ticker": "FIX",
+      "direction": "Upside",
+      "timeframe": "Hourly"
+    },
     {
       "time": "2026-12-03T13:00:00-05:00",
       "ticker": "NXPI",
