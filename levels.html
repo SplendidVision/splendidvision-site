@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pivot &amp; Fibonacci Levels · Splendidvision</title>
+<meta name="description" content="Pivot points and Fibonacci levels worked out from the last completed day, week or month of prices for the stocks in the Splendidvision scan, or from a high, low and close you enter.">
+<meta name="theme-color" content="#05070d">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pivot &amp; Fibonacci Levels · Splendidvision">
+<meta property="og:description" content="Reference levels from the last completed day, week or month for about 500 stocks, or from your own numbers.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2305070d'/%3E%3Cpath d='M16 5l2.6 7.4L26 16l-7.4 2.6L16 27l-2.6-8.4L6 16l7.4-3.6z' fill='%23e5b76f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tools.css">
+<link rel="stylesheet" href="site.css">
+<noscript><style>[data-menu]{display:none}.menu-fallback{display:inline!important}#status{display:none}</style></noscript>
+<style>
+.hero-inner { padding-bottom: clamp(48px, 8vw, 88px); }
+.section.tight { padding-top: clamp(24px, 4vw, 40px); }
+
+/* Tool card */
+.lv-card { padding: clamp(18px, 3vw, 28px); }
+.lv-card h2 { font-size: clamp(1.4rem, 3vw, 1.8rem); }
+.lv-sub { margin-top: 4px; color: var(--muted); font-size: 0.95rem; }
+.status { margin-top: 10px; color: #c3ccdf; font-size: 0.92rem; }
+.status[data-warn] { color: var(--accent); }
+.status .linklike { appearance: none; background: none; border: 0; padding: 0; margin-left: 6px; font: inherit; color: var(--accent); text-decoration: underline; cursor: pointer; }
+
+fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+legend, .lbl { padding: 0; font-weight: 600; }
+.controls { display: grid; gap: 20px; margin-top: 20px; }
+.row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px 28px; }
+.ctl { min-width: 0; }
+.ctl > legend, .ctl > .lbl { display: block; margin-bottom: 8px; }
+
+/* Segmented radio groups */
+.seg { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 999px; background: #080c17; }
+.seg input { position: absolute; width: 1px; height: 1px; opacity: 0; margin: 0; }
+.seg label { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 999px; color: var(--muted); font-weight: 600; cursor: pointer; user-select: none; }
+.seg label:hover { color: var(--ink); }
+.seg input:checked + label { background: var(--accent); color: #1a1205; }
+.seg input:focus-visible + label { outline: 2px solid var(--accent); outline-offset: 2px; }
+.seg input:disabled + label { opacity: 0.4; cursor: not-allowed; }
+
+/* Text boxes */
+.field { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; background: #080c17; color: var(--ink); }
+.field:focus-within { border-color: var(--accent); outline: 2px solid var(--accent); outline-offset: 2px; }
+.field[data-invalid] { border-color: var(--down); }
+.field input { width: 100%; min-width: 0; padding: 0; border: 0; background: transparent; color: var(--ink); font: inherit; font-weight: 700; font-variant-numeric: tabular-nums; }
+.field input:focus-visible { outline: 0; }
+.field input::placeholder { color: #66718b; font-weight: 400; }
+.field.tkr { width: 11ch; }
+.field.tkr input { text-transform: uppercase; letter-spacing: 0.04em; }
+.field.px { width: 9.5em; }
+.field .unit { color: var(--muted); font-weight: 600; }
+.hint { margin-top: 6px; color: var(--muted); font-size: 0.88rem; }
+.hint[data-err] { color: var(--down); }
+.picks { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-top: 8px; color: var(--muted); font-size: 0.88rem; }
+.chip { appearance: none; min-height: 32px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--ink); font: inherit; font-size: 0.88rem; font-weight: 600; cursor: pointer; }
+.chip:hover { border-color: var(--accent); }
+
+.base { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 4px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: #080c17; }
+.base span { color: var(--muted); }
+.base b { margin-left: 6px; color: var(--ink); font-variant-numeric: tabular-nums; }
+
+/* Results */
+.out { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(16px, 3vw, 28px); margin-top: 24px; align-items: start; }
+@media (max-width: 860px) { .out { grid-template-columns: minmax(0, 1fr); } }
+.results { padding: 18px 18px 14px; border: 1px solid var(--line); border-radius: 12px; background: #080c17; min-width: 0; }
+.results h3 { font-size: 1.25rem; }
+.results .cap { margin-top: 4px; color: var(--muted); font-size: 0.88rem; }
+.results .ctl { margin-top: 14px; }
+.lv { width: 100%; margin-top: 10px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.lv th, .lv td { padding: 9px 6px; text-align: right; border-top: 1px solid var(--line); white-space: nowrap; }
+.lv th:first-child, .lv td:first-child { padding-left: 2px; text-align: left; }
+.lv th:last-child, .lv td:last-child { padding-right: 2px; }
+.lv thead th { border-top: 0; color: var(--muted); font-size: 0.82rem; font-weight: 600; }
+.lv tbody th { font-weight: 600; color: #cdd5e6; }
+.lv td.v { font-weight: 700; }
+.lv tr.pv th, .lv tr.pv td { color: var(--accent); }
+.lv tr.cl th, .lv tr.cl td { background: rgba(229, 183, 111, 0.1); color: var(--accent); font-weight: 700; }
+.lv tr.cl th { border-radius: 6px 0 0 6px; padding-left: 8px; }
+.lv tr.cl td:last-child { border-radius: 0 6px 6px 0; padding-right: 8px; }
+.lv td.d { color: var(--muted); }
+.lv td.d.pos { color: var(--up); }
+.lv td.d.neg { color: var(--down); }
+.lv td.na { color: var(--muted); font-weight: 400; }
+.note { margin-top: 12px; color: var(--muted); font-size: 0.85rem; }
+.empty { margin-top: 20px; padding: 18px; border: 1px dashed var(--line); border-radius: 12px; color: var(--muted); }
+.res-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 20px; }
+.copy-status { color: var(--muted); font-size: 0.88rem; min-height: 1.5em; }
+details.post { margin-top: 10px; color: var(--muted); font-size: 0.88rem; }
+details.post summary { cursor: pointer; width: fit-content; }
+details.post pre { margin: 8px 0 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; color: #c3ccdf; font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; user-select: all; }
+</style>
+<script src="analytics.js" defer></script>
+<script src="site.js" defer></script>
+</head>
+<body>
+
+<header class="hero" id="top">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="wrap hero-inner">
+    <nav class="topbar" aria-label="Primary">
+      <a class="wordmark" href="index.html" data-track="nav_wordmark">Splendidvision</a>
+      <div class="navlinks">
+        <a href="index.html" data-track="nav_home">&larr; Home</a>
+        <a href="index.html#signals" data-track="nav_signals">Signals</a>
+        <a href="audit.html" data-track="nav_audit">Audit</a>
+        <div class="menu" data-menu>
+          <button class="menu-btn" type="button" aria-expanded="false" aria-controls="tools-menu" data-current>Tools <svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="menu-list" id="tools-menu" hidden>
+            <a href="expectancy.html" data-track="nav_tools_expectancy"><strong>Trading Expectancy Calculator</strong><span>What a win rate is really worth</span></a>
+            <a href="levels.html" aria-current="page" data-track="nav_tools_levels"><strong>Pivot &amp; Fibonacci Levels</strong><span>Reference levels from the last completed day, week or month</span></a>
+            <hr class="menu-sep">
+            <a class="menu-all" href="tools.html" data-track="nav_tools_all">All tools</a>
+          </div>
+        </div>
+        <a class="menu-fallback" href="tools.html" aria-current="page">Tools</a>
+      </div>
+    </nav>
+    <div class="hero-copy">
+      <p class="eyebrow">Tools</p>
+      <h1>Pivot &amp; Fibonacci Levels</h1>
+      <p class="lede">Pick a stock and a period to see pivot points and Fibonacci levels worked out from its last completed day, week or month of prices. Or enter a high, low and close of your own. The math runs in your browser, and nothing you type in is sent or saved.</p>
+      <div class="actions">
+        <a class="btn primary" href="#levels" data-track="click_levels_hero">Open the levels</a>
+        <a class="btn ghost" href="tools.html" data-track="click_tools_hero">&larr; All tools</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="wrap section tight" id="levels" aria-labelledby="lv-h">
+    <div class="panel lv-card">
+      <h2 id="lv-h">Pivot &amp; Fibonacci levels</h2>
+      <p class="lv-sub">Arithmetic on past prices. Reference levels only, not predictions or recommendations.</p>
+      <p class="status" id="status" role="status">Loading the latest levels&hellip;</p>
+      <noscript><p class="lv-sub">The levels tool needs JavaScript to look up prices and do the math.</p></noscript>
+
+      <div class="controls">
+        <div class="row">
+          <fieldset class="ctl">
+            <legend>Numbers from</legend>
+            <div class="seg" id="seg-mode">
+              <input type="radio" name="mode" id="mode-stock" value="stock" checked><label for="mode-stock">A stock</label>
+              <input type="radio" name="mode" id="mode-custom" value="custom"><label for="mode-custom">My numbers</label>
+            </div>
+          </fieldset>
+          <fieldset class="ctl" id="period-box">
+            <legend>Period</legend>
+            <div class="seg" id="seg-period">
+              <input type="radio" name="period" id="p-d" value="d" checked><label for="p-d">Day</label>
+              <input type="radio" name="period" id="p-w" value="w"><label for="p-w">Week</label>
+              <input type="radio" name="period" id="p-m" value="m"><label for="p-m">Month</label>
+            </div>
+          </fieldset>
+          <fieldset class="ctl">
+            <legend>Fibonacci swing</legend>
+            <div class="seg" id="seg-dir">
+              <input type="radio" name="dir" id="d-up" value="up" checked><label for="d-up">Low to high</label>
+              <input type="radio" name="dir" id="d-dn" value="down"><label for="d-dn">High to low</label>
+            </div>
+          </fieldset>
+        </div>
+
+        <div id="stock-group">
+          <div class="row">
+            <div class="ctl">
+              <label class="lbl" for="tkr">Stock</label>
+              <div class="field tkr" id="tkr-field"><input id="tkr" type="text" list="tkr-list" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="10" placeholder="AAPL" aria-describedby="tkr-hint"></div>
+              <datalist id="tkr-list"></datalist>
+            </div>
+            <p class="base num" id="base" aria-live="off"></p>
+          </div>
+          <p class="hint" id="tkr-hint">The S&amp;P 500, Nasdaq-100, SPX, QQQ, GLD, SLV and TLT.</p>
+          <div class="picks" id="picks" hidden><span>Try</span></div>
+        </div>
+
+        <div id="custom-group" hidden>
+          <div class="row">
+            <div class="ctl"><label class="lbl" for="c-h">High</label><div class="field px" id="c-h-field"><input id="c-h" type="text" inputmode="decimal" autocomplete="off" placeholder="105.50"></div></div>
+            <div class="ctl"><label class="lbl" for="c-l">Low</label><div class="field px" id="c-l-field"><input id="c-l" type="text" inputmode="decimal" autocomplete="off" placeholder="101.25"></div></div>
+            <div class="ctl"><label class="lbl" for="c-c">Close</label><div class="field px" id="c-c-field"><input id="c-c" type="text" inputmode="decimal" autocomplete="off" placeholder="104.10"></div></div>
+          </div>
+          <p class="hint" id="c-hint">Enter the high, low and close of the day, week or month you want to work from.</p>
+        </div>
+      </div>
+
+      <p class="empty" id="empty" hidden></p>
+
+      <div class="out" id="out" hidden>
+        <section class="results" aria-labelledby="piv-h">
+          <h3 id="piv-h">Pivot points</h3>
+          <p class="cap" id="piv-cap"></p>
+          <table class="lv" id="piv-table">
+            <thead><tr><th scope="col">Level</th><th scope="col">Price</th><th scope="col">vs close</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <p class="note">Classic floor pivots. R is resistance above the pivot, S is support below it.</p>
+        </section>
+        <section class="results" aria-labelledby="fib-h">
+          <h3 id="fib-h">Fibonacci levels</h3>
+          <p class="cap" id="fib-cap"></p>
+          <table class="lv" id="fib-table">
+            <thead><tr><th scope="col">Level</th><th scope="col">Price</th><th scope="col">vs close</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <p class="note" id="fib-note">The swing is the period's high and low. Ext. is an extension beyond the swing.</p>
+        </section>
+      </div>
+
+      <div class="res-actions" id="actions" hidden>
+        <button class="btn primary" type="button" id="copy" data-track="levels_copy">Copy levels</button>
+        <span class="copy-status" id="copy-status" role="status"></span>
+      </div>
+      <details class="post" id="post-box" hidden>
+        <summary>See the text</summary>
+        <pre id="post-text"></pre>
+      </details>
+      <p class="sr-only" id="live" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="wrap section" id="how" aria-labelledby="how-h">
+    <div class="section-head">
+      <h2 id="how-h">How to read it</h2>
+    </div>
+    <ul class="cards">
+      <li>
+        <h3>Pivot points</h3>
+        <p>The pivot is the average of the period's high, low and close. The support and resistance levels are spaced from it using the period's range. Traders use them as reference areas where price has sometimes paused or turned, and sometimes not.</p>
+      </li>
+      <li>
+        <h3>Fibonacci levels</h3>
+        <p>Retracement levels sit at set shares of the distance between a low and a high: 23.6%, 38.2%, 50%, 61.8% and 78.6%. Extensions of 127.2% and 161.8% carry that distance past the swing. Here the swing is the period's own high and low. On a chart you would pick the swing yourself.</p>
+      </li>
+      <li>
+        <h3>Day, week and month</h3>
+        <p>Day uses the last completed session, week the last completed calendar week, and month the last completed calendar month. They are worked out once, from regular trading hours, so they stay put until the next period completes.</p>
+      </li>
+      <li>
+        <h3>What they leave out</h3>
+        <p>These levels are arithmetic on past prices. They know nothing about news, earnings, gaps or volume, and nothing makes price respect them. A level is not a target, a forecast or a reason to buy or sell.</p>
+      </li>
+    </ul>
+  </section>
+
+  <section class="disclaimer" aria-labelledby="disc-h">
+    <div class="wrap">
+      <h2 id="disc-h">Important</h2>
+      <p>This tool is a mathematical calculator for general information and education only. It turns a high, low and close into pivot and Fibonacci levels. The levels are not signals, predictions, price targets or recommendations, and they are not Splendidvision results. Nothing here is investment, legal or tax advice, or an offer to buy or sell any security.</p>
+      <p>Prices for the stocks in the list come from third-party market data and may be delayed, adjusted or inaccurate, and a stock may be missing on a given day. The list is refreshed on weekday mornings; the date it was last refreshed is shown above. Past results do not predict future results, and trading involves a risk of loss. Do your own research and speak with a licensed professional before you make decisions.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><a href="tools.html" data-track="click_tools_footer">&larr; All tools</a> · <a href="index.html" data-track="click_home_footer">Home</a></span>
+    <span>&copy; 2026 Splendidvision · <a href="audit.html" data-track="click_audit_footer">Performance audit</a> · <a href="privacy.html" data-track="click_privacy_footer">Privacy</a></span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  var CONFIG = { DATA_URL: 'levels.json', SHARE_URL: 'splendidvision.com/levels', STALE_DAYS: 4, PICKS: ['SPX', 'QQQ', 'AAPL', 'NVDA', 'TSLA'] };
+  var MINUS = '−';
+  var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var MONTHS_LONG = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  var DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  var PERIOD_WORD = { d: 'day', w: 'week', m: 'month' };
+
+  /* ---------- The math ---------- */
+  // Round half away from zero. The tiny nudge keeps values like 0.475 (stored as 0.47499999...) from rounding the wrong way.
+  function roundHalfAway(x, dp) {
+    var f = Math.pow(10, dp);
+    var v = Math.round((Math.abs(x) + 1e-9) * f) / f;
+    return x < 0 && v !== 0 ? -v : v;
+  }
+
+  // Classic floor pivots from a high, low and close. Highest first.
+  function pivots(h, l, c) {
+    var p = (h + l + c) / 3, r = h - l;
+    return [
+      { key: 'R3', label: 'R3', v: h + 2 * (p - l) },
+      { key: 'R2', label: 'R2', v: p + r },
+      { key: 'R1', label: 'R1', v: 2 * p - l },
+      { key: 'P', label: 'Pivot', v: p, pivot: true },
+      { key: 'S1', label: 'S1', v: 2 * p - h },
+      { key: 'S2', label: 'S2', v: p - r },
+      { key: 'S3', label: 'S3', v: l - 2 * (h - p) }
+    ];
+  }
+
+  var RETR = [0.236, 0.382, 0.5, 0.618, 0.786];
+  var EXT = [1.272, 1.618];
+  function pct(x) { return String(roundHalfAway(x * 100, 1)) + '%'; }
+
+  // Fibonacci levels for the swing between the low and the high. dir 'up' = the swing ran from the low up to the high (levels
+  // pull back down from the high); 'down' = it ran from the high down to the low (levels bounce up from the low).
+  // Returned from the highest price to the lowest.
+  function fibs(h, l, dir) {
+    var r = h - l, up = dir !== 'down', out = [];
+    EXT.forEach(function (e) { out.push({ key: 'E' + e, label: 'Ext. ' + pct(e), v: up ? l + e * r : h - e * r }); });
+    out.push({ key: 'F0', label: up ? '0% (high)' : '0% (low)', v: up ? h : l });
+    RETR.forEach(function (x) { out.push({ key: 'F' + x, label: pct(x), v: up ? h - x * r : l + x * r }); });
+    out.push({ key: 'F1', label: up ? '100% (low)' : '100% (high)', v: up ? l : h });
+    out.sort(function (a, b) { return b.v - a.v; });
+    return out;
+  }
+
+  function decimals(c) { return c < 1 ? 4 : 2; }
+  function group(s) { return s.replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function price(v, dp) {
+    var r = roundHalfAway(v, dp).toFixed(dp).split('.');
+    return group(r[0]) + (r[1] ? '.' + r[1] : '');
+  }
+  // A level that rounds to zero or less is not a price (a wide range can push the lowest support to or below zero).
+  function levelText(v, dp) { return roundHalfAway(v, dp) <= 0 ? 'Zero or below' : price(v, dp); }
+  function distance(v, c) { return (v - c) / c * 100; }
+  function signedPct(x) {
+    var r = roundHalfAway(x, 2);
+    return (r > 0 ? '+' : r < 0 ? MINUS : '') + Math.abs(r).toFixed(2) + '%';
+  }
+
+  // Rows for one table: the levels, with the close slotted in at its place in the order. Levels at or below zero are not prices.
+  // Order is by the price as shown (to dp decimals), so a level that rounds to the close sits just above it however the last digits fall.
+  function tableRows(levels, c, dp) {
+    var rows = levels.map(function (x) { return { label: x.label, v: x.v, pivot: !!x.pivot, close: false, shown: roundHalfAway(x.v, dp) }; });
+    rows.push({ label: 'Close', v: c, pivot: false, close: true, shown: roundHalfAway(c, dp) });
+    rows.sort(function (a, b) { return (b.shown - a.shown) || (a.close ? 1 : 0) - (b.close ? 1 : 0); });
+    return rows;
+  }
+
+  /* ---------- Text ---------- */
+  function parseDay(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || ''));
+    if (!m) return null;
+    var d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
+    return (isNaN(d.getTime()) || d.getUTCMonth() !== +m[2] - 1) ? null : d;
+  }
+  function dayText(d) { return DAYS[d.getUTCDay()] + ' ' + MONTHS[d.getUTCMonth()] + ' ' + d.getUTCDate(); }
+  function shortText(d) { return MONTHS[d.getUTCMonth()] + ' ' + d.getUTCDate(); }
+
+  // What the period is called: 'Mon Dec 7', 'Nov 30 – Dec 4', 'November 2026'.
+  function periodName(key, sessions) {
+    if (!sessions) return '';
+    if (key === 'd') { var d = parseDay(sessions.day); return d ? dayText(d) : ''; }
+    if (key === 'w') {
+      var w = parseDay(sessions.week);
+      if (!w) return '';
+      var f = new Date(w.getTime() + 4 * 86400000);
+      return shortText(w) + ' – ' + shortText(f);
+    }
+    var m = /^(\d{4})-(\d{2})$/.exec(String(sessions.month || ''));
+    return m && +m[2] >= 1 && +m[2] <= 12 ? MONTHS_LONG[+m[2] - 1] + ' ' + m[1] : '';
+  }
+
+  function updatedText(iso) {
+    var t = Date.parse(iso);
+    if (isNaN(t)) return '';
+    try {
+      return new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }).format(new Date(t)) + ' ET';
+    } catch (e) { return ''; }
+  }
+
+  /* ---------- Page wiring ---------- */
+  function $(id) { return document.getElementById(id); }
+  function track(name, label) {
+    try { if (window.svAnalytics && window.svAnalytics.track) window.svAnalytics.track(name, { label: label }); } catch (e) { /* ignore */ }
+  }
+
+  var data = null;          // { levels, sessions, updated, ... } once loaded and checked
+  var loadState = 'loading'; // 'loading' | 'ready' | 'empty' | 'error'
+  var state = { mode: 'stock', period: 'd', dir: 'up', committed: false };
+  var used = false, liveTimer = 0, copyTimer = 0, current = null;
+
+  function firstUse(label) { if (!used) { used = true; track('levels_use', label); } }
+
+  function checkedValue(name) { return document.querySelector('input[name="' + name + '"]:checked').value; }
+
+  // The numbers from a data file entry, or null when they are not usable.
+  function triple(a) {
+    if (!a || a.length !== 3) return null;
+    var h = a[0], l = a[1], c = a[2];
+    if (typeof h !== 'number' || typeof l !== 'number' || typeof c !== 'number') return null;
+    if (!isFinite(h) || !isFinite(l) || !isFinite(c) || l <= 0 || h < l || c > h || c < l) return null;
+    return { h: h, l: l, c: c };
+  }
+
+  function cleanData(raw) {
+    if (!raw || typeof raw !== 'object' || !raw.levels || typeof raw.levels !== 'object') return null;
+    var levels = Object.create(null), n = 0;
+    Object.keys(raw.levels).forEach(function (sym) {
+      var e = raw.levels[sym], out = {};
+      if (!e || typeof e !== 'object') return;
+      ['d', 'w', 'm'].forEach(function (k) { var t = triple(e[k]); if (t) out[k] = t; });
+      if (out.d) { levels[sym.toUpperCase()] = out; n++; }
+    });
+    return { levels: levels, count: n, sessions: raw.sessions || null, updated: raw.updated || null, forDay: raw.for || null };
+  }
+
+  function normSym(s) { return String(s || '').toUpperCase().replace(/[\s$]/g, '').replace(/\./g, '-'); }
+
+  /* ----- what the numbers are right now ----- */
+  function parseNum(s) {
+    var t = String(s || '').replace(/[\s,$]/g, '');
+    if (!/^(\d+\.?\d*|\.\d+)$/.test(t)) return NaN;
+    var v = parseFloat(t);
+    return v > 1e9 ? NaN : v;
+  }
+
+  function setInvalid(id, on) {
+    var f = $(id + '-field'), i = $(id);
+    if (on) { f.setAttribute('data-invalid', ''); i.setAttribute('aria-invalid', 'true'); }
+    else { f.removeAttribute('data-invalid'); i.removeAttribute('aria-invalid'); }
+  }
+
+  // { h, l, c, title, ok, message } for the current inputs. title says what the numbers are ("AAPL · week Nov 30 – Dec 4").
+  function readInputs() {
+    if (state.mode === 'stock') {
+      var sym = normSym($('tkr').value);
+      if (loadState !== 'ready') return { ok: false, message: '' };
+      if (!sym) return { ok: false, message: '', blank: true };
+      if (!data.levels[sym]) {
+        var starts = !state.committed && Object.keys(data.levels).some(function (k) { return k.indexOf(sym) === 0; });
+        return starts ? { ok: false, message: '', partial: true } : { ok: false, message: sym + ' is not in the list.', bad: true };
+      }
+      var e = data.levels[sym], key = e[state.period] ? state.period : 'd';
+      var t = e[key];
+      return { ok: true, h: t.h, l: t.l, c: t.c, sym: sym, key: key, fellBack: key !== state.period,
+               title: sym + ' · ' + PERIOD_WORD[key] + ' ' + periodName(key, data.sessions) };
+    }
+    var vals = { h: $('c-h').value.trim(), l: $('c-l').value.trim(), c: $('c-c').value.trim() };
+    ['h', 'l', 'c'].forEach(function (k) { setInvalid('c-' + k, false); });
+    if (!vals.h || !vals.l || !vals.c) return { ok: false, message: '', blank: true };
+    var n = { h: parseNum(vals.h), l: parseNum(vals.l), c: parseNum(vals.c) };
+    var bad = ['h', 'l', 'c'].filter(function (k) { return isNaN(n[k]); });
+    if (bad.length) { bad.forEach(function (k) { setInvalid('c-' + k, true); }); return { ok: false, message: 'Enter numbers only, such as 105.50.', bad: true }; }
+    var zero = ['h', 'l', 'c'].filter(function (k) { return n[k] <= 0; });
+    if (zero.length) { zero.forEach(function (k) { setInvalid('c-' + k, true); }); return { ok: false, message: 'Prices must be above zero.', bad: true }; }
+    if (n.h < n.l) { setInvalid('c-h', true); setInvalid('c-l', true); return { ok: false, message: 'The high can’t be lower than the low.', bad: true }; }
+    if (n.c > n.h || n.c < n.l) { setInvalid('c-c', true); return { ok: false, message: 'The close should be between the low and the high.', bad: true }; }
+    return { ok: true, h: n.h, l: n.l, c: n.c, title: 'My numbers' };
+  }
+
+  function fillTable(id, rows, dp, c) {
+    var body = $(id).tBodies[0];
+    while (body.firstChild) body.removeChild(body.firstChild);
+    rows.forEach(function (r) {
+      var tr = document.createElement('tr');
+      if (r.close) tr.className = 'cl'; else if (r.pivot) tr.className = 'pv';
+      var th = document.createElement('th'); th.scope = 'row'; th.textContent = r.label;
+      var v = document.createElement('td'); v.className = 'v';
+      var d = document.createElement('td'); d.className = 'd';
+      if (roundHalfAway(r.v, dp) <= 0) { v.className = 'v na'; v.textContent = levelText(r.v, dp); d.textContent = '—'; }
+      else {
+        v.textContent = price(r.v, dp);
+        if (r.close) { d.textContent = '—'; }
+        else {
+          var x = distance(r.v, c);
+          d.textContent = signedPct(x);
+          d.className = 'd ' + (roundHalfAway(x, 2) > 0 ? 'pos' : roundHalfAway(x, 2) < 0 ? 'neg' : '');
+        }
+      }
+      tr.appendChild(th); tr.appendChild(v); tr.appendChild(d);
+      body.appendChild(tr);
+    });
+  }
+
+  function lineFor(label, v, dp) { return label + ' ' + levelText(v, dp).toLowerCase(); }
+
+  function copyText(r) {
+    var dp = decimals(r.c);
+    var lines = [r.title + ' · High ' + price(r.h, dp) + ' · Low ' + price(r.l, dp) + ' · Close ' + price(r.c, dp), '', 'Pivot points'];
+    pivots(r.h, r.l, r.c).forEach(function (x) { lines.push(lineFor(x.label, x.v, dp)); });
+    lines.push('', 'Fibonacci levels (swing ' + (state.dir === 'down' ? 'high to low' : 'low to high') + ')');
+    if (r.h === r.l) lines.push('High equals low, so every level is the same price.');
+    else fibs(r.h, r.l, state.dir).forEach(function (x) { lines.push(lineFor(x.label, x.v, dp)); });
+    lines.push('', 'Reference levels worked out from past prices, not a recommendation. ' + CONFIG.SHARE_URL);
+    return lines.join('\n');
+  }
+
+  function render() {
+    var r = readInputs();
+    current = r;
+    var out = $('out'), empty = $('empty'), actions = $('actions'), box = $('post-box');
+    var hint = $('tkr-hint');
+    hint.removeAttribute('data-err');
+    $('tkr-field').removeAttribute('data-invalid'); $('tkr').removeAttribute('aria-invalid');
+    var cHint = $('c-hint');
+    cHint.removeAttribute('data-err');
+
+    if (state.mode === 'stock' && r.bad) {
+      hint.textContent = r.message + ' Try a symbol such as AAPL, or use My numbers.';
+      hint.setAttribute('data-err', '');
+      $('tkr-field').setAttribute('data-invalid', ''); $('tkr').setAttribute('aria-invalid', 'true');
+    } else {
+      hint.textContent = 'The S&P 500, Nasdaq-100, SPX, QQQ, GLD, SLV and TLT.';
+    }
+    if (state.mode === 'custom') {
+      cHint.textContent = r.message || 'Enter the high, low and close of the day, week or month you want to work from.';
+      if (r.message) cHint.setAttribute('data-err', '');
+    }
+
+    // Which periods this stock has
+    var sym = state.mode === 'stock' ? normSym($('tkr').value) : '';
+    var entry = sym && data && data.levels[sym];
+    ['w', 'm'].forEach(function (k) {
+      var inp = $('p-' + k);
+      var off = state.mode === 'stock' && !!entry && !entry[k];
+      inp.disabled = off;
+      inp.nextElementSibling.title = off ? 'Not available for this stock' : '';
+    });
+    $('period-box').hidden = state.mode !== 'stock';
+
+    if (!r.ok) {
+      out.hidden = true; actions.hidden = true; box.hidden = true;
+      var msg = '';
+      if (state.mode === 'stock') {
+        if (loadState === 'loading') msg = 'Loading the latest levels…';
+        else if (loadState === 'error') msg = 'The stock list could not be loaded. Choose My numbers to enter a high, low and close yourself.';
+        else if (loadState === 'empty') msg = 'The first daily update has not run yet. Choose My numbers to enter a high, low and close yourself.';
+        else if (r.blank) msg = 'Type a stock symbol to see its levels.';
+        else if (r.partial) msg = 'Keep typing, or pick a symbol from the list.';
+      } else if (r.blank) msg = 'Enter a high, low and close to see the levels.';
+      empty.textContent = msg; empty.hidden = !msg;
+      return r;
+    }
+
+    empty.hidden = true;
+    var dp = decimals(r.c);
+    var cap = r.title + ' · High ' + price(r.h, dp) + ' · Low ' + price(r.l, dp) + ' · Close ' + price(r.c, dp);
+    $('piv-cap').textContent = cap;
+    $('fib-cap').textContent = cap + ' · swing ' + (state.dir === 'down' ? 'high to low' : 'low to high');
+    fillTable('piv-table', tableRows(pivots(r.h, r.l, r.c), r.c, dp), dp, r.c);
+    var flat = r.h === r.l;
+    if (flat) fillTable('fib-table', [{ label: 'Close', v: r.c, close: true }], dp, r.c);
+    else fillTable('fib-table', tableRows(fibs(r.h, r.l, state.dir), r.c, dp), dp, r.c);
+    $('fib-note').textContent = flat ? 'The high equals the low, so there is no swing to measure and the Fibonacci levels all collapse to one price.'
+      : 'The swing is the period’s high and low. Ext. is an extension beyond the swing.';
+    out.hidden = false; actions.hidden = false;
+    $('post-text').textContent = copyText(r);
+    box.hidden = false;
+
+    var p = pivots(r.h, r.l, r.c)[3].v;
+    clearTimeout(liveTimer);
+    liveTimer = setTimeout(function () {
+      $('live').textContent = r.title + '. Pivot ' + price(p, dp) + '. Close ' + price(r.c, dp) + '.';
+    }, 600);
+    return r;
+  }
+
+  /* ----- the base numbers shown under a stock ----- */
+  function showBase() {
+    var r = current;
+    var el = $('base');
+    el.textContent = '';
+    if (state.mode !== 'stock' || !r || !r.ok) return;
+    var dp = decimals(r.c);
+    [['High', r.h], ['Low', r.l], ['Close', r.c]].forEach(function (p) {
+      var s = document.createElement('span'); s.textContent = p[0] + ' ';
+      var b = document.createElement('b'); b.textContent = price(p[1], dp);
+      s.appendChild(b); el.appendChild(s);
+    });
+    if (r.fellBack) {
+      var n = document.createElement('span'); n.textContent = 'No ' + PERIOD_WORD[state.period] + ' set for this stock, showing the day.';
+      el.appendChild(n);
+    }
+  }
+
+  function update() { render(); showBase(); }
+
+  /* ----- status line ----- */
+  function showStatus() {
+    var s = $('status');
+    s.removeAttribute('data-warn');
+    s.textContent = '';
+    if (loadState === 'loading') { s.textContent = 'Loading the latest levels…'; return; }
+    if (loadState === 'error') {
+      s.setAttribute('data-warn', '');
+      s.appendChild(document.createTextNode('The latest levels could not be loaded.'));
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'linklike'; b.textContent = 'Try again';
+      b.addEventListener('click', load);
+      s.appendChild(b);
+      return;
+    }
+    if (loadState === 'empty') { s.setAttribute('data-warn', ''); s.textContent = 'The first daily update has not run yet. “My numbers” works now.'; return; }
+    var parts = [];
+    var f = parseDay(data.forDay);
+    if (f) parts.push('Levels for ' + dayText(f));
+    var d = data.sessions && parseDay(data.sessions.day);
+    if (d) parts.push('built from prices through ' + dayText(d));
+    var u = updatedText(data.updated);
+    if (u) parts.push('updated ' + u);
+    parts.push(data.count + ' stocks');
+    var text = parts.join(' · ') + '.';
+    var t = Date.parse(data.updated);
+    if (!isNaN(t) && (Date.now() - t) > CONFIG.STALE_DAYS * 86400000) {
+      s.setAttribute('data-warn', '');
+      text += ' This is older than usual, so the daily update may be delayed.';
+    }
+    s.textContent = text;
+  }
+
+  /* ----- the list of symbols ----- */
+  function fillList() {
+    var list = $('tkr-list');
+    while (list.firstChild) list.removeChild(list.firstChild);
+    Object.keys(data.levels).sort().forEach(function (sym) { var o = document.createElement('option'); o.value = sym; list.appendChild(o); });
+    var picks = $('picks');
+    Array.prototype.slice.call(picks.querySelectorAll('button')).forEach(function (b) { picks.removeChild(b); });
+    var any = false;
+    CONFIG.PICKS.forEach(function (sym) {
+      if (!data.levels[sym]) return;
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = sym;
+      b.addEventListener('click', function () { firstUse('stock'); state.committed = false; $('tkr').value = sym; update(); });
+      picks.appendChild(b); any = true;
+    });
+    picks.hidden = !any;
+  }
+
+  function load() {
+    loadState = 'loading'; data = null; showStatus(); update();
+    var done = false;
+    function fail() { if (done) return; done = true; loadState = 'error'; data = { levels: Object.create(null), count: 0 }; showStatus(); switchMode('custom', true); }
+    try {
+      fetch(CONFIG.DATA_URL, { cache: 'no-cache' }).then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      }).then(function (raw) {
+        if (done) return;
+        var d = cleanData(raw);
+        if (!d) throw new Error('unreadable');
+        done = true;
+        data = d;
+        if (d.count === 0) { loadState = 'empty'; showStatus(); switchMode('custom', true); return; }
+        loadState = 'ready';
+        fillList(); showStatus();
+        $('mode-stock').disabled = false;
+        if (state.mode === 'stock' && !$('tkr').value) $('tkr').value = d.levels.SPX ? 'SPX' : Object.keys(d.levels).sort()[0];
+        update();
+      }).catch(fail);
+    } catch (e) { fail(); }
+  }
+
+  function switchMode(mode, auto) {
+    state.mode = mode;
+    $('mode-' + mode).checked = true;
+    $('stock-group').hidden = mode !== 'stock';
+    $('custom-group').hidden = mode !== 'custom';
+    $('mode-stock').disabled = (loadState === 'error' || loadState === 'empty');
+    if (mode === 'custom' && !$('c-h').value && !$('c-l').value && !$('c-c').value && current && current.ok && !auto && current.sym) {
+      // Start from the stock that was on screen, so the numbers can be changed from there.
+      var dp = decimals(current.c);
+      $('c-h').value = price(current.h, dp).replace(/,/g, '');
+      $('c-l').value = price(current.l, dp).replace(/,/g, '');
+      $('c-c').value = price(current.c, dp).replace(/,/g, '');
+    }
+    update();
+  }
+
+  /* ----- events ----- */
+  document.querySelectorAll('input[name="mode"]').forEach(function (i) {
+    i.addEventListener('change', function () { if (!i.checked) return; track('levels_mode', i.value); firstUse(i.value); switchMode(i.value, false); });
+  });
+  document.querySelectorAll('input[name="period"]').forEach(function (i) {
+    i.addEventListener('change', function () { if (!i.checked) return; state.period = i.value; track('levels_period', PERIOD_WORD[i.value]); firstUse('period'); update(); });
+  });
+  document.querySelectorAll('input[name="dir"]').forEach(function (i) {
+    i.addEventListener('change', function () { if (!i.checked) return; state.dir = i.value; track('levels_swing', i.value === 'down' ? 'high_to_low' : 'low_to_high'); firstUse('swing'); update(); });
+  });
+  $('tkr').addEventListener('input', function () { state.committed = false; firstUse('stock'); update(); });
+  $('tkr').addEventListener('change', function () { state.committed = true; update(); });
+  ['c-h', 'c-l', 'c-c'].forEach(function (id) { $(id).addEventListener('input', function () { firstUse('custom'); update(); }); });
+
+  /* ----- copy ----- */
+  function setStatus(msg) { $('copy-status').textContent = msg; }
+  function legacyCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function copyLevels() {
+    if (!current || !current.ok) return;
+    var text = copyText(current), btn = $('copy');
+    function done() {
+      btn.textContent = 'Copied ✓';
+      setStatus('Copied.');
+      clearTimeout(copyTimer);
+      copyTimer = setTimeout(function () { btn.textContent = 'Copy levels'; setStatus(''); }, 2500);
+    }
+    function failed() {
+      $('post-box').open = true;
+      var sel = window.getSelection();
+      if (sel && document.createRange) { var range = document.createRange(); range.selectNodeContents($('post-text')); sel.removeAllRanges(); sel.addRange(range); }
+      setStatus('Could not copy automatically. The text is selected below; press Ctrl+C or Cmd+C.');
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, function () { legacyCopy(text) ? done() : failed(); });
+    else legacyCopy(text) ? done() : failed();
+  }
+  $('copy').addEventListener('click', copyLevels);
+
+  // Exposed so the math can be checked directly.
+  window.svLevels = { pivots: pivots, fibs: fibs, price: price, levelText: levelText, signedPct: signedPct, decimals: decimals, tableRows: tableRows, roundHalfAway: roundHalfAway, periodName: periodName };
+
+  load();
+})();
+</script>
+<script src="sky.js"></script>
+</body>
+</html>
