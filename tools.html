@@ -17,10 +17,11 @@
 <link rel="stylesheet" href="site.css">
 <noscript><style>[data-menu]{display:none}.menu-fallback{display:inline!important}</style></noscript>
 <style>
-.tool-card { display: grid; gap: 10px; align-content: start; }
-.tool-card .tag { justify-self: start; padding: 2px 10px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+.tool-card { display: flex; flex-direction: column; gap: 10px; }
+.tool-card .tag { align-self: flex-start; padding: 2px 10px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
 .tool-card h3 { margin: 0; }
-.tool-card .btn { justify-self: start; margin-top: 6px; }
+.tool-card p { flex: 1 1 auto; }
+.tool-card .btn { align-self: stretch; margin-top: 10px; }
 </style>
 <script src="analytics.js" defer></script>
 <script src="site.js" defer></script>
