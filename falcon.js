@@ -1,4 +1,4 @@
-/* Falcon Floppy: drawing, sound and controls. The rules live in falcon-core.js. */
+/* Falcon Flappy: drawing, sound and controls. The rules live in falcon-core.js. */
 (function () {
   'use strict';
 
@@ -493,7 +493,7 @@
   }
   function shareText() {
     var n = game.caught.length;
-    return 'I scored ' + game.score + ' on Falcon Floppy: ' + game.cleared + (game.cleared === 1 ? ' candle gate' : ' candle gates') + ' cleared, ' + n + (n === 1 ? ' ticker' : ' tickers') + ' caught. Can you beat it? ' + CONFIG.SHARE_URL;
+    return 'I scored ' + game.score + ' on Falcon Flappy: ' + game.cleared + (game.cleared === 1 ? ' candle gate' : ' candle gates') + ' cleared, ' + n + (n === 1 ? ' ticker' : ' tickers') + ' caught. Can you beat it? ' + CONFIG.SHARE_URL;
   }
   function showResults() {
     var isBest = game.score > best;

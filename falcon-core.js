@@ -1,4 +1,4 @@
-/* Falcon Floppy: the rules of the game, with no drawing, sound or page code, so they can be tested on their own.
+/* Falcon Flappy: the rules of the game, with no drawing, sound or page code, so they can be tested on their own.
    World units: the play field is 640 tall. Its width depends on the screen. Tuning lives in RULES and TIERS. */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();
