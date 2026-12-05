@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NVDA World Run · Splendidvision</title>
+<meta name="description" content="NVDA World Run: run along a live candle chart, jump the walls, ride the big drops with a golden parachute and grab dollar signs. A free browser game.">
+<meta name="theme-color" content="#05070d">
+<meta property="og:type" content="website">
+<meta property="og:title" content="NVDA World Run · Splendidvision">
+<meta property="og:description" content="Run along a live candle chart, jump the walls and grab dollar signs.">
+<meta property="og:image" content="https://splendidvision.com/nvda-run-card.jpg">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2305070d'/%3E%3Cpath d='M16 5l2.6 7.4L26 16l-7.4 2.6L16 27l-2.6-8.4L6 16l7.4-3.6z' fill='%23e5b76f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Source+Sans+3:wght@400;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tools.css">
+<link rel="stylesheet" href="site.css">
+<noscript><style>[data-menu]{display:none}.menu-fallback{display:inline!important}</style></noscript>
+<style>
+/* This header is short, so the menu drop-downs must be able to hang below it, over the game. */
+.hero.compact { overflow: visible; z-index: 5; }
+.hero.compact .hero-inner { padding-bottom: 22px; }
+.hero.compact .hero-copy { padding-top: clamp(4px, 2vw, 22px); }
+.hero.compact h1 { font-size: clamp(1.8rem, 4.6vw, 2.7rem); }
+.hero.compact .lede { margin-top: 8px; }
+.hero.compact .eyebrow { margin-bottom: 6px; }
+
+.game-wrap { padding-block: 16px 8px; }
+@media (max-width: 600px) { .hero.compact .lede, .hero.compact .eyebrow { display: none; } .hero.compact h1 { font-size: 1.5rem; } .hero.compact .topbar { padding-block: 14px 8px; } .hero.compact .hero-inner { padding-bottom: 8px; } .game-wrap { padding-top: 8px !important; } }
+
+#stage { --h: 720px; position: relative; display: flex; align-items: center; justify-content: center; width: 100%; margin-inline: auto; overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: #04060a; scroll-margin: 8px;
+  height: 660px; height: min(82vh, 720px); height: min(82svh, 720px); min-height: 340px; max-width: 480px; max-width: min(480px, max(360px, 54.6svh));
+  touch-action: manipulation; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+#stage:focus { outline: none; }
+#stage.live { touch-action: none; cursor: pointer; }
+#stage.full { position: fixed; inset: 0; z-index: 80; max-width: none; height: 100%; height: 100dvh; border: 0; border-radius: 0; }
+html.game-full, html.game-full body { overflow: hidden; }
+#frame { position: relative; flex: none; }
+#game { display: block; outline: none; }
+#stage.live #game { touch-action: none; }
+
+.hud { position: absolute; top: 8px; right: 8px; z-index: 4; display: flex; gap: 6px; }
+.icon-btn { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 1px solid #3a4560; border-radius: 10px; background: rgba(5, 7, 13, 0.7); color: var(--ink); cursor: pointer; }
+.icon-btn:hover { border-color: #2fd08a; }
+.icon-btn svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+#chute { position: absolute; display: flex; align-items: center; justify-content: center; gap: 1.2em; padding: 0 .8em; border: 2px solid #fff0b8; border-radius: 14px; background: linear-gradient(#ffe08a, #e7a81c); color: #3a2600; box-shadow: 0 0 18px rgba(255,200,60,.3); cursor: pointer; touch-action: none; text-align: left; font-family: "Press Start 2P", "Courier New", monospace; }
+#chute svg { height: 68%; aspect-ratio: 1; flex: none; }
+#chute b { display: block; font-weight: 400; line-height: 1.4; }
+#chute small { display: block; margin-top: .5em; font-size: .72em; line-height: 1.4; white-space: pre; }
+#chute.armed { background: linear-gradient(#fff3c4, #ffcb3d); box-shadow: 0 0 0 4px #7dffb0, 0 0 22px #7dffb0; }
+#chute.open { background: #fff3c4; }
+#chute.warn { animation: warn .35s ease-in-out infinite alternate; }
+#chute.empty { background: #1a2130; color: #8393ab; border-color: #34425a; box-shadow: none; }
+@keyframes warn { to { background: #fff3c4; box-shadow: 0 0 0 4px #f4566e, 0 0 26px #ffd35a; } }
+
+.ov { position: absolute; inset: 0; z-index: 3; display: flex; padding: 56px 12px 12px; overflow-y: auto; background: rgba(3,5,9,.7); font: 15px/1.45 var(--font-body); }
+.box { width: 100%; max-width: 340px; margin: auto; padding: 16px 18px; background: #0e141f; border: 2px solid #2fd08a; border-radius: 14px; text-align: center; box-shadow: 0 0 40px rgba(47,208,138,.25); }
+.box h2 { font-family: "Press Start 2P", "Courier New", monospace; font-weight: 400; font-size: 15px; line-height: 1.5; }
+.box h2.logo { font-size: 19px; color: #7dffb0; text-shadow: 2px 2px 0 #0b5a37; }
+#hero { display: block; margin: 12px auto 10px; width: 72px; height: 104px; image-rendering: pixelated; }
+.box ul { list-style: none; margin: 0 0 14px; padding: 0; text-align: left; }
+.box li { padding: 5px 0; border-top: 1px solid #202a3a; font-size: 14.5px; line-height: 1.35; }
+.box li b { color: #7dffb0; }
+.go { width: 100%; padding: 14px 16px; border: 0; border-radius: 10px; background: #2fd08a; color: #03150c; font: 12px "Press Start 2P", "Courier New", monospace; cursor: pointer; }
+.go.quiet { margin-top: 9px; padding: 10px; border: 1px solid #34425a; background: transparent; color: #a9b8cf; font-size: 9px; }
+.box .small { margin-top: 9px; font-size: 12px; line-height: 1.35; color: #8393ab; }
+#paused .box p { margin: 10px 0 14px; }
+#over .score { font: 26px "Press Start 2P", "Courier New", monospace; color: #7dffb0; margin: 16px 0 12px; }
+#o-best { font-weight: 700; }
+#o-detail { margin: 8px 0 14px; color: #cdd5e6; }
+#stage.short .box { padding: 12px 14px; }
+#stage.short .box h2.logo { font-size: 15px; }
+#stage.short #hero { width: 47px; height: 68px; margin: 6px auto; }
+#stage.short .box ul { margin-bottom: 9px; }
+#stage.short .box li { padding: 3px 0; font-size: 13px; }
+#stage.short .go { padding: 11px 14px; }
+#stage.short .go.quiet { margin-top: 6px; padding: 8px; }
+#stage.short .box .small { margin-top: 6px; font-size: 11px; }
+#stage.tiny .ov { padding: 52px 8px 8px; }
+#stage.tiny #hero, #stage.tiny .box .small { display: none; }
+#stage.tiny .box ul { margin-block: 6px; }
+#stage.tiny .box li { font-size: 12px; }
+.noscript-note { position: absolute; inset: auto 12px 12px; z-index: 6; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); text-align: center; }
+</style>
+<script src="analytics.js" defer></script>
+<script src="site.js" defer></script>
+<script src="nvda-run-core.js" defer></script>
+<script src="nvda-run.js" defer></script>
+</head>
+<body>
+
+<header class="hero compact" id="top">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="wrap hero-inner">
+    <nav class="topbar" aria-label="Primary">
+      <a class="wordmark" href="index.html" data-track="nav_wordmark">Splendidvision</a>
+      <div class="navlinks">
+        <a href="index.html" data-track="nav_home">&larr; Home</a>
+        <a href="index.html#signals" data-track="nav_signals">Signals</a>
+        <a href="audit.html" data-track="nav_audit">Audit</a>
+        <div class="menu-group">
+          <div class="menu" data-menu>
+            <button class="menu-btn" type="button" aria-expanded="false" aria-controls="tools-menu">Tools <svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <div class="menu-list" id="tools-menu" hidden>
+              <a href="expectancy.html" data-track="nav_tools_expectancy"><strong>Trading Expectancy Calculator</strong><span>What a win rate is really worth</span></a>
+              <a href="levels.html" data-track="nav_tools_levels"><strong>Pivot &amp; Fibonacci Levels</strong><span>Reference levels from the last completed day, week or month</span></a>
+              <hr class="menu-sep">
+              <a class="menu-all" href="tools.html" data-track="nav_tools_all">All tools</a>
+            </div>
+          </div>
+          <a class="menu-fallback" href="tools.html" data-track="nav_tools_all">Tools</a>
+          <div class="menu" data-menu="games">
+            <button class="menu-btn" type="button" aria-expanded="false" aria-controls="games-menu" data-current>Games <svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <div class="menu-list" id="games-menu" hidden>
+              <a href="falcon.html" data-track="nav_games_falcon"><strong>Falcon Floppy</strong><span>Fly the candles, catch the tickers</span></a>
+              <a href="nvda-run.html" aria-current="page" data-track="nav_games_nvda"><strong>NVDA World Run</strong><span>Run the live chart, grab the dollars</span></a>
+              <hr class="menu-sep">
+              <a class="menu-all" href="games.html" data-track="nav_games_all">All games</a>
+            </div>
+          </div>
+          <a class="menu-fallback" href="games.html" aria-current="page">Games</a>
+        </div>
+      </div>
+    </nav>
+    <div class="hero-copy">
+      <p class="eyebrow">Games</p>
+      <h1>NVDA World Run</h1>
+      <p class="lede">Run along a live candle chart, jump the walls and grab dollar signs.</p>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="wrap game-wrap" aria-label="Game">
+    <div id="stage" role="application" aria-label="NVDA World Run game. Press Space to jump, the down arrow for the parachute, P to pause.">
+      <div id="frame">
+        <canvas id="game" tabindex="0" aria-hidden="true"></canvas>
+        <button id="chute" type="button">
+          <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M3 18C4 -1 36 -1 37 18q-5.7-4-11.3 0q-5.7-4-11.4 0Q8.7 14 3 18z" fill="currentColor"/><path d="M3 18l15 17M14.3 18L19 35M25.7 18L21 35M37 18L22 35" stroke="currentColor" stroke-width="1.6" fill="none"/><rect x="16" y="33" width="8" height="6" rx="1" fill="currentColor"/></svg>
+          <span><b id="chute-name">GOLDEN PARACHUTE</b><small id="chute-sub">x3  no fall damage</small></span>
+        </button>
+      </div>
+
+      <div class="hud">
+        <button class="icon-btn" id="pause" type="button" aria-label="Pause" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg></button>
+        <button class="icon-btn" id="full" type="button" aria-label="Full screen" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+      </div>
+
+      <div class="ov" id="title">
+        <div class="box">
+          <h2 class="logo">NVDA<br>WORLD RUN</h2>
+          <canvas id="hero" width="36" height="52" role="img" aria-label="Pixel runner with silver hair, glasses and a black leather jacket"></canvas>
+          <ul>
+            <li><b>Tap the chart</b> to jump. Tap again in the air for a second jump.</li>
+            <li>The <b>LIVE</b> candle is still moving. Rising green = a wall, jump it. Falling red = keep running.</li>
+            <li>Pushed off the left: <b>-1 heart</b>. Long fall: <b>-½ or -1 heart</b>.</li>
+            <li><b>Golden parachute</b> (bottom button): tap before a big drop to land unhurt. You get 3, plus 1 for every $100.</li>
+            <li>Jump for <b>$</b> (10) and gold <b>$</b> (30, needs two taps).</li>
+          </ul>
+          <button class="go" id="start" type="button" data-track="game_play" data-track-label="nvda_run">START RUN</button>
+          <button class="go quiet" id="sound" type="button">SOUND ON</button>
+          <p class="small">Made-up prices. Fan-made; not affiliated with NVIDIA.</p>
+        </div>
+      </div>
+
+      <div class="ov" id="paused" hidden>
+        <div class="box">
+          <h2>PAUSED</h2>
+          <p>Take a breath. The market will wait.</p>
+          <button class="go" id="resume" type="button">RESUME</button>
+        </div>
+      </div>
+
+      <div class="ov" id="over" hidden>
+        <div class="box">
+          <h2>OUT OF HEARTS</h2>
+          <div class="score" id="o-score">$0</div>
+          <p id="o-best"></p>
+          <p id="o-detail"></p>
+          <button class="go" id="again" type="button" data-track="game_again" data-track-label="nvda_run">RUN AGAIN</button>
+        </div>
+      </div>
+
+      <noscript><p class="noscript-note">NVDA World Run needs JavaScript. Please turn it on to play.</p></noscript>
+      <p class="sr-only" id="announce" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="wrap section" aria-labelledby="how-h">
+    <div class="section-head"><h2 id="how-h">How to play</h2></div>
+    <ul class="cards">
+      <li><h3>Run and jump</h3><p>You run to the right on top of the candles. Tap the chart, or press Space or the up arrow, to jump. A second tap in the air jumps again.</p><p>The newest candle, two steps ahead, is still moving. Decide whether to jump or keep running.</p></li>
+      <li><h3>Stay alive</h3><p>You start with five hearts. A candle that shoves you off the left edge costs one. A long fall costs half a heart or a whole one.</p><p>Tap the golden parachute (or the down arrow) before a big drop. It is only used up if the fall would have hurt.</p></li>
+      <li><h3>Score</h3><p>Jump for dollar signs: $10 each, and $30 for the high gold ones. Every $100 earns another parachute, up to five.</p><p>The chart speeds up as you go. P pauses.</p></li>
+    </ul>
+  </section>
+
+  <section class="disclaimer" aria-labelledby="disc-h">
+    <div class="wrap">
+      <h2 id="disc-h">Just a game</h2>
+      <p>The prices and candles in NVDA World Run are made up as you play. They are not market data, signals, advice or recommendations, and a score says nothing about trading. This is a fan-made game: NVIDIA is not connected with it and does not endorse it.</p>
+      <p>Your best score and sound setting are saved only in this browser.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><a href="index.html" data-track="click_home_footer">&larr; Back to home</a></span>
+    <span>&copy; 2026 Splendidvision · <a href="audit.html" data-track="click_audit_footer">Performance audit</a> · <a href="privacy.html" data-track="click_privacy_footer">Privacy</a></span>
+  </div>
+</footer>
+
+<script src="sky.js"></script>
+</body>
+</html>
