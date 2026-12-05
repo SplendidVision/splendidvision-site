@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Falcon Floppy · Splendidvision</title>
+<meta name="description" content="Falcon Floppy: fly the Splendidvision peregrine between the candles and grab stock tickers for points. A free browser game.">
+<meta name="theme-color" content="#05070d">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Falcon Floppy · Splendidvision">
+<meta property="og:description" content="Fly the peregrine between the candles and grab tickers for points.">
+<meta property="og:image" content="https://splendidvision.com/falcon-portrait.jpg">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2305070d'/%3E%3Cpath d='M16 5l2.6 7.4L26 16l-7.4 2.6L16 27l-2.6-8.4L6 16l7.4-3.6z' fill='%23e5b76f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tools.css">
+<link rel="stylesheet" href="site.css">
+<noscript><style>[data-menu]{display:none}.menu-fallback{display:inline!important}</style></noscript>
+<style>
+/* This header is short, so the menu drop-downs must be able to hang below it, over the game. */
+.hero.compact { overflow: visible; z-index: 5; }
+.hero.compact .hero-inner { padding-bottom: 22px; }
+.hero.compact .hero-copy { padding-top: clamp(4px, 2vw, 22px); }
+.hero.compact h1 { font-size: clamp(1.8rem, 4.6vw, 2.7rem); }
+.hero.compact .lede { margin-top: 8px; }
+.hero.compact .eyebrow { margin-bottom: 6px; }
+
+.game-wrap { padding-block: 16px 8px; }
+@media (max-width: 600px) { .hero.compact .lede, .hero.compact .eyebrow { display: none; } .hero.compact h1 { font-size: 1.5rem; } .hero.compact .topbar { padding-block: 14px 8px; } .hero.compact .hero-inner { padding-bottom: 8px; } .game-wrap { padding-top: 8px !important; } }
+#stage { position: relative; width: 100%; max-width: 960px; margin-inline: auto; height: 660px; height: min(80vh, 660px); height: min(80svh, 660px); min-height: 340px; overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: #05070d; scroll-margin: 8px;
+  touch-action: manipulation; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+#stage:focus { outline: none; }
+#stage:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+#stage.live { touch-action: none; cursor: pointer; }
+#stage.full { position: fixed; inset: 0; z-index: 80; max-width: none; height: 100%; height: 100dvh; border: 0; border-radius: 0; }
+html.game-full, html.game-full body { overflow: hidden; }
+#game { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+.hud { position: absolute; top: 10px; right: 10px; z-index: 4; display: flex; gap: 8px; }
+.icon-btn { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid #3a4560; border-radius: 50%; background: rgba(5, 7, 13, 0.66); color: var(--ink); cursor: pointer; }
+.icon-btn:hover { border-color: var(--accent); }
+.icon-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.icon-btn .slash, .icon-btn.off .wave { display: none; }
+.icon-btn.off .slash { display: inline; }
+
+.screen { position: absolute; inset: 0; z-index: 3; display: flex; padding: 62px 14px 14px; overflow-y: auto; background: rgba(3, 5, 10, 0.34); }
+.box { width: 100%; max-width: 370px; margin: auto; padding: 18px; border: 1px solid #2a3450; border-radius: 18px; background: rgba(11, 16, 29, 0.94); text-align: center; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55); }
+.box h2 { font-size: 1.75rem; }
+.box p { color: #cdd5e6; font-size: 0.98rem; line-height: 1.45; }
+.box .btn { width: 100%; min-height: 48px; }
+.portrait { display: block; width: clamp(84px, 15svh, 124px); aspect-ratio: 1; height: auto; margin: 0 auto 10px; border-radius: 50%; border: 2px solid var(--accent); box-shadow: 0 0 34px rgba(229, 183, 111, 0.28); object-fit: cover; }
+.box h2 + p { margin-top: 6px; }
+.points { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 12px 0 8px; padding: 0; list-style: none; }
+.points li { display: inline-flex; align-items: center; gap: 6px; font-size: 0.9rem; color: var(--muted); }
+.tk { padding: 2px 10px; border: 1.5px solid #9fb3e0; border-radius: 999px; background: #121c36; color: #f2f5ff; font-weight: 700; font-size: 0.82rem; }
+.tk.index { border-color: #68e0e6; background: #0c2d33; color: #e4feff; }
+.tk.gold { border-color: #fff0c8; background: #e9bd65; color: #221502; }
+.box p.small { font-size: 0.86rem; color: var(--muted); }
+.box p.small + .btn, .box .points + .btn { margin-top: 12px; }
+#start-best { margin-top: 8px; min-height: 1.4em; color: #f3dcb4; font-weight: 600; font-size: 0.95rem; }
+#screen-pause .box .btn { margin-top: 16px; }
+
+#over-score { margin-top: 2px; font-family: var(--font-display); font-size: 3.4rem; line-height: 1.1; color: #fff; font-variant-numeric: tabular-nums; }
+.box p.rank { color: var(--accent); font-weight: 700; font-size: 0.8rem; letter-spacing: 0.18em; text-transform: uppercase; margin-top: 4px; }
+.badge { display: inline-block; padding: 2px 12px; border-radius: 999px; background: var(--accent); color: #1a1205; font-weight: 700; font-size: 0.85rem; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0 0; }
+.stats div { padding: 8px 4px; border: 1px solid var(--line); border-radius: 10px; }
+.stats dt { color: var(--muted); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; }
+.stats dd { margin: 0; font-size: 1.25rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.caught { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; }
+.caught li { padding: 1px 9px; border: 1px solid #3a4560; border-radius: 999px; font-size: 0.82rem; font-weight: 600; }
+.over-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+.over-actions .btn { padding: 0 10px; }
+#share-text { width: 100%; margin-top: 10px; padding: 8px; border: 1px solid var(--line); border-radius: 8px; background: #05070d; color: var(--ink); font: inherit; font-size: 0.88rem; resize: none; -webkit-user-select: text; user-select: text; }
+@media (max-height: 640px) { .portrait { width: 70px; margin-bottom: 6px; } .box { padding: 12px 16px; } .box h2 { font-size: 1.4rem; } .box p { font-size: 0.9rem; } .box p.small { display: none; } .points { margin-block: 8px 0; } #start-best { margin-top: 4px; } #over-score { font-size: 2.4rem; } .stats { margin-top: 8px; } .caught { display: none; } .over-actions { margin-top: 10px; } .box .btn { min-height: 44px; } }
+@media (max-height: 460px) { .screen { padding: 8px; } .portrait { display: none; } .stats dt { font-size: 0.65rem; } #screen-over h2, .badge { display: none; } }
+.noscript-note { position: absolute; inset: auto 12px 12px; z-index: 6; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); text-align: center; }
+</style>
+<script src="analytics.js" defer></script>
+<script src="site.js" defer></script>
+<script src="falcon-core.js" defer></script>
+<script src="falcon.js" defer></script>
+</head>
+<body>
+
+<header class="hero compact" id="top">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="wrap hero-inner">
+    <nav class="topbar" aria-label="Primary">
+      <a class="wordmark" href="index.html" data-track="nav_wordmark">Splendidvision</a>
+      <div class="navlinks">
+        <a href="index.html" data-track="nav_home">&larr; Home</a>
+        <a href="index.html#signals" data-track="nav_signals">Signals</a>
+        <a href="audit.html" data-track="nav_audit">Audit</a>
+        <div class="menu-group">
+          <div class="menu" data-menu>
+            <button class="menu-btn" type="button" aria-expanded="false" aria-controls="tools-menu">Tools <svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <div class="menu-list" id="tools-menu" hidden>
+              <a href="expectancy.html" data-track="nav_tools_expectancy"><strong>Trading Expectancy Calculator</strong><span>What a win rate is really worth</span></a>
+              <a href="levels.html" data-track="nav_tools_levels"><strong>Pivot &amp; Fibonacci Levels</strong><span>Reference levels from the last completed day, week or month</span></a>
+              <hr class="menu-sep">
+              <a class="menu-all" href="tools.html" data-track="nav_tools_all">All tools</a>
+            </div>
+          </div>
+          <a class="menu-fallback" href="tools.html" data-track="nav_tools_all">Tools</a>
+          <div class="menu" data-menu="games">
+            <button class="menu-btn" type="button" aria-expanded="false" aria-controls="games-menu" data-current>Games <svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <div class="menu-list" id="games-menu" hidden>
+              <a href="falcon.html" aria-current="page" data-track="nav_games_falcon"><strong>Falcon Floppy</strong><span>Fly the candles, catch the tickers</span></a>
+              <hr class="menu-sep">
+              <a class="menu-all" href="games.html" data-track="nav_games_all">All games</a>
+            </div>
+          </div>
+          <a class="menu-fallback" href="games.html" aria-current="page">Games</a>
+        </div>
+      </div>
+    </nav>
+    <div class="hero-copy">
+      <p class="eyebrow">Games</p>
+      <h1>Falcon Floppy</h1>
+      <p class="lede">Fly the peregrine between the candles and grab tickers for points.</p>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="wrap game-wrap" aria-label="Game">
+    <div id="stage" tabindex="0" role="application" aria-label="Falcon Floppy game. Press Space to flap, P to pause.">
+      <canvas id="game" aria-hidden="true"></canvas>
+
+      <div class="hud">
+        <button class="icon-btn" id="btn-pause" type="button" aria-label="Pause" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg></button>
+        <button class="icon-btn" id="btn-sound" type="button" aria-label="Sound" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="wave" d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/><path class="slash" d="M17 9l5 6M22 9l-5 6"/></svg></button>
+        <button class="icon-btn" id="btn-full" type="button" aria-label="Full screen" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+      </div>
+
+      <div class="screen" id="screen-start">
+        <div class="box">
+          <img class="portrait" src="falcon-portrait.jpg" alt="Illustration of a peregrine falcon" width="520" height="520">
+          <h2>Falcon Floppy</h2>
+          <p>Tap, click or press Space to flap. Stay between the candles.</p>
+          <ul class="points" aria-label="Ticker points">
+            <li><span class="tk">Stocks</span>+5</li>
+            <li><span class="tk index">SPX&nbsp;·&nbsp;QQQ</span>+10</li>
+            <li><span class="tk gold">GLD</span>+25</li>
+          </ul>
+          <p class="small">3 tickers in a row doubles their points. 6 in a row triples them.</p>
+          <button class="btn primary" id="btn-start" type="button" data-track="game_play">Play</button>
+          <p id="start-best"></p>
+        </div>
+      </div>
+
+      <div class="screen" id="screen-pause" hidden>
+        <div class="box">
+          <h2>Paused</h2>
+          <p>Your falcon is holding its place.</p>
+          <button class="btn primary" id="btn-resume" type="button">Resume</button>
+        </div>
+      </div>
+
+      <div class="screen" id="screen-over" hidden>
+        <div class="box">
+          <h2>Flight over</h2>
+          <p class="rank" id="over-rank"></p>
+          <p id="over-score">0</p>
+          <span class="badge" id="over-new" hidden>New best!</span>
+          <dl class="stats">
+            <div><dt>Gates</dt><dd id="over-gates">0</dd></div>
+            <div><dt>Tickers</dt><dd id="over-tickers">0</dd></div>
+            <div><dt>Best</dt><dd id="over-best">0</dd></div>
+          </dl>
+          <ul class="caught" id="over-caught" aria-label="Tickers caught"></ul>
+          <div class="over-actions">
+            <button class="btn primary" id="btn-again" type="button" data-track="game_again">Fly again</button>
+            <button class="btn ghost" id="btn-share" type="button">Share score</button>
+          </div>
+          <textarea id="share-text" rows="3" readonly aria-label="Your score, ready to copy" hidden></textarea>
+        </div>
+      </div>
+
+      <noscript><p class="noscript-note">Falcon Floppy needs JavaScript. Please turn it on to play.</p></noscript>
+      <p class="sr-only" id="announce" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="wrap section" aria-labelledby="how-h">
+    <div class="section-head"><h2 id="how-h">How to play</h2></div>
+    <ul class="cards">
+      <li><h3>Fly</h3><p>Each tap, click or press of Space (or the up arrow) is one wingbeat. Let go of the sky and the falcon stoops.</p><p>Touching a candle, a wick or the ground ends the flight. P pauses.</p></li>
+      <li><h3>Score</h3><p>Every candle gate you clear is 1 point. Stock tickers are 5, SPX and QQQ are 10, and the rare gold GLD is 25.</p></li>
+      <li><h3>Streaks</h3><p>Catch tickers without letting one slip past. From the third in a row they count double, and from the sixth, triple.</p><p>The air gets faster and the openings tighter as you go.</p></li>
+    </ul>
+  </section>
+
+  <section class="disclaimer" aria-labelledby="disc-h">
+    <div class="wrap">
+      <h2 id="disc-h">Just a game</h2>
+      <p>The candles and tickers in Falcon Floppy are made-up game pieces. They are not market data, signals, advice or recommendations, and a score says nothing about trading. No company whose ticker appears is connected with or endorses this game.</p>
+      <p>Your best score and sound setting are saved only in this browser.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><a href="index.html" data-track="click_home_footer">&larr; Back to home</a></span>
+    <span>&copy; 2026 Splendidvision · <a href="audit.html" data-track="click_audit_footer">Performance audit</a> · <a href="privacy.html" data-track="click_privacy_footer">Privacy</a></span>
+  </div>
+</footer>
+
+<script src="sky.js"></script>
+</body>
+</html>

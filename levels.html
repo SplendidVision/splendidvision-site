@@ -109,16 +109,27 @@ details.post pre { margin: 8px 0 0; padding: 10px 12px; border: 1px solid var(--
         <a href="index.html" data-track="nav_home">&larr; Home</a>
         <a href="index.html#signals" data-track="nav_signals">Signals</a>
         <a href="audit.html" data-track="nav_audit">Audit</a>
-        <div class="menu" data-menu>
-          <button class="menu-btn" type="button" aria-expanded="false" aria-controls="tools-menu" data-current>Tools <svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          <div class="menu-list" id="tools-menu" hidden>
-            <a href="expectancy.html" data-track="nav_tools_expectancy"><strong>Trading Expectancy Calculator</strong><span>What a win rate is really worth</span></a>
-            <a href="levels.html" aria-current="page" data-track="nav_tools_levels"><strong>Pivot &amp; Fibonacci Levels</strong><span>Reference levels from the last completed day, week or month</span></a>
-            <hr class="menu-sep">
-            <a class="menu-all" href="tools.html" data-track="nav_tools_all">All tools</a>
+        <div class="menu-group">
+          <div class="menu" data-menu>
+            <button class="menu-btn" type="button" aria-expanded="false" aria-controls="tools-menu" data-current>Tools <svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <div class="menu-list" id="tools-menu" hidden>
+              <a href="expectancy.html" data-track="nav_tools_expectancy"><strong>Trading Expectancy Calculator</strong><span>What a win rate is really worth</span></a>
+              <a href="levels.html" aria-current="page" data-track="nav_tools_levels"><strong>Pivot &amp; Fibonacci Levels</strong><span>Reference levels from the last completed day, week or month</span></a>
+              <hr class="menu-sep">
+              <a class="menu-all" href="tools.html" data-track="nav_tools_all">All tools</a>
+            </div>
           </div>
+          <a class="menu-fallback" href="tools.html" aria-current="page">Tools</a>
+          <div class="menu" data-menu="games">
+            <button class="menu-btn" type="button" aria-expanded="false" aria-controls="games-menu">Games <svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <div class="menu-list" id="games-menu" hidden>
+              <a href="falcon.html" data-track="nav_games_falcon"><strong>Falcon Floppy</strong><span>Fly the candles, catch the tickers</span></a>
+              <hr class="menu-sep">
+              <a class="menu-all" href="games.html" data-track="nav_games_all">All games</a>
+            </div>
+          </div>
+          <a class="menu-fallback" href="games.html" data-track="nav_games_all">Games</a>
         </div>
-        <a class="menu-fallback" href="tools.html" aria-current="page">Tools</a>
       </div>
     </nav>
     <div class="hero-copy">

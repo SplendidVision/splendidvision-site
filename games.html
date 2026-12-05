@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Games · Splendidvision</title>
+<meta name="description" content="Free browser games from Splendidvision, starting with Falcon Floppy.">
+<meta name="theme-color" content="#05070d">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Games · Splendidvision">
+<meta property="og:description" content="Free browser games from Splendidvision, starting with Falcon Floppy.">
+<meta property="og:image" content="https://splendidvision.com/falcon-portrait.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2305070d'/%3E%3Cpath d='M16 5l2.6 7.4L26 16l-7.4 2.6L16 27l-2.6-8.4L6 16l7.4-3.6z' fill='%23e5b76f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tools.css">
+<link rel="stylesheet" href="site.css">
+<noscript><style>[data-menu]{display:none}.menu-fallback{display:inline!important}</style></noscript>
+<style>
+.game-card { display: flex; flex-direction: column; gap: 10px; }
+.game-card img { display: block; width: 100%; max-width: 220px; height: auto; aspect-ratio: 1; margin: 4px auto 6px; border-radius: 50%; border: 2px solid var(--accent); }
+.game-card .tag { align-self: flex-start; padding: 2px 10px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+.game-card h3 { margin: 0; }
+.game-card p { flex: 1 1 auto; }
+.game-card .btn { align-self: stretch; margin-top: 10px; }
+.cards.games { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+</style>
+<script src="analytics.js" defer></script>
+<script src="site.js" defer></script>
+</head>
+<body>
+
+<header class="hero" id="top">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="wrap hero-inner">
+    <nav class="topbar" aria-label="Primary">
+      <a class="wordmark" href="index.html" data-track="nav_wordmark">Splendidvision</a>
+      <div class="navlinks">
+        <a href="index.html" data-track="nav_home">&larr; Home</a>
+        <a href="index.html#signals" data-track="nav_signals">Signals</a>
+        <a href="audit.html" data-track="nav_audit">Audit</a>
+        <div class="menu-group">
+          <div class="menu" data-menu>
+            <button class="menu-btn" type="button" aria-expanded="false" aria-controls="tools-menu">Tools <svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <div class="menu-list" id="tools-menu" hidden>
+              <a href="expectancy.html" data-track="nav_tools_expectancy"><strong>Trading Expectancy Calculator</strong><span>What a win rate is really worth</span></a>
+              <a href="levels.html" data-track="nav_tools_levels"><strong>Pivot &amp; Fibonacci Levels</strong><span>Reference levels from the last completed day, week or month</span></a>
+              <hr class="menu-sep">
+              <a class="menu-all" href="tools.html" data-track="nav_tools_all">All tools</a>
+            </div>
+          </div>
+          <a class="menu-fallback" href="tools.html" data-track="nav_tools_all">Tools</a>
+          <div class="menu" data-menu="games">
+            <button class="menu-btn" type="button" aria-expanded="false" aria-controls="games-menu" data-current>Games <svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <div class="menu-list" id="games-menu" hidden>
+              <a href="falcon.html" data-track="nav_games_falcon"><strong>Falcon Floppy</strong><span>Fly the candles, catch the tickers</span></a>
+              <hr class="menu-sep">
+              <a class="menu-all" href="games.html" aria-current="page" data-track="nav_games_all">All games</a>
+            </div>
+          </div>
+          <a class="menu-fallback" href="games.html" aria-current="page">Games</a>
+        </div>
+      </div>
+    </nav>
+    <div class="hero-copy">
+      <p class="eyebrow">Games</p>
+      <h1>A break from the charts.</h1>
+      <p class="lede">Free games that run right in your browser, on a phone or a computer.</p>
+      <div class="actions">
+        <a class="btn primary" href="falcon.html" data-track="click_falcon_hero">Play Falcon Floppy</a>
+        <a class="btn ghost" href="index.html" data-track="click_home_hero">&larr; Back to home</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="wrap section" id="available" aria-labelledby="available-h">
+    <div class="section-head">
+      <h2 id="available-h">Play now</h2>
+    </div>
+    <ul class="cards games">
+      <li class="game-card">
+        <img src="falcon-portrait.jpg" alt="Illustration of a peregrine falcon" width="520" height="520">
+        <span class="tag">Arcade</span>
+        <h3>Falcon Floppy</h3>
+        <p>Fly the peregrine between the candles, snatch tickers on the way and keep your streak alive.</p>
+        <a class="btn primary" href="falcon.html" data-track="click_falcon_card">Play</a>
+      </li>
+    </ul>
+  </section>
+
+  <section class="disclaimer" aria-labelledby="disc-h">
+    <div class="wrap">
+      <h2 id="disc-h">Just games</h2>
+      <p>Everything in these games is made up for fun. Nothing in them is market data, a signal, advice or a recommendation.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><a href="index.html" data-track="click_home_footer">&larr; Back to home</a></span>
+    <span>&copy; 2026 Splendidvision · <a href="audit.html" data-track="click_audit_footer">Performance audit</a> · <a href="privacy.html" data-track="click_privacy_footer">Privacy</a></span>
+  </div>
+</footer>
+
+<script src="sky.js"></script>
+</body>
+</html>

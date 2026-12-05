@@ -1,8 +1,10 @@
-/* Shared by every page: the top menu, including the Tools dropdown.
+/* Shared by every page: the top menu, including the Tools and Games drop-downs.
    Each page keeps its own inline styles; this file only adds what the pages have in common. */
 
 .topbar .navlinks { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; font-size: 0.95rem; }
 
+/* Tools and Games stay together, so Games is always directly to the right of Tools. */
+.menu-group { display: inline-flex; align-items: center; gap: 22px; }
 .menu { position: relative; display: inline-block; }
 .menu-btn { appearance: none; -webkit-appearance: none; background: none; border: 0; border-radius: 0; padding: 0; margin: 0; font: inherit; color: var(--muted); cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
 .menu-btn:hover, .menu-btn[aria-expanded="true"] { color: var(--ink); }

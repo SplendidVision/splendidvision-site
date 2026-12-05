@@ -1,4 +1,4 @@
-/* Shared by every page: opens and closes the Tools dropdown in the top menu.
+/* Shared by every page: opens and closes the drop-downs (Tools, Games) in the top menu.
    Click or press Enter/Space to open. Arrow keys move through the links, Escape closes and returns to the button. */
 (function () {
   'use strict';
@@ -18,7 +18,8 @@
   function track(m) {
     try {
       if (window.svAnalytics && typeof window.svAnalytics.track === 'function') {
-        window.svAnalytics.track('nav_tools_open', { label: (m.btn.textContent || 'Tools').replace(/\s+/g, ' ').trim() });
+        var name = m.root.getAttribute('data-menu') || 'tools';
+        window.svAnalytics.track('nav_' + name + '_open', { label: (m.btn.textContent || name).replace(/\s+/g, ' ').trim() });
       }
     } catch (e) { /* analytics must never break the menu */ }
   }

@@ -73,16 +73,27 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     <div class="navlinks">
       <a href="index.html">&larr; Home</a>
       <a href="audit.html">Audit</a>
-        <div class="menu" data-menu>
-          <button class="menu-btn" type="button" aria-expanded="false" aria-controls="tools-menu">Tools <svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          <div class="menu-list" id="tools-menu" hidden>
-            <a href="expectancy.html" data-track="nav_tools_expectancy"><strong>Trading Expectancy Calculator</strong><span>What a win rate is really worth</span></a>
-            <a href="levels.html" data-track="nav_tools_levels"><strong>Pivot &amp; Fibonacci Levels</strong><span>Reference levels from the last completed day, week or month</span></a>
-            <hr class="menu-sep">
-            <a class="menu-all" href="tools.html" data-track="nav_tools_all">All tools</a>
+        <div class="menu-group">
+          <div class="menu" data-menu>
+            <button class="menu-btn" type="button" aria-expanded="false" aria-controls="tools-menu">Tools <svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <div class="menu-list" id="tools-menu" hidden>
+              <a href="expectancy.html" data-track="nav_tools_expectancy"><strong>Trading Expectancy Calculator</strong><span>What a win rate is really worth</span></a>
+              <a href="levels.html" data-track="nav_tools_levels"><strong>Pivot &amp; Fibonacci Levels</strong><span>Reference levels from the last completed day, week or month</span></a>
+              <hr class="menu-sep">
+              <a class="menu-all" href="tools.html" data-track="nav_tools_all">All tools</a>
+            </div>
           </div>
+          <a class="menu-fallback" href="tools.html" data-track="nav_tools_all">Tools</a>
+          <div class="menu" data-menu="games">
+            <button class="menu-btn" type="button" aria-expanded="false" aria-controls="games-menu">Games <svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <div class="menu-list" id="games-menu" hidden>
+              <a href="falcon.html" data-track="nav_games_falcon"><strong>Falcon Floppy</strong><span>Fly the candles, catch the tickers</span></a>
+              <hr class="menu-sep">
+              <a class="menu-all" href="games.html" data-track="nav_games_all">All games</a>
+            </div>
+          </div>
+          <a class="menu-fallback" href="games.html" data-track="nav_games_all">Games</a>
         </div>
-        <a class="menu-fallback" href="tools.html" data-track="nav_tools_all">Tools</a>
     </div>
   </nav>
 
@@ -90,7 +101,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     <p class="eyebrow">Privacy</p>
     <h1>What this site collects, and your choices.</h1>
     <p class="lede">Short version: we count visits and clicks with Google Analytics to see how the site is used. We don't ask for your name or email, we have no accounts or forms, we run no ads, and we don't sell anything about you.</p>
-    <p class="updated">Last updated December 3, 2026.</p>
+    <p class="updated">Last updated December 5, 2026.</p>
 
     <h2>Your choice</h2>
     <div class="choice">
@@ -116,6 +127,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       <li>The site is hosted on GitHub Pages. GitHub may collect your IP address and technical details when it delivers a page, as described in GitHub's privacy statement.</li>
       <li>The pages download fonts from Google Fonts, so your browser contacts Google for them.</li>
       <li>Links to X and other sites lead to services we don't control. Their privacy rules apply there.</li>
+      <li>The game Falcon Floppy keeps your best score and sound setting in your browser. If analytics are on, Google Analytics also receives that a flight started, ended or was shared, and the final score.</li>
       <li>This site is not directed at children.</li>
     </ul>
 
