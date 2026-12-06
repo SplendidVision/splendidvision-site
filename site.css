@@ -23,5 +23,9 @@
 .topbar .menu-list .menu-sep { margin: 6px 8px; border: 0; border-top: 1px solid var(--line); }
 .topbar .menu-list a.menu-all { color: var(--muted); font-size: 0.92rem; }
 
+/* "Home" link in the top menu: a house outline in front of the word. */
+.nav-home { display: inline-flex; align-items: center; gap: 7px; }
+.nav-home svg { width: 17px; height: 17px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
 /* Without JavaScript the dropdown cannot open, so a plain link to the Tools page stands in for it. */
 .menu-fallback { display: none; }

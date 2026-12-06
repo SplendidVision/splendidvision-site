@@ -13,8 +13,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="tools.css">
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="tools.css?v=20261206a">
+<link rel="stylesheet" href="site.css?v=20261206a">
 <noscript><style>[data-menu]{display:none}.menu-fallback{display:inline!important}</style></noscript>
 <style>
 .hero-inner { padding-bottom: clamp(48px, 8vw, 88px); }
@@ -76,8 +76,8 @@ details.post { margin-top: 6px; color: var(--muted); font-size: 0.88rem; }
 details.post summary { cursor: pointer; width: fit-content; }
 details.post p { margin-top: 8px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; color: #c3ccdf; overflow-wrap: anywhere; user-select: all; }
 </style>
-<script src="analytics.js" defer></script>
-<script src="site.js" defer></script>
+<script src="analytics.js?v=20261206a" defer></script>
+<script src="site.js?v=20261206a" defer></script>
 </head>
 <body>
 
@@ -87,7 +87,7 @@ details.post p { margin-top: 8px; padding: 10px 12px; border: 1px solid var(--li
     <nav class="topbar" aria-label="Primary">
       <a class="wordmark" href="index.html" data-track="nav_wordmark">Splendidvision</a>
       <div class="navlinks">
-        <a href="index.html" data-track="nav_home">&larr; Home</a>
+        <a class="nav-home" href="index.html" data-track="nav_home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg>Home</a>
         <a href="index.html#signals" data-track="nav_signals">Signals</a>
         <a href="audit.html" data-track="nav_audit">Audit</a>
         <div class="menu-group">
@@ -478,6 +478,6 @@ details.post p { margin-top: 8px; padding: 10px 12px; border: 1px solid var(--li
   render();
 })();
 </script>
-<script src="sky.js"></script>
+<script src="sky.js?v=20261206a"></script>
 </body>
 </html>
