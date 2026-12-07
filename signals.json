@@ -1,7 +1,13 @@
 {
-  "updated": "2026-12-07T13:00:00-05:00",
+  "updated": "2026-12-07T14:00:00-05:00",
   "sample": false,
   "signals": [
+    {
+      "time": "2026-12-07T14:00:00-05:00",
+      "ticker": "CHTR",
+      "direction": "Downside",
+      "timeframe": "Hourly"
+    },
     {
       "time": "2026-12-07T11:00:00-05:00",
       "ticker": "OKTA",
