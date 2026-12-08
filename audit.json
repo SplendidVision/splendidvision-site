@@ -1,37 +1,37 @@
 {
-  "updated": "2026-12-08T09:05:00-05:00",
+  "updated": "2026-12-08T16:20:13-05:00",
   "first_day": "2026-11-19",
-  "scored_through": "2026-12-07",
-  "scan_days": 12,
+  "scored_through": "2026-12-08",
+  "scan_days": 13,
   "basis": "Downside profit is measured on the $100 entry value",
   "extended_hours": true,
   "views": {
     "all": {
-      "calls": 536,
-      "settled": 536,
+      "calls": 554,
+      "settled": 554,
       "open": 0,
-      "hits": 430,
-      "misses": 106,
-      "hit_rate": 80.2,
-      "profit": 113.68,
+      "hits": 444,
+      "misses": 110,
+      "hit_rate": 80.1,
+      "profit": 113.95,
       "avg_per_call": 0.21,
       "avg_hit": 0.58,
-      "avg_miss": -1.29,
-      "avg_minutes_to_target": 113,
+      "avg_miss": -1.31,
+      "avg_minutes_to_target": 110,
       "by_chart": [
         {
           "name": "Hourly",
-          "settled": 407,
-          "hits": 313,
-          "rate": 76.9,
-          "profit": 69.12
+          "settled": 423,
+          "hits": 325,
+          "rate": 76.8,
+          "profit": 67.67
         },
         {
           "name": "Daily",
-          "settled": 99,
-          "hits": 87,
-          "rate": 87.9,
-          "profit": 18.15
+          "settled": 101,
+          "hits": 89,
+          "rate": 88.1,
+          "profit": 19.87
         },
         {
           "name": "Weekly",
@@ -51,17 +51,17 @@
       "by_direction": [
         {
           "name": "Upside",
-          "settled": 295,
-          "hits": 244,
-          "rate": 82.7,
-          "profit": 46.81
+          "settled": 304,
+          "hits": 250,
+          "rate": 82.2,
+          "profit": 42.82
         },
         {
           "name": "Downside",
-          "settled": 241,
-          "hits": 186,
-          "rate": 77.2,
-          "profit": 66.86
+          "settled": 250,
+          "hits": 194,
+          "rate": 77.6,
+          "profit": 71.12
         }
       ],
       "daily": [
@@ -136,9 +136,15 @@
           "calls": 25,
           "settled": 25,
           "profit": 4.85
+        },
+        {
+          "date": "2026-12-08",
+          "calls": 18,
+          "settled": 18,
+          "profit": 0.27
         }
       ],
-      "positive_days": 10,
+      "positive_days": 11,
       "best_day": {
         "date": "2026-11-20",
         "calls": 156,
@@ -153,105 +159,105 @@
       },
       "latest": [
         {
-          "time": "2026-12-07T13:50",
+          "time": "2026-12-08T14:48",
+          "ticker": "TGT",
+          "direction": "Upside",
+          "chart": "Hourly",
+          "result": "hit",
+          "pnl": 0.25,
+          "note": "17 min to target"
+        },
+        {
+          "time": "2026-12-08T13:48",
+          "ticker": "EQIX",
+          "direction": "Upside",
+          "chart": "Hourly",
+          "result": "hit",
+          "pnl": 0.05,
+          "note": "hit in the first minute"
+        },
+        {
+          "time": "2026-12-08T12:48",
           "ticker": "CHTR",
           "direction": "Downside",
-          "chart": "Hourly",
+          "chart": "Daily",
           "result": "hit",
-          "pnl": 0.56,
-          "note": "1 min to target"
+          "pnl": 0.77,
+          "note": "33 min to target"
         },
         {
-          "time": "2026-12-07T10:50",
-          "ticker": "OKTA",
+          "time": "2026-12-08T11:49",
+          "ticker": "JKHY",
           "direction": "Upside",
-          "chart": "Hourly",
+          "chart": "Daily",
           "result": "hit",
-          "pnl": 0.8,
-          "note": "45 min to target"
+          "pnl": 0.95,
+          "note": "3 min to target"
         },
         {
-          "time": "2026-12-07T10:50",
-          "ticker": "FDX",
-          "direction": "Upside",
-          "chart": "Hourly",
-          "result": "hit",
-          "pnl": 0.4,
-          "note": "25 min to target"
-        },
-        {
-          "time": "2026-12-07T10:50",
-          "ticker": "CRWD",
-          "direction": "Upside",
-          "chart": "Hourly",
-          "result": "miss",
-          "pnl": -1.02,
-          "note": "closed at the deadline"
-        },
-        {
-          "time": "2026-12-07T09:52",
-          "ticker": "TXT",
-          "direction": "Upside",
-          "chart": "Hourly",
-          "result": "miss",
-          "pnl": 0.23,
-          "note": "closed at the deadline"
-        },
-        {
-          "time": "2026-12-07T09:52",
-          "ticker": "TT",
+          "time": "2026-12-08T11:49",
+          "ticker": "JKHY",
           "direction": "Upside",
           "chart": "Hourly",
           "result": "hit",
-          "pnl": 0.28,
+          "pnl": 0.33,
           "note": "2 min to target"
         },
         {
-          "time": "2026-12-07T09:52",
-          "ticker": "TSCO",
+          "time": "2026-12-08T10:48",
+          "ticker": "JKHY",
           "direction": "Upside",
           "chart": "Hourly",
           "result": "miss",
-          "pnl": -0.21,
+          "pnl": -2.69,
           "note": "closed at the deadline"
         },
         {
-          "time": "2026-12-07T09:52",
-          "ticker": "SHOP",
+          "time": "2026-12-08T10:48",
+          "ticker": "HUM",
+          "direction": "Upside",
+          "chart": "Hourly",
+          "result": "hit",
+          "pnl": 0.61,
+          "note": "29 min to target"
+        },
+        {
+          "time": "2026-12-08T10:48",
+          "ticker": "HLT",
           "direction": "Downside",
           "chart": "Hourly",
           "result": "hit",
-          "pnl": 1.08,
-          "note": "17 min to target"
+          "pnl": 0.2,
+          "note": "8 min to target"
         }
       ]
     },
     "current": {
-      "calls": 454,
-      "settled": 454,
+      "calls": 472,
+      "settled": 472,
       "open": 0,
-      "hits": 355,
-      "misses": 99,
+      "hits": 369,
+      "misses": 103,
       "hit_rate": 78.2,
-      "profit": 115.46,
+      "profit": 115.73,
       "avg_per_call": 0.25,
       "avg_hit": 0.68,
-      "avg_miss": -1.28,
-      "avg_minutes_to_target": 134,
+      "avg_miss": -1.3,
+      "avg_minutes_to_target": 129,
       "by_chart": [
         {
           "name": "Hourly",
-          "settled": 348,
-          "hits": 261,
+          "settled": 364,
+          "hits": 273,
           "rate": 75.0,
-          "profit": 74.11
+          "profit": 72.66
         },
         {
           "name": "Daily",
-          "settled": 76,
-          "hits": 64,
-          "rate": 84.2,
-          "profit": 14.95
+          "settled": 78,
+          "hits": 66,
+          "rate": 84.6,
+          "profit": 16.66
         },
         {
           "name": "Weekly",
@@ -271,17 +277,17 @@
       "by_direction": [
         {
           "name": "Upside",
-          "settled": 227,
-          "hits": 182,
-          "rate": 80.2,
-          "profit": 48.91
+          "settled": 236,
+          "hits": 188,
+          "rate": 79.7,
+          "profit": 44.92
         },
         {
           "name": "Downside",
-          "settled": 227,
-          "hits": 173,
-          "rate": 76.2,
-          "profit": 66.55
+          "settled": 236,
+          "hits": 181,
+          "rate": 76.7,
+          "profit": 70.81
         }
       ],
       "daily": [
@@ -356,9 +362,15 @@
           "calls": 25,
           "settled": 25,
           "profit": 4.85
+        },
+        {
+          "date": "2026-12-08",
+          "calls": 18,
+          "settled": 18,
+          "profit": 0.27
         }
       ],
-      "positive_days": 10,
+      "positive_days": 11,
       "best_day": {
         "date": "2026-11-20",
         "calls": 119,
@@ -373,76 +385,76 @@
       },
       "latest": [
         {
-          "time": "2026-12-07T13:50",
+          "time": "2026-12-08T14:48",
+          "ticker": "TGT",
+          "direction": "Upside",
+          "chart": "Hourly",
+          "result": "hit",
+          "pnl": 0.25,
+          "note": "17 min to target"
+        },
+        {
+          "time": "2026-12-08T13:48",
+          "ticker": "EQIX",
+          "direction": "Upside",
+          "chart": "Hourly",
+          "result": "hit",
+          "pnl": 0.05,
+          "note": "hit in the first minute"
+        },
+        {
+          "time": "2026-12-08T12:48",
           "ticker": "CHTR",
           "direction": "Downside",
-          "chart": "Hourly",
+          "chart": "Daily",
           "result": "hit",
-          "pnl": 0.56,
-          "note": "1 min to target"
+          "pnl": 0.77,
+          "note": "33 min to target"
         },
         {
-          "time": "2026-12-07T10:50",
-          "ticker": "OKTA",
+          "time": "2026-12-08T11:49",
+          "ticker": "JKHY",
           "direction": "Upside",
-          "chart": "Hourly",
+          "chart": "Daily",
           "result": "hit",
-          "pnl": 0.8,
-          "note": "45 min to target"
+          "pnl": 0.95,
+          "note": "3 min to target"
         },
         {
-          "time": "2026-12-07T10:50",
-          "ticker": "FDX",
-          "direction": "Upside",
-          "chart": "Hourly",
-          "result": "hit",
-          "pnl": 0.4,
-          "note": "25 min to target"
-        },
-        {
-          "time": "2026-12-07T10:50",
-          "ticker": "CRWD",
-          "direction": "Upside",
-          "chart": "Hourly",
-          "result": "miss",
-          "pnl": -1.02,
-          "note": "closed at the deadline"
-        },
-        {
-          "time": "2026-12-07T09:52",
-          "ticker": "TXT",
-          "direction": "Upside",
-          "chart": "Hourly",
-          "result": "miss",
-          "pnl": 0.23,
-          "note": "closed at the deadline"
-        },
-        {
-          "time": "2026-12-07T09:52",
-          "ticker": "TT",
+          "time": "2026-12-08T11:49",
+          "ticker": "JKHY",
           "direction": "Upside",
           "chart": "Hourly",
           "result": "hit",
-          "pnl": 0.28,
+          "pnl": 0.33,
           "note": "2 min to target"
         },
         {
-          "time": "2026-12-07T09:52",
-          "ticker": "TSCO",
+          "time": "2026-12-08T10:48",
+          "ticker": "JKHY",
           "direction": "Upside",
           "chart": "Hourly",
           "result": "miss",
-          "pnl": -0.21,
+          "pnl": -2.69,
           "note": "closed at the deadline"
         },
         {
-          "time": "2026-12-07T09:52",
-          "ticker": "SHOP",
+          "time": "2026-12-08T10:48",
+          "ticker": "HUM",
+          "direction": "Upside",
+          "chart": "Hourly",
+          "result": "hit",
+          "pnl": 0.61,
+          "note": "29 min to target"
+        },
+        {
+          "time": "2026-12-08T10:48",
+          "ticker": "HLT",
           "direction": "Downside",
           "chart": "Hourly",
           "result": "hit",
-          "pnl": 1.08,
-          "note": "17 min to target"
+          "pnl": 0.2,
+          "note": "8 min to target"
         }
       ]
     }
