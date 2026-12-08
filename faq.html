@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trading FAQ &middot; Splendidvision</title>
+<meta name="description" content="Plain-language answers to 35 common trading questions on accounts, the day trading rule change, orders, risk, charts, options and taxes. Educational only.">
+<meta name="theme-color" content="#05070d">
+<link rel="canonical" href="https://splendidvision.com/faq.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Splendidvision">
+<meta property="og:url" content="https://splendidvision.com/faq.html">
+<meta property="og:title" content="Trading FAQ &middot; Splendidvision">
+<meta property="og:description" content="Plain answers to the questions new traders ask most: accounts, orders, risk, charts, options and taxes.">
+<meta property="og:image" content="https://splendidvision.com/og-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tools.css?v=20261206a">
+<link rel="stylesheet" href="site.css?v=20261206a">
+<noscript><style>[data-menu]{display:none}.menu-fallback{display:inline!important}</style></noscript>
+<style>
+.hero-inner { padding-bottom: clamp(40px, 7vw, 72px); }
+.hero-meta { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 22px; color: var(--muted); font-size: 0.92rem; }
+.hero-meta span + span::before { content: ""; display: inline-block; width: 4px; height: 4px; margin: 0 14px 3px 0; border-radius: 50%; background: var(--accent); opacity: 0.7; }
+
+.faq { padding-block: clamp(32px, 5vw, 60px) clamp(44px, 7vw, 80px); }
+.faq-layout { display: grid; grid-template-columns: 252px minmax(0, 1fr); gap: clamp(28px, 5vw, 60px); align-items: start; }
+@media (max-width: 899px) { .faq-layout { grid-template-columns: minmax(0, 1fr); gap: 28px; } }
+
+/* Search and topic list */
+.side { position: sticky; top: 20px; display: grid; gap: 20px; }
+@media (max-width: 899px) { .side { position: static; gap: 16px; } }
+.search { position: relative; }
+.search svg { position: absolute; left: 15px; top: 50%; width: 17px; height: 17px; transform: translateY(-50%); fill: none; stroke: var(--muted); stroke-width: 1.7; stroke-linecap: round; pointer-events: none; }
+.search input { width: 100%; min-height: 46px; padding: 0 16px 0 42px; border: 1px solid var(--line); border-radius: 999px; background: #080c17; color: var(--ink); font: inherit; font-size: 1rem; -webkit-appearance: none; appearance: none; }
+.search input::placeholder { color: #66718b; }
+.search input:focus { border-color: var(--accent); outline: 2px solid var(--accent); outline-offset: 2px; }
+.search input::-webkit-search-cancel-button { cursor: pointer; }
+.toc-title { margin-bottom: 8px; color: var(--accent); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; }
+.toc { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.toc a { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 9px 12px; border-left: 2px solid transparent; border-radius: 0 10px 10px 0; color: var(--muted); font-size: 0.97rem; line-height: 1.3; text-decoration: none; }
+.toc a:hover { color: var(--ink); background: rgba(229, 183, 111, 0.07); }
+.toc a[aria-current="true"] { color: var(--ink); background: rgba(229, 183, 111, 0.1); border-left-color: var(--accent); }
+.toc .ct { color: #6f7b96; font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+@media (max-width: 899px) {
+  .toc { display: flex; flex-wrap: wrap; gap: 8px; }
+  .toc a { padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; font-size: 0.92rem; }
+  .toc a[aria-current="true"] { border-color: var(--accent); }
+  .toc .ct { display: none; }
+}
+.expand-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.mini { appearance: none; min-height: 38px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--ink); font: inherit; font-size: 0.92rem; font-weight: 600; cursor: pointer; }
+.mini:hover { border-color: var(--accent); }
+.result-count { color: var(--muted); font-size: 0.9rem; min-height: 1.4em; }
+
+/* Topic groups */
+.grp { scroll-margin-top: 20px; }
+.grp + .grp { margin-top: clamp(40px, 6vw, 64px); }
+.grp-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.grp-num { color: var(--accent); font-family: var(--font-display); font-size: 1.05rem; letter-spacing: 0.08em; }
+.grp-head h2 { font-size: clamp(1.45rem, 2.8vw, 1.85rem); }
+.grp-note { margin-left: auto; color: var(--muted); font-size: 0.9rem; }
+
+/* Questions */
+.qa { border: 1px solid var(--line); border-radius: 12px; background: var(--panel); transition: border-color 0.15s ease, box-shadow 0.15s ease; }
+.qa + .qa { margin-top: 10px; }
+.qa:hover { border-color: #2a3550; }
+.qa[open] { border-color: #34405c; box-shadow: inset 3px 0 0 var(--accent); }
+.qa:target { border-color: var(--accent); }
+.qa summary { display: grid; grid-template-columns: 2.1em minmax(0, 1fr) 16px; align-items: start; gap: 0 10px; padding: 16px 18px; cursor: pointer; list-style: none; }
+.qa summary::-webkit-details-marker { display: none; }
+.qa summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 12px; }
+.qn { padding-top: 3px; color: #6f7b96; font-size: 0.9rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.qa h3.qt { margin: 0; font-family: var(--font-body); font-size: 1.07rem; font-weight: 600; line-height: 1.4; letter-spacing: 0; text-wrap: pretty; }
+.chev { width: 14px; height: 14px; margin-top: 6px; color: var(--muted); transition: transform 0.18s ease; }
+.qa[open] .chev { transform: rotate(180deg); color: var(--accent); }
+.qa-body { padding: 0 20px 22px calc(18px + 2.1em + 10px); }
+.qa-body p { max-width: 66ch; color: #c3ccdf; font-size: 1rem; line-height: 1.65; }
+.qa-body p + p { margin-top: 12px; }
+@media (max-width: 560px) {
+  .qa summary { grid-template-columns: 1.9em minmax(0, 1fr) 16px; padding: 14px 14px; }
+  .qa-body { padding: 0 16px 20px 16px; }
+}
+@media (max-width: 560px) { .hero-meta { gap: 4px 16px; } .hero-meta span + span::before { display: none; } }
+@media (prefers-reduced-motion: reduce) { .qa, .chev { transition: none; } }
+.nomatch { margin-top: 4px; padding: 22px; border: 1px dashed var(--line); border-radius: 12px; color: var(--muted); }
+
+@media print {
+  #sky, .topbar, .side, footer { display: none !important; }
+  .faq-layout { display: block; }
+}
+</style>
+<script src="analytics.js?v=20261206a" defer></script>
+<script src="site.js?v=20261206a" defer></script>
+</head>
+<body>
+
+<header class="hero" id="top">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="wrap hero-inner">
+    <nav class="topbar" aria-label="Primary">
+      <a class="wordmark" href="index.html" data-track="nav_wordmark">Splendidvision</a>
+      <div class="navlinks">
+        <a class="nav-home" href="index.html" data-track="nav_home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg>Home</a>
+        <a href="index.html#signals" data-track="nav_signals">Signals</a>
+        <a href="audit.html" data-track="nav_audit">Audit</a>
+        <div class="menu-group">
+          <div class="menu" data-menu>
+            <button class="menu-btn" type="button" aria-expanded="false" aria-controls="tools-menu">Tools <svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <div class="menu-list" id="tools-menu" hidden>
+              <a href="expectancy.html" data-track="nav_tools_expectancy"><strong>Trading Expectancy Calculator</strong><span>What a win rate is really worth</span></a>
+              <a href="levels.html" data-track="nav_tools_levels"><strong>Pivot &amp; Fibonacci Levels</strong><span>Reference levels from the last completed day, week or month</span></a>
+              <hr class="menu-sep">
+              <a class="menu-all" href="tools.html" data-track="nav_tools_all">All tools</a>
+            </div>
+          </div>
+          <a class="menu-fallback" href="tools.html" data-track="nav_tools_all">Tools</a>
+          <div class="menu" data-menu="games">
+            <button class="menu-btn" type="button" aria-expanded="false" aria-controls="games-menu">Games <svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <div class="menu-list" id="games-menu" hidden>
+              <a href="falcon.html" data-track="nav_games_falcon"><strong>Falcon Flappy</strong><span>Fly the candles, catch the tickers</span></a>
+              <a href="nvda-run.html" data-track="nav_games_nvda"><strong>NVDA World Run</strong><span>Run the live chart, grab the dollars</span></a>
+              <a href="spx-outbreak.html" data-track="nav_games_spx"><strong>SPX Outbreak</strong><span>Shoot the viruses, wave after wave</span></a>
+              <hr class="menu-sep">
+              <a class="menu-all" href="games.html" data-track="nav_games_all">All games</a>
+            </div>
+          </div>
+          <a class="menu-fallback" href="games.html" data-track="nav_games_all">Games</a>
+          <div class="menu" data-menu="knowledge">
+            <button class="menu-btn" type="button" aria-expanded="false" aria-controls="knowledge-menu" data-current>Knowledge <svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <div class="menu-list" id="knowledge-menu" hidden>
+              <a href="faq.html" aria-current="page" data-track="nav_knowledge_faq"><strong>Trading FAQ</strong><span>Plain answers to common trading questions</span></a>
+            </div>
+          </div>
+          <a class="menu-fallback" href="faq.html" aria-current="page" data-track="nav_knowledge_faq">Knowledge</a>
+        </div>
+      </div>
+    </nav>
+    <div class="hero-copy">
+      <p class="eyebrow">Knowledge</p>
+      <h1>Trading FAQ</h1>
+      <p class="lede">Plain-language answers to the questions new traders ask most, from accounts and orders to risk, options and taxes. For education only.</p>
+      <div class="actions">
+        <a class="btn primary" href="#faq" data-track="click_faq_hero">Browse the questions</a>
+        <a class="btn ghost" href="index.html" data-track="click_home_hero">&larr; Home</a>
+      </div>
+      <p class="hero-meta"><span>35 questions</span><span>8 topics</span><span>Last reviewed December 2026</span></p>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="wrap faq" id="faq" aria-label="Frequently asked questions">
+    <div class="faq-layout">
+      <aside class="side" aria-label="Search and topics">
+        <div class="search" data-js hidden>
+          <label class="sr-only" for="faq-q">Search the questions</label>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4.5 4.5"/></svg>
+          <input id="faq-q" type="search" placeholder="Search the questions" autocomplete="off" spellcheck="false" enterkeyhint="search">
+        </div>
+        <nav aria-labelledby="toc-h">
+          <p class="toc-title" id="toc-h">Topics</p>
+          <ul class="toc">
+            <li><a href="#g1" data-track="faq_topic_1">Getting started <span class="ct">6</span></a></li>
+            <li><a href="#g2" data-track="faq_topic_2">Accounts, settlement and margin <span class="ct">3</span></a></li>
+            <li><a href="#g3" data-track="faq_topic_3">Orders and market mechanics <span class="ct">3</span></a></li>
+            <li><a href="#g4" data-track="faq_topic_4">Risk and mindset <span class="ct">7</span></a></li>
+            <li><a href="#g5" data-track="faq_topic_5">Charts and indicators <span class="ct">5</span></a></li>
+            <li><a href="#g6" data-track="faq_topic_6">Options <span class="ct">5</span></a></li>
+            <li><a href="#g7" data-track="faq_topic_7">Taxes <span class="ct">5</span></a></li>
+            <li><a href="#g8" data-track="faq_topic_8">Funded accounts <span class="ct">1</span></a></li>
+          </ul>
+        </nav>
+        <div class="expand-row" data-js hidden>
+          <button class="mini" type="button" id="expand-all" data-track="faq_expand_all">Expand all</button>
+          <button class="mini" type="button" id="collapse-all" data-track="faq_collapse_all">Collapse all</button>
+        </div>
+        <p class="result-count" id="result-count" role="status" aria-live="polite" data-js hidden></p>
+      </aside>
+
+      <div class="content" id="content">
+        <section class="grp" id="g1" aria-labelledby="g1-h">
+          <div class="grp-head"><span class="grp-num" aria-hidden="true">01</span><h2 id="g1-h">Getting started</h2></div>
+          <details class="qa" id="q1">
+            <summary><span class="qn" aria-hidden="true">1</span><h3 class="qt">How much money do you need to start trading stocks?</h3><svg class="chev" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+            <div class="qa-body">
+        <p>There is no set minimum for a basic cash account at most brokers, and fractional shares let a small amount buy part of a share. A margin account, which lets you borrow from the broker, needs at least $2,000 in equity under FINRA rules. Small accounts have limits in practice.</p>
+        <p>Fees and spreads take a bigger share of each trade, and one loss is a larger slice of the balance. The point experienced traders return to most is to use money that would not change your life if it were lost.</p>
+            </div>
+          </details>
+          <details class="qa" id="q2">
+            <summary><span class="qn" aria-hidden="true">2</span><h3 class="qt">Is the $25,000 pattern day trader rule still in place?</h3><svg class="chev" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+            <div class="qa-body">
+        <p>No. In April 2026 FINRA adopted new intraday margin standards that replace the pattern day trader rule, including the $25,000 minimum for day trading. They took effect June 4, 2026. Brokers have until October 20, 2027 to switch over, so some may still apply the old rules for now.</p>
+        <p>Under the new standard, day trades are no longer counted. Instead the broker checks during the day that your equity covers your open positions: at least 25% of the market value of long margin-eligible stocks, and a firm can ask for more. A margin account still needs $2,000 in equity.</p>
+        <p>If equity falls short, that is an intraday margin deficit and it has to be covered promptly. Repeated failures can restrict the account for up to 90 days. Check your own broker’s current rules, because many articles and videos still teach the old rule.</p>
+            </div>
+          </details>
+          <details class="qa" id="q3">
+            <summary><span class="qn" aria-hidden="true">3</span><h3 class="qt">What is paper trading, and does it match real trading?</h3><svg class="chev" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+            <div class="qa-body">
+        <p>Paper trading means placing practice trades with pretend money. It lets a person learn the platform and test a plan without risk. It does not match real trading in two ways. Practice fills are often better than real ones, because a real order can fill at a worse price than the midpoint of the bid and ask.</p>
+        <p>And there is no money at stake, so the pressure to follow a plan is missing. Many traders use it for a short period to learn the tools, then move to a small live account.</p>
+            </div>
+          </details>
+          <details class="qa" id="q4">
+            <summary><span class="qn" aria-hidden="true">4</span><h3 class="qt">What should I compare when choosing a broker?</h3><svg class="chev" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+            <div class="qa-body">
+        <p>Traders look at commissions and fees, order types and speed, charting and platform tools, data costs, whether options and extended hours are offered, how the account types work (cash or margin), and any limits on certain stocks.</p>
+        <p>Some brokers restrict purchases of very volatile, low-priced stocks, and the rules differ by firm and by account age. Rules on day trading and margin are being phased in at different times (see <a href="#q2" class="xref">question 2</a>), so it is worth reading each broker’s current account terms.</p>
+            </div>
+          </details>
+          <details class="qa" id="q5">
+            <summary><span class="qn" aria-hidden="true">5</span><h3 class="qt">What does a stock scanner or screener do?</h3><svg class="chev" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+            <div class="qa-body">
+        <p>A screener filters a large list of stocks by rules, such as price, volume, how far a stock has moved today, or a company measure. A scanner is the same idea run on live or frequently updated data, so it shows what meets the rules right now. Neither one decides what to trade.</p>
+        <p>Each is a way to narrow thousands of names to a shorter list to look at.</p>
+            </div>
+          </details>
+          <details class="qa" id="q6">
+            <summary><span class="qn" aria-hidden="true">6</span><h3 class="qt">Where can I learn the basics for free?</h3><svg class="chev" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+            <div class="qa-body">
+        <p><a href="https://www.investor.gov/" target="_blank" rel="noopener" data-track="faq_link_investor_gov">Investor.gov<span class="sr-only"> (opens in a new tab)</span></a>, from the SEC, explains how markets, accounts and risk work. <a href="https://www.finra.org/investors" target="_blank" rel="noopener" data-track="faq_link_finra">FINRA’s investor education pages<span class="sr-only"> (opens in a new tab)</span></a> cover margin, orders and day trading.</p>
+        <p><a href="https://www.optionseducation.org/" target="_blank" rel="noopener" data-track="faq_link_oic">The Options Industry Council (optionseducation.org)<span class="sr-only"> (opens in a new tab)</span></a> teaches options, and the OCC’s document “Characteristics and Risks of Standardized Options” is the standard disclosure for options traders. Many traders start with market mechanics and risk before looking at strategies.</p>
+            </div>
+          </details>
+        </section>
+        <section class="grp" id="g2" aria-labelledby="g2-h">
+          <div class="grp-head"><span class="grp-num" aria-hidden="true">02</span><h2 id="g2-h">Accounts, settlement and margin</h2></div>
+          <details class="qa" id="q7">
+            <summary><span class="qn" aria-hidden="true">7</span><h3 class="qt">What is the difference between a cash account and a margin account?</h3><svg class="chev" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+            <div class="qa-body">
+        <p>In a cash account you pay for each purchase with settled money. In a margin account the broker lends you part of the cost, and your stocks are collateral. Margin needs at least $2,000 in equity, and FINRA requires equity of at least 25% of the market value of the long stock positions.</p>
+        <p>A broker can set a higher requirement, and it can sell positions in a margin account without calling you first.</p>
+            </div>
+          </details>
+          <details class="qa" id="q8">
+            <summary><span class="qn" aria-hidden="true">8</span><h3 class="qt">What are settlement, settled funds and a good faith violation?</h3><svg class="chev" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+            <div class="qa-body">
+        <p>Settlement is the official transfer of the shares and the cash. Since May 28, 2024, most stock trades settle one business day after the trade (T+1). In a cash account, money from a sale is available to trade again once it settles.</p>
+        <p>If you buy with money that has not settled yet and sell that position before the money settles, the broker may flag a good faith violation and limit the account for a time. The wording and penalty differ by broker, so read the account agreement.</p>
+            </div>
+          </details>
+          <details class="qa" id="q9">
+            <summary><span class="qn" aria-hidden="true">9</span><h3 class="qt">What is a margin call?</h3><svg class="chev" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+            <div class="qa-body">
+        <p>A margin call is a demand from the broker to add money or securities because account equity has fallen below a required level. It can come when a trade creates a deficit or when equity drops below the maintenance requirement.</p>
+        <p>As a FINRA example, a margin account holding $60,000 of stock must keep equity above $15,000 at the 25% minimum. A broker can sell holdings to meet the requirement and does not always have to tell you first.</p>
+            </div>
+          </details>
+        </section>
+        <section class="grp" id="g3" aria-labelledby="g3-h">
+          <div class="grp-head"><span class="grp-num" aria-hidden="true">03</span><h2 id="g3-h">Orders and market mechanics</h2></div>
+          <details class="qa" id="q10">
+            <summary><span class="qn" aria-hidden="true">10</span><h3 class="qt">What are the main order types?</h3><svg class="chev" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+            <div class="qa-body">
+        <p>A market order buys or sells right away at the best available price. A limit order sets the worst price you will accept, and it may not fill. A stop order becomes a market order once price reaches the stop price. A stop-limit order becomes a limit order at that point, so it protects the price but may not fill.</p>
+        <p>In a fast market a stop order can fill well away from the stop price.</p>
+            </div>
+          </details>
+          <details class="qa" id="q11">
+            <summary><span class="qn" aria-hidden="true">11</span><h3 class="qt">What is the bid-ask spread, and why does it matter?</h3><svg class="chev" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+            <div class="qa-body">
+        <p>The bid is the highest price a buyer is offering and the ask is the lowest price a seller is accepting. The gap between them is the spread. Buying at the ask and selling at the bid costs the spread, which is a trading cost on top of any commission.</p>
+        <p>Spreads are narrow for heavily traded stocks and wider for thinly traded stocks and options.</p>
+            </div>
+          </details>
+          <details class="qa" id="q12">
+            <summary><span class="qn" aria-hidden="true">12</span><h3 class="qt">When can you trade, and what is extended-hours trading?</h3><svg class="chev" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+            <div class="qa-body">
+        <p>The regular US stock session runs from 9:30 a.m. to 4:00 p.m. Eastern. Many brokers also allow trading before the open and after the close. Windows differ by broker. Volume is lower in those periods, spreads are often wider, and prices can move more on news.</p>
+            </div>
+          </details>
+        </section>
+        <section class="grp" id="g4" aria-labelledby="g4-h">
+          <div class="grp-head"><span class="grp-num" aria-hidden="true">04</span><h2 id="g4-h">Risk and mindset</h2></div>
+          <details class="qa" id="q13">
+            <summary><span class="qn" aria-hidden="true">13</span><h3 class="qt">Do traders use stop-losses, and how do they place them?</h3><svg class="chev" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+            <div class="qa-body">
+        <p>A stop-loss is an order or a rule that exits a trade at a set price to limit the loss. Many traders place it where the reason for the trade would be proven wrong, not at a fixed dollar amount. Price can touch a stop and then reverse, and traders treat that as part of the cost of using one.</p>
+        <p>A stop order can also fill below the stop in a gap or a fast move. Some traders use a mental stop instead of an order, which depends on following the rule in the moment. Someone who buys an option cannot lose more than the premium paid, so the size of the position does the job of the stop.</p>
+            </div>
+          </details>
+          <details class="qa" id="q14">
+            <summary><span class="qn" aria-hidden="true">14</span><h3 class="qt">How much do traders risk on a single trade?</h3><svg class="chev" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+            <div class="qa-body">
+        <p>Risk per trade is the amount lost if the stop is hit, often written as a share of the account. A common habit is to cap it at a small fraction, often about 1% or less, so a losing streak does not end the account. Position size comes from dividing that risk by the distance to the stop.</p>
+        <p>Risking $50 with a stop $0.50 away gives a 100-share position. These are habits some traders use, not rules.</p>
+            </div>
+          </details>
+          <details class="qa" id="q15">
+            <summary><span class="qn" aria-hidden="true">15</span><h3 class="qt">What are a daily loss limit and a trade limit, and why do traders use them?</h3><svg class="chev" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+            <div class="qa-body">
+        <p>A daily loss limit is a set amount lost, in dollars or as a percent of the account, at which a trader stops for the day. A trade limit caps the number of trades per day. Overtrading means placing more trades than the plan calls for, often right after a loss.</p>
+        <p>Traders use these limits because decision quality tends to fall as a bad day goes on. Some platforms let a trader set a loss limit that is enforced automatically, so it does not depend on remembering it.</p>
+            </div>
+          </details>
+          <details class="qa" id="q16">
+            <summary><span class="qn" aria-hidden="true">16</span><h3 class="qt">What is expectancy, and what win rate do you need?</h3><svg class="chev" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+            <div class="qa-body">
+        <p>Expectancy is the average result per trade. It is the win rate times the average win, minus the loss rate times the average loss. The break-even win rate is the average loss divided by the sum of the average win and average loss.</p>
+        <p>An 85% win rate sounds strong, but with an average win of 0.5% and an average loss of 6%, the result is about negative 0.48% per trade, and break-even needs about 92.3%. A 40% win rate with a 3% average win and a 1% average loss comes out at positive 0.6% per trade.</p>
+        <p>You can try your own numbers in the <a href="expectancy.html" data-track="faq_link_expectancy">Trading Expectancy Calculator</a>.</p>
+            </div>
+          </details>
+          <details class="qa" id="q17">
+            <summary><span class="qn" aria-hidden="true">17</span><h3 class="qt">Why do traders keep a trading journal?</h3><svg class="chev" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+            <div class="qa-body">
+        <p>A journal is a record of each trade: the reason, entry, exit, size, result and a note on whether the plan was followed. Reviewing it shows whether results come from the setup or from breaking the rules, and it supplies the numbers needed to work out expectancy.</p>
+            </div>
+          </details>
+          <details class="qa" id="q18">
+            <summary><span class="qn" aria-hidden="true">18</span><h3 class="qt">Is trading gambling?</h3><svg class="chev" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+            <div class="qa-body">
+        <p>Both involve uncertain outcomes, and a single trade can lose even when the idea was sound. The difference people point to is whether the odds and the size of each bet are known and limited. A trade with a measured edge, a defined loss and many repeats behaves more like statistics than a slot machine.</p>
+        <p>A trade with no plan and no limit behaves more like a bet. The math decides it: a high win rate with large losses still loses over time (see <a href="#q16" class="xref">question 16</a>). Whether any one person has an edge is a separate question, and the SEC notes that many day traders lose money.</p>
+            </div>
+          </details>
+          <details class="qa" id="q19">
+            <summary><span class="qn" aria-hidden="true">19</span><h3 class="qt">How much do traders actually make, and can you live on it?</h3><svg class="chev" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+            <div class="qa-body">
+        <p>Results vary widely, and most people who day trade lose money. The SEC says day traders typically suffer severe losses in their first months, and many never become profitable. One academic study of Brazilian futures day traders who kept going for at least 300 days found that 97% of them lost money.</p>
+        <p>Taxes, fees and spreads cut into any gain. People who do well tend to post about it more often than people who lose, so online numbers are not a fair sample.</p>
+            </div>
+          </details>
+        </section>
+        <section class="grp" id="g5" aria-labelledby="g5-h">
+          <div class="grp-head"><span class="grp-num" aria-hidden="true">05</span><h2 id="g5-h">Charts and indicators</h2></div>
+          <details class="qa" id="q20">
+            <summary><span class="qn" aria-hidden="true">20</span><h3 class="qt">Which indicators do traders use?</h3><svg class="chev" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+            <div class="qa-body">
+        <p>Indicators are calculations from price and volume. They lag the market, and many of them draw on the same data, so adding more often repeats one message. Common ones are VWAP, moving averages (for example 9, 20, 50 and 200 periods), volume, MACD, RSI, and ATR, which measures how far price typically moves.</p>
+        <p>Some traders use few or none and watch price levels instead. There is no set that works for everyone.</p>
+            </div>
+          </details>
+          <details class="qa" id="q21">
+            <summary><span class="qn" aria-hidden="true">21</span><h3 class="qt">What is VWAP?</h3><svg class="chev" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+            <div class="qa-body">
+        <p>VWAP is the volume-weighted average price. It is the day’s average price with each trade weighted by its size, and it resets at the start of each session. Some traders use it as a rough read on whether buyers or sellers have had control during the day. It is a reference line, not a signal.</p>
+            </div>
+          </details>
+          <details class="qa" id="q22">
+            <summary><span class="qn" aria-hidden="true">22</span><h3 class="qt">What are support and resistance?</h3><svg class="chev" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+            <div class="qa-body">
+        <p>Support is a price area where buying has shown up before. Resistance is an area where selling has shown up before. Traders mark them from past highs and lows, and some mark the previous day’s and previous week’s high and low. They are reference areas. Price can stop near one, pass through it or reverse well short of it.</p>
+            </div>
+          </details>
+          <details class="qa" id="q23">
+            <summary><span class="qn" aria-hidden="true">23</span><h3 class="qt">What are pivot points and Fibonacci levels?</h3><svg class="chev" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+            <div class="qa-body">
+        <p>Both start from the high, low and close of a finished period. The pivot is the average of the three. With a high of 105, a low of 100 and a close of 104, the pivot is 103, the first resistance level is 106 and the first support level is 101.</p>
+        <p>Fibonacci levels mark set fractions of the range between the high and low: 23.6%, 38.2%, 50%, 61.8% and 78.6%. The 38.2% level measured down from that high is 103.09. The <a href="levels.html" data-track="faq_link_levels">Pivot and Fibonacci Levels tool</a> works these out for a stock or for numbers you type in.</p>
+            </div>
+          </details>
+          <details class="qa" id="q24">
+            <summary><span class="qn" aria-hidden="true">24</span><h3 class="qt">What does a candlestick show?</h3><svg class="chev" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+            <div class="qa-body">
+        <p>Each candle shows four prices for one period: open, high, low and close. The thick body spans the open and the close. The thin lines, called wicks, reach the high and the low. A candle’s color shows whether price closed above or below where it opened.</p>
+        <p>Patterns made of several candles are popular, and their reliability is debated.</p>
+            </div>
+          </details>
+        </section>
+        <section class="grp" id="g6" aria-labelledby="g6-h">
+          <div class="grp-head"><span class="grp-num" aria-hidden="true">06</span><h2 id="g6-h">Options</h2></div>
+          <details class="qa" id="q25">
+            <summary><span class="qn" aria-hidden="true">25</span><h3 class="qt">What are options, and where do people start learning?</h3><svg class="chev" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+            <div class="qa-body">
+        <p>A call option gives the buyer the right to buy 100 shares at a set price (the strike) before a set date. A put gives the right to sell. A buyer can lose the whole premium paid, and a seller can face losses larger than the premium.</p>
+        <p>Many options traders say to learn how the Greeks and implied volatility work first, practice on paper for a short time, and keep early positions small. Free sources are the Options Industry Council and the OCC’s “Characteristics and Risks of Standardized Options”.</p>
+            </div>
+          </details>
+          <details class="qa" id="q26">
+            <summary><span class="qn" aria-hidden="true">26</span><h3 class="qt">What are implied volatility and IV crush?</h3><svg class="chev" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+            <div class="qa-body">
+        <p>Implied volatility (IV) is how large a move the options market is pricing in, and it is part of an option’s price. Around events such as earnings, IV often rises before the news and drops after it. That drop is called IV crush. It can make an option lose value even when the stock moves the expected way.</p>
+        <p>A put on a stock that falls 5% can be barely higher if IV fell at the same time. Time decay works against option buyers at the same time.</p>
+            </div>
+          </details>
+          <details class="qa" id="q27">
+            <summary><span class="qn" aria-hidden="true">27</span><h3 class="qt">What is the difference between open interest and volume?</h3><svg class="chev" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+            <div class="qa-body">
+        <p>Volume is the number of contracts traded during a day. Open interest is the number of contracts still open, meaning not yet closed, exercised or expired. A busy day can add volume without changing open interest much if traders open and close the same day. Open interest and volume together show how liquid a contract is.</p>
+            </div>
+          </details>
+          <details class="qa" id="q28">
+            <summary><span class="qn" aria-hidden="true">28</span><h3 class="qt">What is assignment, and can it happen before expiration?</h3><svg class="chev" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+            <div class="qa-body">
+        <p>When you sell an option, you can be assigned if the buyer exercises it. You then have to deliver or buy the shares at the strike. Stock options are American-style, so a buyer can exercise at any time before expiration, whether the option is in the money or not.</p>
+        <p>Index options such as SPX are mostly European-style and can only be exercised at expiration. At expiration, the OCC exercises options that are $0.01 or more in the money unless the holder gives other instructions.</p>
+        <p>Assignment can create a stock position and a margin call, so many traders check short options before the close on expiration day.</p>
+            </div>
+          </details>
+          <details class="qa" id="q29">
+            <summary><span class="qn" aria-hidden="true">29</span><h3 class="qt">What are the risks of selling a cash-secured put?</h3><svg class="chev" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+            <div class="qa-body">
+        <p>A cash-secured put is a sold put backed by enough cash to buy 100 shares at the strike. If the stock ends below the strike, the seller buys the shares at that price. The most that can be lost is the strike times 100, less the premium collected.</p>
+        <p>A gap lower overnight can turn a small premium into a large loss, because the premium is only a small cushion against the notional value. A put spread, which adds a bought put further down, sets a known worst case at the cost of some of the premium.</p>
+            </div>
+          </details>
+        </section>
+        <section class="grp" id="g7" aria-labelledby="g7-h">
+          <div class="grp-head"><span class="grp-num" aria-hidden="true">07</span><h2 id="g7-h">Taxes</h2><span class="grp-note">US federal rules, in general terms</span></div>
+          <details class="qa" id="q30">
+            <summary><span class="qn" aria-hidden="true">30</span><h3 class="qt">How are trading profits taxed?</h3><svg class="chev" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+            <div class="qa-body">
+        <p>A profit on a stock held one year or less is a short-term capital gain, taxed at ordinary income rates. A profit on a stock held longer than a year is a long-term gain, usually taxed at lower rates. For people who trade often, most gains are short-term. Many states tax gains too.</p>
+        <p>A tax professional can say how this applies to a specific person.</p>
+            </div>
+          </details>
+          <details class="qa" id="q31">
+            <summary><span class="qn" aria-hidden="true">31</span><h3 class="qt">Do traders have to pay taxes during the year?</h3><svg class="chev" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+            <div class="qa-body">
+        <p>The US system is pay-as-you-go. Tax on trading gains that has no withholding is generally due through the year, in quarterly estimated payments. The IRS says most people avoid an underpayment penalty if they owe less than $1,000, or if they paid at least 90% of this year’s tax or 100% of last year’s tax, whichever is smaller.</p>
+        <p>The prior-year figure rises to 110% if last year’s adjusted gross income was over $150,000. Withholding from a paycheck counts toward the total.</p>
+            </div>
+          </details>
+          <details class="qa" id="q32">
+            <summary><span class="qn" aria-hidden="true">32</span><h3 class="qt">What is the wash sale rule?</h3><svg class="chev" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+            <div class="qa-body">
+        <p>If you sell a stock at a loss and buy the same or a substantially identical security within 30 days before or after the sale, the loss is disallowed for that sale. That window is 61 days. The disallowed loss is generally added to the cost of the new shares, and the holding period carries over.</p>
+        <p>A purchase in an IRA can trigger the rule, and so can reinvested dividends. The IRS does not publish a list of what counts as substantially identical.</p>
+            </div>
+          </details>
+          <details class="qa" id="q33">
+            <summary><span class="qn" aria-hidden="true">33</span><h3 class="qt">How do trading losses work on a tax return?</h3><svg class="chev" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+            <div class="qa-body">
+        <p>Capital losses first offset capital gains. If losses are larger than gains for the year, up to $3,000 ($1,500 if married filing separately) can offset other income. Any remainder carries forward to later years with no time limit. The wash sale rule can delay a loss (see <a href="#q32" class="xref">question 32</a>).</p>
+            </div>
+          </details>
+          <details class="qa" id="q34">
+            <summary><span class="qn" aria-hidden="true">34</span><h3 class="qt">What is trader tax status, and what is the mark-to-market election?</h3><svg class="chev" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+            <div class="qa-body">
+        <p>The IRS treats a trader differently from an investor only if the activity seeks profit from daily price moves, is substantial, and is carried on with continuity and regularity. Calling yourself a day trader does not change the status. A trader can choose the mark-to-market method under section 475(f).</p>
+        <p>Under it, wash sale rules and the capital loss limits do not apply, and gains and losses are ordinary and reported on Form 4797. The election generally has to be made by the unextended due date of the prior year’s return, and late elections are generally not allowed.</p>
+        <p>The IRS says trading gains and losses of a trader are not subject to self-employment tax.</p>
+            </div>
+          </details>
+        </section>
+        <section class="grp" id="g8" aria-labelledby="g8-h">
+          <div class="grp-head"><span class="grp-num" aria-hidden="true">08</span><h2 id="g8-h">Funded accounts</h2></div>
+          <details class="qa" id="q35">
+            <summary><span class="qn" aria-hidden="true">35</span><h3 class="qt">What is a funded or prop-firm account?</h3><svg class="chev" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+            <div class="qa-body">
+        <p>A funded account program usually asks for a fee to take an evaluation. The trader has to reach a profit target without breaking loss limits. If they pass, the firm gives access to a larger account and takes a share of the profits.</p>
+        <p>Many of these programs are not brokers, the accounts are often simulated, and rules differ from firm to firm. UK and European regulators have published warnings about some of these firms. It helps to read who runs the program, what the fee covers, and what the rules say about payouts.</p>
+            </div>
+          </details>
+        </section>
+        <p class="nomatch" id="nomatch" hidden>No question matches that search. Try a shorter word, such as &ldquo;margin&rdquo; or &ldquo;tax&rdquo;.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="disclaimer" aria-labelledby="disc-h">
+    <div class="wrap">
+      <h2 id="disc-h">Important</h2>
+      <p>This page is general information and education only. It is not investment, legal or tax advice, and nothing on it is a recommendation or an offer to buy or sell any security. Rules, rates and broker policies change, and they differ between brokers and between accounts, so check current official sources and your own broker&rsquo;s terms. The tax answers describe US federal rules in general terms and do not cover any one person&rsquo;s situation; speak with a licensed tax professional.</p>
+      <p>Trading involves a risk of loss, and most people who day trade lose money. Examples use made-up numbers and are not Splendidvision results. Questions and answers last reviewed December 2026.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><a href="index.html" data-track="click_home_footer">Home</a> &middot; <a href="tools.html" data-track="click_tools_footer">Tools</a></span>
+    <span>&copy; 2026 Splendidvision &middot; <a href="audit.html" data-track="click_audit_footer">Performance audit</a> &middot; <a href="privacy.html" data-track="click_privacy_footer">Privacy</a></span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  var input = document.getElementById('faq-q');
+  var items = Array.prototype.slice.call(document.querySelectorAll('details.qa'));
+  var groups = Array.prototype.slice.call(document.querySelectorAll('.grp'));
+  var countEl = document.getElementById('result-count');
+  var noMatch = document.getElementById('nomatch');
+  var total = items.length;
+  var searched = false;
+
+  /* Search, expand and collapse need JavaScript; without it every answer still opens on its own. */
+  Array.prototype.forEach.call(document.querySelectorAll('[data-js]'), function (n) { n.hidden = false; });
+
+  function track(name, label) {
+    try {
+      if (window.svAnalytics && typeof window.svAnalytics.track === 'function') {
+        window.svAnalytics.track(name, { label: label });
+      }
+    } catch (e) { /* analytics must never break the page */ }
+  }
+
+  items.forEach(function (d) { d._text = d.textContent.toLowerCase(); });
+
+  function visibleItems() { return items.filter(function (d) { return !d.hidden; }); }
+
+  function applyFilter() {
+    var terms = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+    var hits = items.filter(function (d) {
+      return terms.every(function (t) { return d._text.indexOf(t) !== -1; });
+    });
+    items.forEach(function (d) { d.hidden = hits.indexOf(d) === -1; });
+    groups.forEach(function (g) {
+      g.hidden = !g.querySelector('details.qa:not([hidden])');
+    });
+    if (terms.length && hits.length <= 5) hits.forEach(function (d) { d.open = true; });
+    noMatch.hidden = hits.length !== 0;
+    countEl.textContent = terms.length
+      ? (hits.length === 1 ? '1 question matches' : hits.length + ' questions match')
+      : '';
+  }
+
+  if (input) {
+    input.addEventListener('input', function () {
+      if (!searched) { searched = true; track('faq_search', 'search'); }
+      applyFilter();
+    });
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && input.value) { input.value = ''; applyFilter(); }
+    });
+  }
+
+  document.getElementById('expand-all').addEventListener('click', function () {
+    visibleItems().forEach(function (d) { d.open = true; });
+  });
+  document.getElementById('collapse-all').addEventListener('click', function () {
+    visibleItems().forEach(function (d) { d.open = false; });
+  });
+
+  /* Count an open once per click, by question number only (no text is ever sent). */
+  items.forEach(function (d) {
+    var s = d.querySelector('summary');
+    if (!s) return;
+    s.addEventListener('click', function () { if (!d.open) track('faq_open', d.id); });
+  });
+
+  /* Links such as #q8 open the question they point to, even from a search that hid it. */
+  function reveal(id, smooth) {
+    var el = id ? document.getElementById(id) : null;
+    if (!el || el.tagName !== 'DETAILS') return false;
+    if (el.hidden && input) { input.value = ''; applyFilter(); }
+    el.open = true;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    el.scrollIntoView({ behavior: (smooth && !reduce) ? 'smooth' : 'auto', block: 'start' });
+    return true;
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[href^="#q"]') : null;
+    if (!a) return;
+    var id = a.getAttribute('href').slice(1);
+    if (reveal(id, true)) { e.preventDefault(); if (history.pushState) history.pushState(null, '', '#' + id); }
+  });
+  window.addEventListener('hashchange', function () { reveal(location.hash.slice(1), false); });
+  if (location.hash) reveal(location.hash.slice(1), false);
+
+  /* Highlight the topic on screen (wide screens). */
+  var links = Array.prototype.slice.call(document.querySelectorAll('.toc a'));
+  if ('IntersectionObserver' in window && links.length) {
+    var seen = {};
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { seen[en.target.id] = en.isIntersecting; });
+      var current = null;
+      groups.forEach(function (g) { if (!current && seen[g.id] && !g.hidden) current = g.id; });
+      links.forEach(function (a) {
+        if (current && a.getAttribute('href') === '#' + current) a.setAttribute('aria-current', 'true');
+        else a.removeAttribute('aria-current');
+      });
+    }, { rootMargin: '-15% 0px -70% 0px' });
+    groups.forEach(function (g) { io.observe(g); });
+  }
+
+  /* A printed copy shows every answer. */
+  window.addEventListener('beforeprint', function () { items.forEach(function (d) { d.open = true; }); });
+})();
+</script>
+<script src="sky.js?v=20261206a"></script>
+</body>
+</html>
