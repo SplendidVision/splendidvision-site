@@ -103,6 +103,13 @@ legend, .lbl { padding: 0; font-weight: 600; }
 details.post { margin-top: 10px; color: var(--muted); font-size: 0.88rem; }
 details.post summary { cursor: pointer; width: fit-content; }
 details.post pre { margin: 8px 0 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; color: #c3ccdf; font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; user-select: all; }
+/* Worked examples and questions */
+.prose { max-width: 72ch; }
+.prose h3 { font-size: 1.15rem; margin-top: 28px; margin-bottom: 6px; }
+.prose > h3:first-child { margin-top: 0; }
+.prose p { color: #c3ccdf; font-size: 1rem; }
+.prose p + p { margin-top: 12px; }
+.prose .formula-line { margin: 14px 0; padding: 12px 16px; border: 1px solid var(--line); border-radius: 10px; background: #080c17; color: var(--ink); font-variant-numeric: tabular-nums; }
 </style>
 <script src="analytics.js?v=20261206a" defer></script>
 <script src="site.js?v=20261206a" defer></script>
@@ -269,6 +276,34 @@ details.post pre { margin: 8px 0 0; padding: 10px 12px; border: 1px solid var(--
         <p>These levels are arithmetic on past prices. They know nothing about news, earnings, gaps or volume, and nothing makes price respect them. A level is not a target, a forecast or a reason to buy or sell.</p>
       </li>
     </ul>
+  </section>
+
+  <section class="wrap section" id="math" aria-labelledby="math-h" style="padding-top:0">
+    <div class="section-head"><h2 id="math-h">How the levels are worked out</h2></div>
+    <div class="prose">
+      <p>Everything comes from three numbers: the high, the low and the close of a completed period.</p>
+      <h3>Pivot points</h3>
+      <p>The pivot is the average of the three: (high + low + close) &divide; 3. The other levels are measured out from it. Say a stock had a high of 105, a low of 100 and a close of 104. The pivot is 103. The first resistance level, R1, is 2 &times; 103 &minus; 100 = 106, and the first support level, S1, is 2 &times; 103 &minus; 105 = 101. R2 and S2 sit one full range (5) above and below the pivot, at 108 and 98. R3 and S3 come out at 111 and 96. These are often called floor pivots, after the traders who worked on exchange floors.</p>
+      <h3>Fibonacci levels</h3>
+      <p>Take the same high and low and treat the gap between them as a swing. Retracement levels mark set fractions of that gap: 23.6%, 38.2%, 50%, 61.8% and 78.6%. With a high of 105 and a low of 100, the 38.2% level measured down from the high is 105 &minus; 0.382 &times; 5, or 103.09. The 50% level is 102.5 and the 61.8% level is 101.91.</p>
+      <p>The ratios come from the Fibonacci number sequence. Divide one number by the next one up (21 &divide; 34, for example) and you get about 0.618. The 38.2% level is 1 minus that. Most charting tools add 50% too, though it isn't a Fibonacci ratio. The 127.2% and 161.8% extensions carry the same gap past the swing.</p>
+    </div>
+  </section>
+
+  <section class="wrap section" id="faq" aria-labelledby="faq-h" style="padding-top:0">
+    <div class="section-head"><h2 id="faq-h">Questions people ask</h2></div>
+    <div class="prose">
+      <h3>Will price stop at these levels?</h3>
+      <p>Sometimes, and often it won't. Traders watch them partly because other traders do, but nothing makes price respect them. Treat them as reference points, not predictions.</p>
+      <h3>Why the last completed day, week or month?</h3>
+      <p>A period that's still running doesn't have a final high, low or close yet. The levels stay put until the next period finishes.</p>
+      <h3>Why is the stock I want missing?</h3>
+      <p>The list covers the S&amp;P 500, the Nasdaq-100, SPX, QQQ, GLD, SLV and TLT. For anything else, switch to My numbers and type in a high, low and close.</p>
+      <h3>Are the prices live?</h3>
+      <p>No. They come from a third party, can be delayed or wrong, and the list refreshes on weekday mornings. The date of the last refresh is shown at the top of the tool.</p>
+      <h3>Pivots or Fibonacci, which should I use?</h3>
+      <p>People use one, the other or both. Pivots come from the high, low and close. Fibonacci levels come from the high and low only. The tool shows both so you can compare them.</p>
+    </div>
   </section>
 
   <section class="disclaimer" aria-labelledby="disc-h">

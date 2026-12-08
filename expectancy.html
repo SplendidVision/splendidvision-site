@@ -84,6 +84,13 @@
 details.post { margin-top: 6px; color: var(--muted); font-size: 0.88rem; }
 details.post summary { cursor: pointer; width: fit-content; }
 details.post p { margin-top: 8px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; color: #c3ccdf; overflow-wrap: anywhere; user-select: all; }
+/* Worked examples and questions */
+.prose { max-width: 72ch; }
+.prose h3 { font-size: 1.15rem; margin-top: 28px; margin-bottom: 6px; }
+.prose > h3:first-child { margin-top: 0; }
+.prose p { color: #c3ccdf; font-size: 1rem; }
+.prose p + p { margin-top: 12px; }
+.prose .formula-line { margin: 14px 0; padding: 12px 16px; border: 1px solid var(--line); border-radius: 10px; background: #080c17; color: var(--ink); font-variant-numeric: tabular-nums; }
 </style>
 <script src="analytics.js?v=20261206a" defer></script>
 <script src="site.js?v=20261206a" defer></script>
@@ -232,6 +239,33 @@ details.post p { margin-top: 8px; padding: 10px 12px; border: 1px solid var(--li
         <p>Fees, slippage, taxes, compounding, position sizing, the order of wins and losses, and how widely real results scatter around an average. It also assumes the averages you enter keep holding, which real markets rarely guarantee.</p>
       </li>
     </ul>
+  </section>
+
+  <section class="wrap section" id="math" aria-labelledby="math-h" style="padding-top:0">
+    <div class="section-head"><h2 id="math-h">The math, with two examples</h2></div>
+    <div class="prose">
+      <p>Expectancy is the average result of one trade. You weigh what a win is worth by how often wins happen, then subtract the same thing for losses:</p>
+      <p class="formula-line">expected return = win rate &times; average win &minus; loss rate &times; average loss</p>
+      <p>Take the numbers the calculator opens with. A trader wins 85% of the time, and the average win is 0.5%. The other 15% of trades lose, and the average loss is 6%. That works out to 0.85 &times; 0.5% minus 0.15 &times; 6%, or about &minus;0.48% per trade. Winning most of the time doesn't help much when a loss is twelve times the size of a win.</p>
+      <p>Now flip it. A trader wins only 40% of the time, but the average win is 3% and the average loss is 1%. That's 0.4 &times; 3% minus 0.6 &times; 1%, or +0.6% per trade. Most of those trades lose, and the average still comes out ahead.</p>
+      <p>The break-even win rate shows the same thing from the other side. It's the share of trades you'd need to win for expectancy to hit zero. In the first example that's 92.3%, so 85% falls short. In the second it's 25%, and 40% clears it.</p>
+    </div>
+  </section>
+
+  <section class="wrap section" id="faq" aria-labelledby="faq-h" style="padding-top:0">
+    <div class="section-head"><h2 id="faq-h">Questions people ask</h2></div>
+    <div class="prose">
+      <h3>Is a high win rate a good sign?</h3>
+      <p>By itself, no. A win rate says how often you win and nothing about how much. The 85% example above loses money.</p>
+      <h3>What counts as a good expectancy?</h3>
+      <p>Anything above zero is positive on paper. This calculator leaves out fees, slippage and taxes, though, and those come off every trade. A small positive number can disappear once they're counted.</p>
+      <h3>Where do I get my own numbers?</h3>
+      <p>From a list of past trades. Count the wins and losses, then average each group as a percent of the amount put in. A few dozen trades is a thin sample, and the averages can move a lot as more come in.</p>
+      <h3>Why percentages and not dollars?</h3>
+      <p>Percentages assume each trade puts roughly the same amount of capital to work. If your position sizes vary a lot, the dollar result won't match.</p>
+      <h3>Does this predict my next trade?</h3>
+      <p>No. It describes an average over many trades, if the same win rate and sizes held. Any single trade can win or lose whatever the average says.</p>
+    </div>
   </section>
 
   <section class="disclaimer" aria-labelledby="disc-h">
