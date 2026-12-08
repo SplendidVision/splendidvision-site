@@ -57,47 +57,48 @@ p { margin: 0; }
 /* Hero */
 .hero { position: relative; overflow: hidden; background: var(--bg); }
 #sky { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.hero-inner { position: relative; z-index: 1; padding-bottom: clamp(72px, 11vw, 120px); }
-.topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding-block: 22px; }
+.hero-inner { position: relative; z-index: 1; padding-bottom: clamp(34px, 5vw, 48px); }
+.topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; padding-block: 16px 14px; }
 .wordmark { color: var(--ink); text-decoration: none; font-weight: 700; font-size: 1rem; letter-spacing: 0.32em; text-transform: uppercase; }
 .navlinks { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 0.95rem; }
 .navlinks a { color: var(--muted); text-decoration: none; }
 .navlinks a:hover { color: var(--ink); }
 .navlinks a[aria-current="page"] { color: var(--ink); border-bottom: 1px solid var(--accent); }
-.hero-copy { padding-top: clamp(28px, 6vw, 60px); max-width: 720px; }
-.eyebrow { margin-bottom: 14px; color: var(--accent); font-size: 0.82rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; }
-.hero h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); letter-spacing: -0.01em; }
-.lede { margin-top: 20px; color: #cdd5e6; font-size: clamp(1.05rem, 2.2vw, 1.2rem); max-width: 60ch; }
-.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-.btn { display: inline-flex; align-items: center; min-height: 46px; padding: 0 20px; border-radius: 999px; font-weight: 600; font-size: 1rem; text-decoration: none; border: 1px solid transparent; }
-.btn.primary { background: var(--accent); color: #1a1205; }
-.btn.primary:hover { background: #f0c887; }
-.btn.ghost { color: var(--ink); border-color: #3a4560; background: rgba(5, 7, 13, 0.45); }
-.btn.ghost:hover { border-color: var(--accent); }
+.hero-copy { padding-top: clamp(2px, 1vw, 8px); max-width: 920px; }
+.eyebrow { margin-bottom: 6px; color: var(--accent); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; }
+.hero h1 { font-size: clamp(1.85rem, 4.6vw, 2.7rem); letter-spacing: -0.01em; }
+.lede { margin-top: 8px; color: #cdd5e6; font-size: clamp(0.98rem, 2vw, 1.08rem); max-width: 80ch; }
 
 /* Sections */
 .section { padding-block: clamp(40px, 7vw, 72px); }
+#results.section { padding-top: clamp(18px, 2.5vw, 26px); padding-bottom: clamp(36px, 5vw, 56px); }
+.sr-only-h { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; }
+.toolbar .chips { margin: 0; }
+.toolbar .meta { flex: 1 1 320px; text-align: right; font-size: 0.9rem; }
+@media (max-width: 700px) { .toolbar .meta { text-align: left; } }
 .section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 24px; margin-bottom: 18px; }
 .meta { color: var(--muted); font-size: 0.95rem; font-variant-numeric: tabular-nums; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
 .chip { font: inherit; font-size: 0.92rem; color: var(--muted); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; min-height: 36px; cursor: pointer; font-variant-numeric: tabular-nums; }
 .chip:hover { color: var(--ink); border-color: #3a4560; }
 .chip[aria-pressed="true"] { color: #1a1205; background: var(--accent); border-color: var(--accent); font-weight: 600; }
-.view-note { color: var(--muted); font-size: 0.93rem; max-width: 80ch; margin-bottom: 18px; }
+.view-note { margin: 10px 0 14px; color: var(--muted); font-size: 0.86rem; line-height: 1.5; }
 .note { margin-bottom: 16px; padding: 12px 14px; border: 1px dashed #5b4a2a; border-radius: 8px; color: #e8d3a8; background: rgba(229, 183, 111, 0.07); font-size: 0.95rem; }
 
-.panel { padding: 18px 20px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); min-width: 0; }
+.panel { padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); min-width: 0; }
 .panel h3 { font-family: var(--font-body); font-size: 0.9rem; font-weight: 600; color: var(--muted); letter-spacing: 0.02em; }
 .panel h3.big { font-family: var(--font-display); font-size: 1.15rem; color: var(--ink); letter-spacing: 0; }
 .panel .sub { margin-top: 2px; color: var(--muted); font-size: 0.85rem; }
-.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(205px, 1fr)); gap: 16px; }
+.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 980px) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .num { font-variant-numeric: tabular-nums; }
 .pos { color: var(--up); }
 .neg { color: var(--down); }
-.hero-num { margin-top: 10px; font-size: 2.6rem; line-height: 1.1; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.hero-num { margin-top: 8px; font-size: 2.4rem; line-height: 1.1; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 .kpi-sub { margin-top: 8px; color: #c3ccdf; font-size: 0.9rem; }
 .kpi-sub.dim { color: var(--muted); }
-.donut-row { display: flex; align-items: center; gap: 16px; margin-top: 12px; }
+.donut-row { display: flex; align-items: center; gap: 14px; margin-top: 8px; }
 .donut-row svg { flex: none; }
 .legend-col { display: grid; gap: 6px; font-size: 0.9rem; color: #c3ccdf; }
 .legend-col > div { white-space: nowrap; }
@@ -110,9 +111,10 @@ p { margin: 0; }
 .track { margin-top: 6px; height: 9px; border-radius: 5px; background: #172036; overflow: hidden; }
 .fill { height: 100%; border-radius: 5px; }
 
-.stack { display: grid; gap: 16px; margin-top: 16px; }
-.grid2 { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.stack { display: grid; gap: 14px; margin-top: 14px; }
+.main-grid { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 14px; align-items: stretch; }
 .calls { list-style: none; margin: 10px 0 0; padding: 0; }
+@media (min-width: 861px) { .calls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 36px; } }
 .call { display: flex; align-items: center; gap: 12px; padding: 9px 0; border-top: 1px solid #141b2d; }
 .res { flex: none; width: 46px; text-align: center; padding: 3px 0; border-radius: 999px; font-size: 0.8rem; font-weight: 700; border: 1px solid transparent; }
 .res.hit { color: var(--up); background: rgba(111, 216, 164, 0.1); border-color: rgba(111, 216, 164, 0.35); }
@@ -123,13 +125,14 @@ p { margin: 0; }
 .call .amt { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .call .amt b { font-size: 1rem; }
 
-.bars-scroll { margin-top: 12px; overflow-x: auto; padding-bottom: 4px; }
+.chart-panel { display: flex; flex-direction: column; }
+.bars-scroll { margin-top: 12px; overflow-x: auto; padding: 0 4px 4px; flex: 1 1 auto; min-height: 0; }
 .bars { position: relative; display: flex; gap: 2px; min-width: 100%; }
 .bcol { flex: 1 0 36px; min-width: 36px; }
-.bplot { position: relative; height: 230px; }
+.bplot { position: relative; height: 210px; }
 .zero { position: absolute; left: 0; right: 0; height: 1px; background: #33405e; }
 .bar { position: absolute; left: 50%; width: min(44px, 64%); transform: translateX(-50%); min-height: 2px; }
-.blabel { position: absolute; left: -6px; right: -6px; text-align: center; font-size: 0.68rem; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.blabel { position: absolute; left: -4px; right: -4px; text-align: center; font-size: 0.68rem; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .bdate { margin-top: 6px; text-align: center; color: var(--muted); font-size: 0.75rem; white-space: nowrap; }
 .foot-line { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; color: var(--muted); font-size: 0.85rem; }
 details.tbl { margin-top: 10px; color: var(--muted); font-size: 0.85rem; }
@@ -138,7 +141,7 @@ details.tbl table { margin-top: 8px; border-collapse: collapse; width: 100%; fon
 details.tbl th, details.tbl td { text-align: left; padding: 4px 8px 4px 0; border-bottom: 1px solid #141b2d; font-weight: 400; }
 details.tbl th { color: var(--ink); font-weight: 600; }
 
-.rate-list { display: grid; gap: 14px; margin-top: 12px; }
+.rate-list { display: grid; gap: 12px; margin-top: 12px; }
 .rate-head { display: flex; justify-content: space-between; align-items: center; font-size: 0.95rem; }
 .rate-head b { font-variant-numeric: tabular-nums; }
 .rate-sub { margin-top: 4px; color: var(--muted); font-size: 0.82rem; font-variant-numeric: tabular-nums; }
@@ -158,8 +161,17 @@ details.tbl th { color: var(--ink); font-weight: 600; }
 footer { border-top: 1px solid var(--line); padding-block: 26px 40px; color: var(--muted); font-size: 0.9rem; }
 footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
 
-@media (max-width: 860px) { .grid2 { grid-template-columns: 1fr; } }
-@media (max-width: 520px) { .hero-num { font-size: 2.2rem; } .panel { padding: 16px; } }
+@media (max-width: 860px) { .main-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 520px) {
+  .hero-num { font-size: 1.9rem; }
+  .panel { padding: 14px; }
+  .lede { display: none; }
+  /* Profit and average side by side, then the two wider panels full width */
+  .kpi-profit { order: 1; }
+  .kpi-avg { order: 2; }
+  .kpi-rate { order: 3; grid-column: 1 / -1; }
+  .kpi-vs { order: 4; grid-column: 1 / -1; }
+}
 </style>
 <link rel="stylesheet" href="site.css?v=20261206a">
 <noscript><style>[data-menu]{display:none}.menu-fallback{display:inline!important}</style></noscript>
@@ -212,46 +224,41 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     <div class="hero-copy">
       <p class="eyebrow">Performance audit</p>
       <h1>Every call, scored in the open.</h1>
-      <p class="lede">Each call the scan posts is checked afterwards against real prices. Hits, misses and profit are counted the same way for every call, and this page is refreshed after the close of each trading day.</p>
-      <div class="actions">
-        <a class="btn primary" href="index.html" data-track="click_home_hero">&larr; Back to home</a>
-        <a class="btn ghost" href="#method" data-track="click_method_hero">How calls are scored</a>
-      </div>
+      <p class="lede">Every call the scan posts is checked afterwards against real prices and counted the same way.</p>
     </div>
   </div>
 </header>
 
 <main>
   <section class="wrap section" id="results" aria-labelledby="results-h">
-    <div class="section-head">
-      <h2 id="results-h">Results</h2>
+    <h2 class="sr-only-h" id="results-h">Results</h2>
+    <div class="toolbar">
+      <div class="chips" id="views" role="group" aria-label="Which calls to include" hidden></div>
       <p class="meta" id="meta" aria-live="polite">Loading the audit…</p>
     </div>
-    <div class="chips" id="views" role="group" aria-label="Which calls to include" hidden></div>
-    <p class="view-note" id="view-note"></p>
+    <p class="view-note"><span id="view-note"></span> <a href="#method" data-track="click_method_note">How calls are scored</a></p>
     <div class="note" id="error" hidden></div>
     <noscript><p class="view-note">The audit needs JavaScript to draw its charts. Follow <a href="https://x.com/SpIendidVision">@SpIendidVision on X</a> for updates, or go back to the <a href="index.html">home page</a>.</p></noscript>
 
     <div id="board" hidden>
       <div class="kpis">
-        <div class="panel">
+        <div class="panel kpi-profit">
           <h3>Profit on $100 calls</h3>
           <div class="hero-num" id="k-profit"></div>
           <p class="kpi-sub" id="k-profit-sub"></p>
-          <p class="kpi-sub dim">One $100 position per call, before costs.</p>
         </div>
-        <div class="panel">
+        <div class="panel kpi-rate">
           <h3>Hit rate</h3>
           <div class="donut-row">
-            <svg width="104" height="104" viewBox="0 0 104 104" role="img" id="donut"></svg>
+            <svg width="96" height="96" viewBox="0 0 104 104" role="img" id="donut"></svg>
             <div class="legend-col" id="donut-legend"></div>
           </div>
         </div>
-        <div class="panel">
+        <div class="panel kpi-vs">
           <h3>Average hit vs average miss</h3>
           <div class="vs" id="vs"></div>
         </div>
-        <div class="panel">
+        <div class="panel kpi-avg">
           <h3>Average per call</h3>
           <div class="hero-num" id="k-avg"></div>
           <p class="kpi-sub" id="k-avg-sub"></p>
@@ -259,29 +266,29 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       </div>
 
       <div class="stack">
-        <div class="panel">
-          <h3 class="big">Daily results</h3>
-          <p class="sub" id="days-sub"></p>
-          <div class="bars-scroll"><div class="bars" id="bars" role="img" aria-label="Profit per scan day"></div></div>
-          <div class="foot-line"><span id="best"></span><span id="worst"></span></div>
-          <details class="tbl"><summary data-track="audit_open_table">View as a table</summary>
-            <table><thead><tr><th scope="col">Day</th><th scope="col">Calls scored</th><th scope="col">Profit per $100</th></tr></thead><tbody id="days-table"></tbody></table>
-          </details>
+        <div class="main-grid">
+          <div class="panel chart-panel">
+            <h3 class="big">Daily results</h3>
+            <p class="sub" id="days-sub"></p>
+            <div class="bars-scroll"><div class="bars" id="bars" role="img" aria-label="Profit per scan day"></div></div>
+            <div class="foot-line"><span id="best"></span><span id="worst"></span></div>
+            <details class="tbl"><summary data-track="audit_open_table">View as a table</summary>
+              <table><thead><tr><th scope="col">Day</th><th scope="col">Calls scored</th><th scope="col">Profit per $100</th></tr></thead><tbody id="days-table"></tbody></table>
+            </details>
+          </div>
+          <div class="panel">
+            <h3 class="big">Hit rate by chart</h3>
+            <p class="sub">Scored calls · profit per $100</p>
+            <div class="rate-list" id="by-chart"></div>
+            <hr class="rule">
+            <h3>By direction</h3>
+            <div class="rate-list" id="by-dir"></div>
+          </div>
         </div>
-        <div class="grid2">
         <div class="panel">
           <h3 class="big">Latest calls</h3>
           <p class="sub" id="latest-sub">Most recently scored, newest first · per $100</p>
           <ul class="calls" id="calls"></ul>
-        </div>
-        <div class="panel">
-          <h3 class="big">Hit rate by chart</h3>
-          <p class="sub">Scored calls · profit per $100</p>
-          <div class="rate-list" id="by-chart"></div>
-          <hr class="rule">
-          <h3>By direction</h3>
-          <div class="rate-list" id="by-dir"></div>
-        </div>
         </div>
       </div>
     </div>
@@ -377,7 +384,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 
   function renderKpis(v) {
     var p = $('k-profit'); p.textContent = money(v.profit); p.className = 'hero-num ' + tone(v.profit);
-    $('k-profit-sub').textContent = 'across ' + plural(v.settled, 'scored call', 'scored calls') + (v.open ? ' (' + v.open + ' still open)' : '');
+    $('k-profit-sub').textContent = 'across ' + plural(v.settled, 'scored call', 'scored calls') + (v.open ? ' (' + v.open + ' still open)' : '') + ', before costs';
 
     var C = 2 * Math.PI * 44, hits = v.settled ? v.hits / v.settled : 0, gap = 2;
     var svg = $('donut'); clear(svg);
@@ -444,8 +451,10 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     v.daily.forEach(function (d) {
       var tr = el('tr'); tr.appendChild(el('th', '', dayText(d.date))); tr.appendChild(el('td', '', String(d.settled))); tr.appendChild(el('td', '', money(d.profit))); tb.appendChild(tr);
     });
+    line('best', 'Best day', v.best_day); line('worst', 'Worst day', v.worst_day); /* filled before measuring so the chart is sized to what is left */
     if (!days.length) { wrap.textContent = 'No scored days yet.'; return; }
-    var H = 230, pad = 20, maxPos = 0, maxNeg = 0;
+    var scroller = wrap.parentElement, avail = scroller.clientHeight;
+    var H = Math.max(210, Math.min(420, Math.round(avail - 30))), pad = 20, maxPos = 0, maxNeg = 0;
     days.forEach(function (d) { if (d.profit > maxPos) maxPos = d.profit; if (d.profit < maxNeg) maxNeg = d.profit; });
     var range = (maxPos + Math.abs(maxNeg)) || 1, usable = H - 2 * pad;
     var zeroY = pad + (maxPos / range) * usable;
@@ -453,7 +462,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     wrap.setAttribute('aria-label', 'Profit per scan day, ' + days.length + ' days');
     days.forEach(function (d) {
       var col = el('div', 'bcol'); col.title = dayText(d.date) + ': ' + money(d.profit) + ' per $100 per call, ' + plural(d.settled, 'call', 'calls') + ' scored';
-      var plot = el('div', 'bplot');
+      var plot = el('div', 'bplot'); plot.style.height = H + 'px';
       var z = el('div', 'zero'); z.style.top = zeroY + 'px'; plot.appendChild(z);
       var h = Math.max(2, Math.abs(d.profit) / range * usable), up = d.profit >= 0;
       var bar = el('div', 'bar'); bar.style.height = h + 'px'; bar.style.background = up ? 'var(--up)' : 'var(--down)';
@@ -467,7 +476,6 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       if (!d) return;
       s.appendChild(document.createTextNode(label + ' ' + dayText(d.date) + ' ')); s.appendChild(el('b', tone(d.profit), money(d.profit)));
     }
-    line('best', 'Best day', v.best_day); line('worst', 'Worst day', v.worst_day);
   }
 
   function rateRow(g, color) {
@@ -490,8 +498,16 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     renderMeta();
     if (!v.settled) { $('board').hidden = true; $('error').textContent = 'No scored calls yet. The first results appear after the next close.'; $('error').hidden = false; return; }
     $('error').hidden = true; $('board').hidden = false;
-    renderKpis(v); renderCalls(v); renderDays(v); renderRates(v);
+    renderKpis(v); renderCalls(v); renderRates(v); renderDays(v); /* rates first: the chart is sized to the height of the panel beside it */
   }
+
+  var resizeTimer = null, lastW = window.innerWidth;
+  window.addEventListener('resize', function () {
+    if (window.innerWidth === lastW) return;
+    lastW = window.innerWidth;
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function () { if (doc && !$('board').hidden) renderDays(doc.views[view]); }, 150);
+  });
 
   function buildViews() {
     var box = $('views'); clear(box);
@@ -550,7 +566,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   var rnd = lcg(20261202);
   var far = ridge(rnd, 0.52);
   var near = ridge(rnd, 0.5);
-  for (var i = 0; i < 300; i++) {
+  for (var i = 0; i < 140; i++) {
     stars.push({ x: rnd(), y: Math.pow(rnd(), 1.3) * 0.82, r: 0.3 + rnd() * 1.1, a: 0.35 + rnd() * 0.65, p: rnd() * 6.28, s: 0.6 + rnd() * 1.6 });
   }
 
