@@ -1,7 +1,13 @@
 {
-  "updated": "2026-12-09T13:00:00-05:00",
+  "updated": "2026-12-09T14:00:00-05:00",
   "sample": false,
   "signals": [
+    {
+      "time": "2026-12-09T14:00:00-05:00",
+      "ticker": "TSN",
+      "direction": "Upside",
+      "timeframe": "Hourly"
+    },
     {
       "time": "2026-12-09T12:00:00-05:00",
       "ticker": "PEP",
@@ -967,12 +973,6 @@
       "ticker": "TGT",
       "direction": "Downside",
       "timeframe": "Hourly"
-    },
-    {
-      "time": "2026-12-02T13:00:00-05:00",
-      "ticker": "LH",
-      "direction": "Downside",
-      "timeframe": "Daily"
     }
   ]
 }
