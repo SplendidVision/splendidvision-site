@@ -72,103 +72,83 @@
         }
       ],
       "daily": [
-        {
-          "date": "2026-11-19",
-          "calls": 126,
-          "settled": 126,
-          "profit": 27.54
-        },
-        {
-          "date": "2026-11-20",
-          "calls": 156,
-          "settled": 156,
-          "profit": 44.61
-        },
-        {
-          "date": "2026-11-23",
-          "calls": 7,
-          "settled": 7,
-          "profit": -2.14
-        },
-        {
-          "date": "2026-11-24",
-          "calls": 33,
-          "settled": 33,
-          "profit": -5.01
-        },
-        {
-          "date": "2026-11-25",
-          "calls": 26,
-          "settled": 26,
-          "profit": 12.22
-        },
-        {
-          "date": "2026-11-27",
-          "calls": 16,
-          "settled": 16,
-          "profit": 4.89
-        },
-        {
-          "date": "2026-11-30",
-          "calls": 14,
-          "settled": 14,
-          "profit": 0.51
-        },
-        {
-          "date": "2026-12-01",
-          "calls": 15,
-          "settled": 15,
-          "profit": 0.25
-        },
-        {
-          "date": "2026-12-02",
-          "calls": 24,
-          "settled": 24,
-          "profit": 2.64
-        },
-        {
-          "date": "2026-12-03",
-          "calls": 71,
-          "settled": 71,
-          "profit": 19.53
-        },
-        {
-          "date": "2026-12-04",
-          "calls": 23,
-          "settled": 23,
-          "profit": 3.79
-        },
-        {
-          "date": "2026-12-07",
-          "calls": 25,
-          "settled": 25,
-          "profit": 4.85
-        },
-        {
-          "date": "2026-12-08",
-          "calls": 18,
-          "settled": 18,
-          "profit": 0.27
-        },
-        {
-          "date": "2026-12-09",
-          "calls": 25,
-          "settled": 25,
-          "profit": 6.08
-        }
+        {"date": "2026-11-19", "calls": 126, "settled": 126, "hits": 108, "misses": 18, "profit": 27.54, "by_chart": [{"name": "Hourly", "settled": 94, "hits": 81, "profit": 36.5}, {"name": "Daily", "settled": 28, "hits": 23, "profit": -12.31}, {"name": "Weekly", "settled": 4, "hits": 4, "profit": 3.35}]},
+        {"date": "2026-11-20", "calls": 156, "settled": 156, "hits": 134, "misses": 22, "profit": 44.61, "by_chart": [{"name": "Hourly", "settled": 123, "hits": 103, "profit": 28.15}, {"name": "Daily", "settled": 25, "hits": 23, "profit": 5.96}, {"name": "Weekly", "settled": 6, "hits": 6, "profit": 9.58}, {"name": "Monthly", "settled": 2, "hits": 2, "profit": 0.92}]},
+        {"date": "2026-11-23", "calls": 7, "settled": 7, "hits": 6, "misses": 1, "profit": -2.14, "by_chart": [{"name": "Hourly", "settled": 6, "hits": 5, "profit": -2.38}, {"name": "Weekly", "settled": 1, "hits": 1, "profit": 0.24}]},
+        {"date": "2026-11-24", "calls": 33, "settled": 33, "hits": 16, "misses": 17, "profit": -5.01, "by_chart": [{"name": "Hourly", "settled": 26, "hits": 9, "profit": -10.21}, {"name": "Daily", "settled": 5, "hits": 5, "profit": 3.61}, {"name": "Weekly", "settled": 2, "hits": 2, "profit": 1.6}]},
+        {"date": "2026-11-25", "calls": 26, "settled": 26, "hits": 23, "misses": 3, "profit": 12.22, "by_chart": [{"name": "Hourly", "settled": 16, "hits": 13, "profit": 6.31}, {"name": "Daily", "settled": 7, "hits": 7, "profit": 3.11}, {"name": "Monthly", "settled": 3, "hits": 3, "profit": 2.79}]},
+        {"date": "2026-11-27", "calls": 16, "settled": 16, "hits": 14, "misses": 2, "profit": 4.89, "by_chart": [{"name": "Hourly", "settled": 9, "hits": 7, "profit": 0.62}, {"name": "Daily", "settled": 2, "hits": 2, "profit": 1.82}, {"name": "Monthly", "settled": 5, "hits": 5, "profit": 2.45}]},
+        {"date": "2026-11-30", "calls": 14, "settled": 14, "hits": 10, "misses": 4, "profit": 0.51, "by_chart": [{"name": "Hourly", "settled": 12, "hits": 8, "profit": -1.08}, {"name": "Daily", "settled": 2, "hits": 2, "profit": 1.6}]},
+        {"date": "2026-12-01", "calls": 15, "settled": 15, "hits": 10, "misses": 5, "profit": 0.25, "by_chart": [{"name": "Hourly", "settled": 13, "hits": 8, "profit": -0.37}, {"name": "Daily", "settled": 2, "hits": 2, "profit": 0.63}]},
+        {"date": "2026-12-02", "calls": 24, "settled": 24, "hits": 21, "misses": 3, "profit": 2.64, "by_chart": [{"name": "Hourly", "settled": 19, "hits": 17, "profit": 4.16}, {"name": "Daily", "settled": 4, "hits": 3, "profit": -2.01}, {"name": "Weekly", "settled": 1, "hits": 1, "profit": 0.48}]},
+        {"date": "2026-12-03", "calls": 71, "settled": 71, "hits": 57, "misses": 14, "profit": 19.53, "by_chart": [{"name": "Hourly", "settled": 42, "hits": 32, "profit": -0.75}, {"name": "Daily", "settled": 24, "hits": 20, "profit": 15.75}, {"name": "Weekly", "settled": 5, "hits": 5, "profit": 4.53}]},
+        {"date": "2026-12-04", "calls": 23, "settled": 23, "hits": 14, "misses": 9, "profit": 3.79, "by_chart": [{"name": "Hourly", "settled": 22, "hits": 13, "profit": 3.34}, {"name": "Weekly", "settled": 1, "hits": 1, "profit": 0.45}]},
+        {"date": "2026-12-07", "calls": 25, "settled": 25, "hits": 17, "misses": 8, "profit": 4.85, "by_chart": [{"name": "Hourly", "settled": 25, "hits": 17, "profit": 4.85}]},
+        {"date": "2026-12-08", "calls": 18, "settled": 18, "hits": 14, "misses": 4, "profit": 0.27, "by_chart": [{"name": "Hourly", "settled": 16, "hits": 12, "profit": -1.45}, {"name": "Daily", "settled": 2, "hits": 2, "profit": 1.72}]},
+        {"date": "2026-12-09", "calls": 25, "settled": 25, "hits": 22, "misses": 3, "profit": 6.08, "by_chart": [{"name": "Hourly", "settled": 24, "hits": 21, "profit": 5.98}, {"name": "2 Hour", "settled": 1, "hits": 1, "profit": 0.1}]}
       ],
       "positive_days": 12,
       "best_day": {
         "date": "2026-11-20",
         "calls": 156,
         "settled": 156,
-        "profit": 44.61
+        "hits": 134,
+        "misses": 22,
+        "profit": 44.61,
+        "by_chart": [
+          {
+            "name": "Hourly",
+            "settled": 123,
+            "hits": 103,
+            "profit": 28.15
+          },
+          {
+            "name": "Daily",
+            "settled": 25,
+            "hits": 23,
+            "profit": 5.96
+          },
+          {
+            "name": "Weekly",
+            "settled": 6,
+            "hits": 6,
+            "profit": 9.58
+          },
+          {
+            "name": "Monthly",
+            "settled": 2,
+            "hits": 2,
+            "profit": 0.92
+          }
+        ]
       },
       "worst_day": {
         "date": "2026-11-24",
         "calls": 33,
         "settled": 33,
-        "profit": -5.01
+        "hits": 16,
+        "misses": 17,
+        "profit": -5.01,
+        "by_chart": [
+          {
+            "name": "Hourly",
+            "settled": 26,
+            "hits": 9,
+            "profit": -10.21
+          },
+          {
+            "name": "Daily",
+            "settled": 5,
+            "hits": 5,
+            "profit": 3.61
+          },
+          {
+            "name": "Weekly",
+            "settled": 2,
+            "hits": 2,
+            "profit": 1.6
+          }
+        ]
       },
       "latest": [
         {
@@ -311,103 +291,83 @@
         }
       ],
       "daily": [
-        {
-          "date": "2026-11-19",
-          "calls": 81,
-          "settled": 81,
-          "profit": 27.65
-        },
-        {
-          "date": "2026-11-20",
-          "calls": 119,
-          "settled": 119,
-          "profit": 46.28
-        },
-        {
-          "date": "2026-11-23",
-          "calls": 7,
-          "settled": 7,
-          "profit": -2.14
-        },
-        {
-          "date": "2026-11-24",
-          "calls": 33,
-          "settled": 33,
-          "profit": -5.01
-        },
-        {
-          "date": "2026-11-25",
-          "calls": 26,
-          "settled": 26,
-          "profit": 12.22
-        },
-        {
-          "date": "2026-11-27",
-          "calls": 16,
-          "settled": 16,
-          "profit": 4.89
-        },
-        {
-          "date": "2026-11-30",
-          "calls": 14,
-          "settled": 14,
-          "profit": 0.51
-        },
-        {
-          "date": "2026-12-01",
-          "calls": 15,
-          "settled": 15,
-          "profit": 0.25
-        },
-        {
-          "date": "2026-12-02",
-          "calls": 24,
-          "settled": 24,
-          "profit": 2.64
-        },
-        {
-          "date": "2026-12-03",
-          "calls": 71,
-          "settled": 71,
-          "profit": 19.53
-        },
-        {
-          "date": "2026-12-04",
-          "calls": 23,
-          "settled": 23,
-          "profit": 3.79
-        },
-        {
-          "date": "2026-12-07",
-          "calls": 25,
-          "settled": 25,
-          "profit": 4.85
-        },
-        {
-          "date": "2026-12-08",
-          "calls": 18,
-          "settled": 18,
-          "profit": 0.27
-        },
-        {
-          "date": "2026-12-09",
-          "calls": 25,
-          "settled": 25,
-          "profit": 6.08
-        }
+        {"date": "2026-11-19", "calls": 81, "settled": 81, "hits": 67, "misses": 14, "profit": 27.65, "by_chart": [{"name": "Hourly", "settled": 65, "hits": 56, "profit": 39.03}, {"name": "Daily", "settled": 12, "hits": 7, "profit": -14.73}, {"name": "Weekly", "settled": 4, "hits": 4, "profit": 3.35}]},
+        {"date": "2026-11-20", "calls": 119, "settled": 119, "hits": 100, "misses": 19, "profit": 46.28, "by_chart": [{"name": "Hourly", "settled": 93, "hits": 76, "profit": 30.61}, {"name": "Daily", "settled": 18, "hits": 16, "profit": 5.17}, {"name": "Weekly", "settled": 6, "hits": 6, "profit": 9.58}, {"name": "Monthly", "settled": 2, "hits": 2, "profit": 0.92}]},
+        {"date": "2026-11-23", "calls": 7, "settled": 7, "hits": 6, "misses": 1, "profit": -2.14, "by_chart": [{"name": "Hourly", "settled": 6, "hits": 5, "profit": -2.38}, {"name": "Weekly", "settled": 1, "hits": 1, "profit": 0.24}]},
+        {"date": "2026-11-24", "calls": 33, "settled": 33, "hits": 16, "misses": 17, "profit": -5.01, "by_chart": [{"name": "Hourly", "settled": 26, "hits": 9, "profit": -10.21}, {"name": "Daily", "settled": 5, "hits": 5, "profit": 3.61}, {"name": "Weekly", "settled": 2, "hits": 2, "profit": 1.6}]},
+        {"date": "2026-11-25", "calls": 26, "settled": 26, "hits": 23, "misses": 3, "profit": 12.22, "by_chart": [{"name": "Hourly", "settled": 16, "hits": 13, "profit": 6.31}, {"name": "Daily", "settled": 7, "hits": 7, "profit": 3.11}, {"name": "Monthly", "settled": 3, "hits": 3, "profit": 2.79}]},
+        {"date": "2026-11-27", "calls": 16, "settled": 16, "hits": 14, "misses": 2, "profit": 4.89, "by_chart": [{"name": "Hourly", "settled": 9, "hits": 7, "profit": 0.62}, {"name": "Daily", "settled": 2, "hits": 2, "profit": 1.82}, {"name": "Monthly", "settled": 5, "hits": 5, "profit": 2.45}]},
+        {"date": "2026-11-30", "calls": 14, "settled": 14, "hits": 10, "misses": 4, "profit": 0.51, "by_chart": [{"name": "Hourly", "settled": 12, "hits": 8, "profit": -1.08}, {"name": "Daily", "settled": 2, "hits": 2, "profit": 1.6}]},
+        {"date": "2026-12-01", "calls": 15, "settled": 15, "hits": 10, "misses": 5, "profit": 0.25, "by_chart": [{"name": "Hourly", "settled": 13, "hits": 8, "profit": -0.37}, {"name": "Daily", "settled": 2, "hits": 2, "profit": 0.63}]},
+        {"date": "2026-12-02", "calls": 24, "settled": 24, "hits": 21, "misses": 3, "profit": 2.64, "by_chart": [{"name": "Hourly", "settled": 19, "hits": 17, "profit": 4.16}, {"name": "Daily", "settled": 4, "hits": 3, "profit": -2.01}, {"name": "Weekly", "settled": 1, "hits": 1, "profit": 0.48}]},
+        {"date": "2026-12-03", "calls": 71, "settled": 71, "hits": 57, "misses": 14, "profit": 19.53, "by_chart": [{"name": "Hourly", "settled": 42, "hits": 32, "profit": -0.75}, {"name": "Daily", "settled": 24, "hits": 20, "profit": 15.75}, {"name": "Weekly", "settled": 5, "hits": 5, "profit": 4.53}]},
+        {"date": "2026-12-04", "calls": 23, "settled": 23, "hits": 14, "misses": 9, "profit": 3.79, "by_chart": [{"name": "Hourly", "settled": 22, "hits": 13, "profit": 3.34}, {"name": "Weekly", "settled": 1, "hits": 1, "profit": 0.45}]},
+        {"date": "2026-12-07", "calls": 25, "settled": 25, "hits": 17, "misses": 8, "profit": 4.85, "by_chart": [{"name": "Hourly", "settled": 25, "hits": 17, "profit": 4.85}]},
+        {"date": "2026-12-08", "calls": 18, "settled": 18, "hits": 14, "misses": 4, "profit": 0.27, "by_chart": [{"name": "Hourly", "settled": 16, "hits": 12, "profit": -1.45}, {"name": "Daily", "settled": 2, "hits": 2, "profit": 1.72}]},
+        {"date": "2026-12-09", "calls": 25, "settled": 25, "hits": 22, "misses": 3, "profit": 6.08, "by_chart": [{"name": "Hourly", "settled": 24, "hits": 21, "profit": 5.98}, {"name": "2 Hour", "settled": 1, "hits": 1, "profit": 0.1}]}
       ],
       "positive_days": 12,
       "best_day": {
         "date": "2026-11-20",
         "calls": 119,
         "settled": 119,
-        "profit": 46.28
+        "hits": 100,
+        "misses": 19,
+        "profit": 46.28,
+        "by_chart": [
+          {
+            "name": "Hourly",
+            "settled": 93,
+            "hits": 76,
+            "profit": 30.61
+          },
+          {
+            "name": "Daily",
+            "settled": 18,
+            "hits": 16,
+            "profit": 5.17
+          },
+          {
+            "name": "Weekly",
+            "settled": 6,
+            "hits": 6,
+            "profit": 9.58
+          },
+          {
+            "name": "Monthly",
+            "settled": 2,
+            "hits": 2,
+            "profit": 0.92
+          }
+        ]
       },
       "worst_day": {
         "date": "2026-11-24",
         "calls": 33,
         "settled": 33,
-        "profit": -5.01
+        "hits": 16,
+        "misses": 17,
+        "profit": -5.01,
+        "by_chart": [
+          {
+            "name": "Hourly",
+            "settled": 26,
+            "hits": 9,
+            "profit": -10.21
+          },
+          {
+            "name": "Daily",
+            "settled": 5,
+            "hits": 5,
+            "profit": 3.61
+          },
+          {
+            "name": "Weekly",
+            "settled": 2,
+            "hits": 2,
+            "profit": 1.6
+          }
+        ]
       },
       "latest": [
         {

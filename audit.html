@@ -24,7 +24,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root {
-  /* Same night-sky look as the home page. Chart-type colors are the validated dark-surface categorical set (blue, orange, aqua, yellow). */
+  /* Same night-sky look as the home page. Chart-type colors are the validated dark-surface categorical set (blue, orange, aqua, yellow, magenta, violet; green is left out because green means a gain here). */
   --bg: #05070d;
   --panel: #0b101d;
   --line: #1c2539;
@@ -37,6 +37,8 @@
   --c-daily: #e76624;
   --c-weekly: #00a888;
   --c-monthly: #d28e05;
+  --c-2hour: #e24d8b;
+  --c-4hour: #9887ef;
   --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
   --font-body: 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   color-scheme: dark;
@@ -136,12 +138,13 @@ p { margin: 0; }
 .bdate { margin-top: 6px; text-align: center; color: var(--muted); font-size: 0.78rem; line-height: 1.3; white-space: nowrap; }
 .bdate .wd { display: block; font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; }
 .bdate .dt { display: block; color: #c3ccdf; }
+.bdate .hr { display: block; margin-top: 1px; font-size: 0.66rem; font-variant-numeric: tabular-nums; }
 .foot-line { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; color: var(--muted); font-size: 0.85rem; }
 details.tbl { margin-top: 10px; color: var(--muted); font-size: 0.85rem; }
 details.tbl summary { cursor: pointer; width: fit-content; }
-.tbl-scroll { margin-top: 8px; max-height: 240px; overflow-y: auto; }
+.tbl-scroll { margin-top: 8px; max-height: 240px; overflow: auto; }
 details.tbl table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
-details.tbl th, details.tbl td { text-align: left; padding: 4px 8px 4px 0; border-bottom: 1px solid #141b2d; font-weight: 400; }
+details.tbl th, details.tbl td { text-align: left; padding: 4px 8px 4px 0; border-bottom: 1px solid #141b2d; font-weight: 400; white-space: nowrap; }
 details.tbl th { color: var(--ink); font-weight: 600; }
 details.tbl thead th { position: sticky; top: 0; background: var(--panel); }
 
@@ -157,12 +160,17 @@ details.tbl thead th { position: sticky; top: 0; background: var(--panel); }
 table.cal { width: calc(100% + 8px); margin: 6px -4px 0; table-layout: fixed; border-collapse: separate; border-spacing: 4px; font-variant-numeric: tabular-nums; }
 table.cal th { padding: 2px 0 3px; color: var(--muted); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; text-align: center; }
 table.cal td { height: 64px; padding: 5px 6px; vertical-align: top; border: 1px solid transparent; border-radius: 8px; }
-table.cal td.empty { padding: 0; }
+table.cal td.empty, table.cal td.has { padding: 0; }
 table.cal td.none { background: rgba(255, 255, 255, 0.02); border-color: #121a2b; }
 table.cal td.gain { border-color: rgba(111, 216, 164, 0.24); }
 table.cal td.loss { border-color: rgba(240, 144, 127, 0.24); }
 table.cal td.flat { background: rgba(255, 255, 255, 0.04); border-color: #26324c; }
 table.cal td.latest { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.cal .cb { display: block; width: 100%; height: 62px; margin: 0; padding: 5px 6px; font: inherit; color: inherit; text-align: left; background: none; border: 0; border-radius: 7px; cursor: pointer; }
+.cal .cb:hover { background: rgba(255, 255, 255, 0.05); }
+.cal .cb:focus-visible { outline-offset: -3px; }
+table.cal td.sel { box-shadow: inset 0 0 0 2px var(--ink); }
+table.cal td.latest.sel { box-shadow: 0 0 0 1px var(--accent), inset 0 0 0 2px var(--ink); }
 .cal .cd { display: block; color: #aab4cb; font-size: 0.72rem; line-height: 1.1; }
 .cal td.none .cd { color: #6c768d; }
 .cal .cp { display: block; margin-top: 4px; font-size: 0.95rem; font-weight: 700; line-height: 1.15; text-align: center; }
@@ -178,6 +186,14 @@ table.cal td.latest { border-color: var(--accent); box-shadow: 0 0 0 1px var(--a
 .rate-head b { font-variant-numeric: tabular-nums; }
 .rate-sub { margin-top: 4px; color: var(--muted); font-size: 0.82rem; font-variant-numeric: tabular-nums; }
 .rule { margin: 16px 0 12px; border: 0; border-top: 1px solid var(--line); }
+
+/* Day detail */
+.day-stats { display: flex; flex-wrap: wrap; gap: 8px 32px; margin-top: 12px; }
+.day-stat span { display: block; color: var(--muted); font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.4; }
+.day-stat b { display: block; font-size: 1.55rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.rate-list.day-types { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px 28px; }
+.day-note { margin-top: 12px; color: var(--muted); font-size: 0.9rem; }
+.day-sub2 { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); }
 
 /* Method */
 .method { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
@@ -199,6 +215,10 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   .panel { padding: 14px; }
   table.cal { width: calc(100% + 4px); margin-inline: -2px; border-spacing: 2px; }
   table.cal td { height: 58px; padding: 4px 3px; border-radius: 6px; }
+  table.cal td.has { padding: 0; }
+  .cal .cb { height: 56px; padding: 4px 3px; border-radius: 5px; }
+  .day-stat b { font-size: 1.3rem; }
+  .day-stats { gap: 8px 22px; }
   .cal .cd { font-size: 0.68rem; }
   .cal .cp { font-size: 0.8rem; }
   .cal .cn { font-size: 0.6rem; }
@@ -313,7 +333,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
             <div class="foot-line"><span id="week-total"></span><span id="week-pos"></span></div>
             <details class="tbl"><summary data-track="audit_open_table">View all days as a table</summary>
               <div class="tbl-scroll" tabindex="0" role="region" aria-label="Every scored day, newest first">
-                <table><thead><tr><th scope="col">Day</th><th scope="col">Calls scored</th><th scope="col">Profit per $100</th></tr></thead><tbody id="days-table"></tbody></table>
+                <table><thead><tr><th scope="col">Day</th><th scope="col">Scored</th><th scope="col">Hits</th><th scope="col">Misses</th><th scope="col">Hit rate</th><th scope="col">Profit per $100</th></tr></thead><tbody id="days-table"></tbody></table>
               </div>
             </details>
           </div>
@@ -330,9 +350,19 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
               </div>
             </div>
             <table class="cal" id="cal" aria-labelledby="cal-month"></table>
-            <p class="cal-legend" id="cal-legend"><span><i class="lsw" style="background:rgba(111,216,164,0.2);border-color:rgba(111,216,164,0.5)"></i>Gain</span><span><i class="lsw" style="background:rgba(240,144,127,0.2);border-color:rgba(240,144,127,0.5)"></i>Loss</span><span>Darker means a bigger day</span><span><i class="lsw" style="border-color:var(--accent)"></i>Latest day</span></p>
+            <p class="cal-legend" id="cal-legend"><span><i class="lsw" style="background:rgba(111,216,164,0.2);border-color:rgba(111,216,164,0.5)"></i>Gain</span><span><i class="lsw" style="background:rgba(240,144,127,0.2);border-color:rgba(240,144,127,0.5)"></i>Loss</span><span>Darker means a bigger day</span><span>Under the profit: hits out of calls scored</span><span><i class="lsw" style="border-color:var(--accent)"></i>Latest day</span></p>
             <div class="foot-line"><span id="best"></span><span id="worst"></span><span id="cal-pos"></span></div>
           </div>
+        </div>
+        <div class="panel day-panel" id="day-panel" aria-labelledby="day-h">
+          <h3 class="big" id="day-h">Day detail</h3>
+          <p class="sub" id="day-sub" aria-live="polite"></p>
+          <div class="day-stats" id="day-stats"></div>
+          <div id="day-types-box" hidden>
+            <p class="sub day-sub2">Hits by chart on this day · profit per $100</p>
+            <div class="rate-list day-types" id="day-types"></div>
+          </div>
+          <p class="day-note" id="day-note" hidden></p>
         </div>
         <div class="main-grid">
           <div class="panel">
@@ -402,7 +432,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 <script>
 (function () {
   var CONFIG = { AUDIT_URL: 'audit.json', LATEST_DAYS: 7 };
-  var COLORS = { Hourly: 'var(--c-hourly)', Daily: 'var(--c-daily)', Weekly: 'var(--c-weekly)', Monthly: 'var(--c-monthly)' };
+  var COLORS = { Hourly: 'var(--c-hourly)', '2 Hour': 'var(--c-2hour)', '4 Hour': 'var(--c-4hour)', Daily: 'var(--c-daily)', Weekly: 'var(--c-weekly)', Monthly: 'var(--c-monthly)' };
   var MINUS = '−';
   var doc = null, view = 'all';
 
@@ -433,6 +463,10 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     return new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }).format(d) + ' ET';
   }
   function plural(n, one, many) { return n + ' ' + (n === 1 ? one : many); }
+  /* Days saved before the daily job began counting hits and misses carry only calls and profit. */
+  function hasSplit(d) { return typeof d.hits === 'number' && typeof d.misses === 'number' && d.hits + d.misses > 0; }
+  function dayRate(d) { return d.hits + d.misses ? 100 * d.hits / (d.hits + d.misses) : null; }
+  function splitText(d) { return plural(d.hits, 'hit', 'hits') + ' and ' + plural(d.misses, 'miss', 'misses') + ' (' + Math.round(dayRate(d)) + '%)'; }
 
   function renderMeta() {
     var v = doc.views[view], bits = [];
@@ -518,10 +552,12 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     var wrap = $('bars'); clear(wrap);
     var all = v.daily.slice().sort(function (a, b) { return a.date < b.date ? -1 : (a.date > b.date ? 1 : 0); });
     var days = all.slice(-CONFIG.LATEST_DAYS);
-    $('days-sub').textContent = 'Profit on $100 calls · ' + (all.length > days.length ? 'latest ' + days.length + ' of ' + all.length + ' scan days' : plural(days.length, 'scan day', 'scan days'));
+    $('days-sub').textContent = 'Profit on $100 calls' + (days.length && days.every(hasSplit) ? ', hit rate under each date' : '') + ' · ' + (all.length > days.length ? 'latest ' + days.length + ' of ' + all.length + ' scan days' : plural(days.length, 'scan day', 'scan days'));
     var tb = $('days-table'); clear(tb);
     all.slice().reverse().forEach(function (d) {
-      var tr = el('tr'); tr.appendChild(el('th', '', WEEKDAYS[weekdayOf(d.date)] + ' ' + dayText(d.date))); tr.appendChild(el('td', '', String(d.settled))); tr.appendChild(el('td', '', money(d.profit))); tb.appendChild(tr);
+      var sp = hasSplit(d), tr = el('tr'); tr.appendChild(el('th', '', WEEKDAYS[weekdayOf(d.date)] + ' ' + dayText(d.date))); tr.appendChild(el('td', '', String(d.settled)));
+      tr.appendChild(el('td', '', sp ? String(d.hits) : '–')); tr.appendChild(el('td', '', sp ? String(d.misses) : '–')); tr.appendChild(el('td', '', sp ? pct(dayRate(d)) : '–'));
+      tr.appendChild(el('td', '', money(d.profit))); tb.appendChild(tr);
     });
     var cents = 0, pos = 0;
     days.forEach(function (d) { cents += Math.round(d.profit * 100); if (d.profit > 0) pos++; });
@@ -538,7 +574,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     var zeroY = pad + (maxPos / range) * usable;
     wrap.setAttribute('aria-label', 'Profit per scan day, latest ' + days.length + ' days');
     days.forEach(function (d) {
-      var col = el('div', 'bcol'); col.title = WEEKDAYS[weekdayOf(d.date)] + ' ' + dayText(d.date) + ': ' + money(d.profit) + ' on $100 calls, ' + plural(d.settled, 'call', 'calls') + ' scored';
+      var col = el('div', 'bcol'); col.title = WEEKDAYS[weekdayOf(d.date)] + ' ' + dayText(d.date) + ': ' + money(d.profit) + ' on $100 calls, ' + plural(d.settled, 'call', 'calls') + ' scored' + (hasSplit(d) ? ': ' + splitText(d) : '');
       var plot = el('div', 'bplot'); plot.style.height = H + 'px';
       var z = el('div', 'zero'); z.style.top = zeroY + 'px'; plot.appendChild(z);
       var h = Math.max(2, Math.abs(d.profit) / range * usable), up = d.profit >= 0;
@@ -547,6 +583,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       var lab = el('div', 'blabel ' + (up ? 'pos' : 'neg'), plusMoney(d.profit));
       lab.style.top = (up ? zeroY - h - 19 : zeroY + h + 3) + 'px'; plot.appendChild(lab);
       var dl = el('div', 'bdate'); dl.appendChild(el('span', 'wd', WEEKDAYS[weekdayOf(d.date)])); dl.appendChild(el('span', 'dt', dayText(d.date)));
+      if (hasSplit(d)) dl.appendChild(el('span', 'hr', Math.round(dayRate(d)) + '%'));
       col.appendChild(plot); col.appendChild(dl); wrap.appendChild(col);
     });
   }
@@ -588,26 +625,63 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         if (!day) { td.className = 'empty'; tr.appendChild(td); return; }
         var iso = prefix + pad2(day), d = byDate[iso];
         var dEl = el('span', 'cd', String(day));
-        td.appendChild(dEl);
-        if (!d) { td.className = 'none'; tr.appendChild(td); return; }
+        if (!d) { td.className = 'none'; td.appendChild(dEl); tr.appendChild(td); return; }
         var up = d.profit > 0, down = d.profit < 0;
-        td.className = up ? 'gain' : (down ? 'loss' : 'flat');
+        td.className = 'has ' + (up ? 'gain' : (down ? 'loss' : 'flat'));
         if (up || down) {
           var a = 0.07 + 0.17 * Math.sqrt(Math.abs(d.profit) / (maxAbs || 1));
           td.style.backgroundColor = (up ? 'rgba(111,216,164,' : 'rgba(240,144,127,') + a.toFixed(3) + ')';
         }
         if (iso === all[all.length - 1].date) td.className += ' latest';
-        td.appendChild(el('span', 'cp', plusMoney(d.profit)));
-        td.appendChild(el('span', 'cn', plural(d.settled, 'call', 'calls')));
-        td.setAttribute('aria-label', WEEKDAYS[weekdayOf(iso)] + ' ' + dayText(iso) + ': ' + money(d.profit) + ' on $100 calls, ' + plural(d.settled, 'call', 'calls') + ' scored');
-        td.title = WEEKDAYS[weekdayOf(iso)] + ' ' + dayText(iso) + ': ' + money(d.profit) + ', ' + plural(d.settled, 'call', 'calls') + ' scored';
-        tr.appendChild(td);
+        if (iso === selDay) td.className += ' sel';
+        var sp = hasSplit(d), btn = el('button', 'cb'), what = WEEKDAYS[weekdayOf(iso)] + ' ' + dayText(iso) + ': ' + money(d.profit) + ' on $100 calls, ' + plural(d.settled, 'call', 'calls') + ' scored' + (sp ? ', ' + splitText(d) : '');
+        btn.type = 'button'; btn.setAttribute('data-day', iso); btn.setAttribute('data-track', 'audit_cal_day'); btn.setAttribute('aria-pressed', iso === selDay ? 'true' : 'false');
+        btn.setAttribute('aria-label', what + '. Show this day in the day detail.'); btn.title = what;
+        btn.appendChild(dEl);
+        btn.appendChild(el('span', 'cp', plusMoney(d.profit)));
+        btn.appendChild(el('span', 'cn', sp ? d.hits + '/' + d.settled : plural(d.settled, 'call', 'calls')));
+        btn.addEventListener('click', function () { selectDay(this.getAttribute('data-day')); });
+        td.appendChild(btn); tr.appendChild(td);
       });
       body.appendChild(tr);
     });
     tbl.appendChild(body);
     dayLine('best', 'Best day', v.best_day); dayLine('worst', 'Worst day', v.worst_day);
     $('cal-pos').textContent = v.positive_days + ' of ' + all.length + ' days positive';
+  }
+
+  /* Day detail: the picked day's hits and misses, and the same split by chart. Starts on the latest scored day. */
+  var selDay = null;
+  function sortedDays(v) { return v.daily.slice().sort(function (a, b) { return a.date < b.date ? -1 : (a.date > b.date ? 1 : 0); }); }
+  function markSelected() {
+    $('cal').querySelectorAll('.cb').forEach(function (b) {
+      var on = b.getAttribute('data-day') === selDay;
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.parentNode.classList.toggle('sel', on);
+    });
+  }
+  function selectDay(iso) { if (!doc) return; selDay = iso; markSelected(); renderDetail(doc.views[view]); }
+  function stat(label, value, cls) { var box = el('div', 'day-stat'); box.appendChild(el('span', '', label)); box.appendChild(el('b', cls || '', value)); return box; }
+  function renderDetail(v) {
+    var all = sortedDays(v), d = null;
+    all.forEach(function (x) { if (x.date === selDay) d = x; });
+    if (!d) { d = all[all.length - 1]; selDay = d.date; markSelected(); }
+    var isLatest = d.date === all[all.length - 1].date;
+    $('day-sub').textContent = WEEKDAYS[weekdayOf(d.date)] + ' ' + dayText(d.date) + (isLatest ? ' · latest scored day' : '') + ' · pick another day in the calendar';
+    var stats = $('day-stats'), types = $('day-types'), note = $('day-note'); clear(stats); clear(types);
+    var sp = hasSplit(d);
+    if (sp) {
+      stats.appendChild(stat('Hits', String(d.hits), 'pos')); stats.appendChild(stat('Misses', String(d.misses), 'neg'));
+      stats.appendChild(stat('Hit rate', pct(dayRate(d))));
+    }
+    stats.appendChild(stat('Scored', String(d.settled))); stats.appendChild(stat('Profit per $100', money(d.profit), tone(d.profit)));
+    var list = sp && d.by_chart && d.by_chart.length ? d.by_chart : [];
+    list.forEach(function (g) {
+      types.appendChild(rateRow({ name: g.name, hits: g.hits, settled: g.settled, profit: g.profit, rate: g.settled ? 100 * g.hits / g.settled : null }, COLORS[g.name] || '#8a93a6'));
+    });
+    $('day-types-box').hidden = !list.length;
+    note.hidden = sp;
+    if (!sp) note.textContent = 'Hits and misses for this day appear after the next daily update.';
   }
 
   function rateRow(g, color) {
@@ -630,7 +704,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     renderMeta();
     if (!v.settled) { $('board').hidden = true; $('error').textContent = 'No scored calls yet. The first results appear after the next close.'; $('error').hidden = false; return; }
     $('error').hidden = true; $('board').hidden = false;
-    renderKpis(v); renderCalls(v); renderRates(v); renderCal(v); renderDays(v); /* calendar first: the chart is sized to the height of the panel beside it */
+    renderKpis(v); renderCalls(v); renderRates(v); renderDetail(v); renderCal(v); renderDays(v); /* calendar first: the chart is sized to the height of the panel beside it */
   }
 
   var resizeTimer = null, lastW = window.innerWidth;
