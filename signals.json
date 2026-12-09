@@ -1,7 +1,103 @@
 {
-  "updated": "2026-12-08T15:00:00-05:00",
+  "updated": "2026-12-09T10:00:00-05:00",
   "sample": false,
   "signals": [
+    {
+      "time": "2026-12-09T10:00:00-05:00",
+      "ticker": "COIN",
+      "direction": "Downside",
+      "timeframe": "Hourly"
+    },
+    {
+      "time": "2026-12-09T10:00:00-05:00",
+      "ticker": "CMG",
+      "direction": "Downside",
+      "timeframe": "Hourly"
+    },
+    {
+      "time": "2026-12-09T10:00:00-05:00",
+      "ticker": "BKR",
+      "direction": "Downside",
+      "timeframe": "Hourly"
+    },
+    {
+      "time": "2026-12-09T10:00:00-05:00",
+      "ticker": "EQT",
+      "direction": "Downside",
+      "timeframe": "Hourly"
+    },
+    {
+      "time": "2026-12-09T10:00:00-05:00",
+      "ticker": "GPC",
+      "direction": "Downside",
+      "timeframe": "Hourly"
+    },
+    {
+      "time": "2026-12-09T10:00:00-05:00",
+      "ticker": "HONA",
+      "direction": "Downside",
+      "timeframe": "Hourly"
+    },
+    {
+      "time": "2026-12-09T10:00:00-05:00",
+      "ticker": "ORCL",
+      "direction": "Downside",
+      "timeframe": "Hourly"
+    },
+    {
+      "time": "2026-12-09T10:00:00-05:00",
+      "ticker": "APO",
+      "direction": "Downside",
+      "timeframe": "Hourly"
+    },
+    {
+      "time": "2026-12-09T10:00:00-05:00",
+      "ticker": "GE",
+      "direction": "Downside",
+      "timeframe": "Hourly"
+    },
+    {
+      "time": "2026-12-09T10:00:00-05:00",
+      "ticker": "IBKR",
+      "direction": "Downside",
+      "timeframe": "Hourly"
+    },
+    {
+      "time": "2026-12-09T10:00:00-05:00",
+      "ticker": "ALNY",
+      "direction": "Downside",
+      "timeframe": "Hourly"
+    },
+    {
+      "time": "2026-12-09T10:00:00-05:00",
+      "ticker": "BX",
+      "direction": "Downside",
+      "timeframe": "Hourly"
+    },
+    {
+      "time": "2026-12-09T10:00:00-05:00",
+      "ticker": "CBRE",
+      "direction": "Downside",
+      "timeframe": "Hourly"
+    },
+    {
+      "time": "2026-12-09T10:00:00-05:00",
+      "ticker": "HON",
+      "direction": "Downside",
+      "timeframe": "Hourly"
+    },
+    {
+      "time": "2026-12-09T10:00:00-05:00",
+      "ticker": "GS",
+      "direction": "Downside",
+      "timeframe": "Hourly"
+    },
+    {
+      "time": "2026-12-09T10:00:00-05:00",
+      "ticker": "HWM",
+      "direction": "Downside",
+      "timeframe": "Hourly"
+    },
     {
       "time": "2026-12-08T15:00:00-05:00",
       "ticker": "TGT",
