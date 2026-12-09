@@ -113,8 +113,8 @@ p { margin: 0; }
 
 .stack { display: grid; gap: 14px; margin-top: 14px; }
 .main-grid { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 14px; align-items: stretch; }
+.main-grid.even { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 .calls { list-style: none; margin: 10px 0 0; padding: 0; }
-@media (min-width: 861px) { .calls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 36px; } }
 .call { display: flex; align-items: center; gap: 12px; padding: 9px 0; border-top: 1px solid #141b2d; }
 .res { flex: none; width: 46px; text-align: center; padding: 3px 0; border-radius: 999px; font-size: 0.8rem; font-weight: 700; border: 1px solid transparent; }
 .res.hit { color: var(--up); background: rgba(111, 216, 164, 0.1); border-color: rgba(111, 216, 164, 0.35); }
@@ -127,19 +127,51 @@ p { margin: 0; }
 
 .chart-panel { display: flex; flex-direction: column; }
 .bars-scroll { margin-top: 12px; overflow-x: auto; padding: 0 4px 4px; flex: 1 1 auto; min-height: 0; }
-.bars { position: relative; display: flex; gap: 2px; min-width: 100%; }
-.bcol { flex: 1 0 36px; min-width: 36px; }
+.bars { position: relative; display: flex; gap: 3px; min-width: 100%; }
+.bcol { flex: 1 1 0; min-width: 28px; }
 .bplot { position: relative; height: 210px; }
 .zero { position: absolute; left: 0; right: 0; height: 1px; background: #33405e; }
-.bar { position: absolute; left: 50%; width: min(44px, 64%); transform: translateX(-50%); min-height: 2px; }
-.blabel { position: absolute; left: -4px; right: -4px; text-align: center; font-size: 0.68rem; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.bdate { margin-top: 6px; text-align: center; color: var(--muted); font-size: 0.75rem; white-space: nowrap; }
+.bar { position: absolute; left: 50%; width: min(48px, 70%); transform: translateX(-50%); min-height: 2px; }
+.blabel { position: absolute; left: -4px; right: -4px; text-align: center; font-size: 0.72rem; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bdate { margin-top: 6px; text-align: center; color: var(--muted); font-size: 0.78rem; line-height: 1.3; white-space: nowrap; }
+.bdate .wd { display: block; font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; }
+.bdate .dt { display: block; color: #c3ccdf; }
 .foot-line { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; color: var(--muted); font-size: 0.85rem; }
 details.tbl { margin-top: 10px; color: var(--muted); font-size: 0.85rem; }
 details.tbl summary { cursor: pointer; width: fit-content; }
-details.tbl table { margin-top: 8px; border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+.tbl-scroll { margin-top: 8px; max-height: 240px; overflow-y: auto; }
+details.tbl table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
 details.tbl th, details.tbl td { text-align: left; padding: 4px 8px 4px 0; border-bottom: 1px solid #141b2d; font-weight: 400; }
 details.tbl th { color: var(--ink); font-weight: 600; }
+details.tbl thead th { position: sticky; top: 0; background: var(--panel); }
+
+/* Calendar */
+.cal-panel { display: flex; flex-direction: column; }
+.cal-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+.cal-nav { display: flex; align-items: center; gap: 6px; }
+.cal-btn { display: grid; place-items: center; width: 36px; height: 36px; padding: 0; color: var(--muted); background: transparent; border: 1px solid var(--line); border-radius: 999px; cursor: pointer; }
+.cal-btn:hover:not(:disabled) { color: var(--ink); border-color: #3a4560; }
+.cal-btn:disabled { opacity: 0.35; cursor: default; }
+.cal-btn svg { width: 12px; height: 12px; }
+.cal-month { min-width: 8.6em; text-align: center; font-weight: 600; font-size: 0.95rem; }
+table.cal { width: calc(100% + 8px); margin: 6px -4px 0; table-layout: fixed; border-collapse: separate; border-spacing: 4px; font-variant-numeric: tabular-nums; }
+table.cal th { padding: 2px 0 3px; color: var(--muted); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; text-align: center; }
+table.cal td { height: 64px; padding: 5px 6px; vertical-align: top; border: 1px solid transparent; border-radius: 8px; }
+table.cal td.empty { padding: 0; }
+table.cal td.none { background: rgba(255, 255, 255, 0.02); border-color: #121a2b; }
+table.cal td.gain { border-color: rgba(111, 216, 164, 0.24); }
+table.cal td.loss { border-color: rgba(240, 144, 127, 0.24); }
+table.cal td.flat { background: rgba(255, 255, 255, 0.04); border-color: #26324c; }
+table.cal td.latest { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.cal .cd { display: block; color: #aab4cb; font-size: 0.72rem; line-height: 1.1; }
+.cal td.none .cd { color: #6c768d; }
+.cal .cp { display: block; margin-top: 4px; font-size: 0.95rem; font-weight: 700; line-height: 1.15; text-align: center; }
+.cal .cn { display: block; margin-top: 2px; color: #aab4cb; font-size: 0.68rem; line-height: 1.2; text-align: center; white-space: nowrap; }
+.cal td.gain .cp { color: var(--up); }
+.cal td.loss .cp { color: var(--down); }
+.cal-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin: 10px 0 12px; color: var(--muted); font-size: 0.78rem; }
+.cal-legend .lsw { display: inline-block; width: 13px; height: 13px; margin-right: 5px; border: 1px solid; border-radius: 4px; vertical-align: -2px; }
+.cal-panel .foot-line { margin-top: auto; }
 
 .rate-list { display: grid; gap: 12px; margin-top: 12px; }
 .rate-head { display: flex; justify-content: space-between; align-items: center; font-size: 0.95rem; }
@@ -161,10 +193,16 @@ details.tbl th { color: var(--ink); font-weight: 600; }
 footer { border-top: 1px solid var(--line); padding-block: 26px 40px; color: var(--muted); font-size: 0.9rem; }
 footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
 
-@media (max-width: 860px) { .main-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 860px) { .main-grid, .main-grid.even { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 520px) {
   .hero-num { font-size: 1.9rem; }
   .panel { padding: 14px; }
+  table.cal { width: calc(100% + 4px); margin-inline: -2px; border-spacing: 2px; }
+  table.cal td { height: 58px; padding: 4px 3px; border-radius: 6px; }
+  .cal .cd { font-size: 0.68rem; }
+  .cal .cp { font-size: 0.8rem; }
+  .cal .cn { font-size: 0.6rem; }
+  .cal-month { min-width: 7.6em; }
   .lede { display: none; }
   /* Profit and average side by side, then the two wider panels full width */
   .kpi-profit { order: 1; }
@@ -267,15 +305,40 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       </div>
 
       <div class="stack">
-        <div class="main-grid">
+        <div class="main-grid even">
           <div class="panel chart-panel">
             <h3 class="big">Daily results</h3>
             <p class="sub" id="days-sub"></p>
             <div class="bars-scroll"><div class="bars" id="bars" role="img" aria-label="Profit per scan day"></div></div>
-            <div class="foot-line"><span id="best"></span><span id="worst"></span></div>
-            <details class="tbl"><summary data-track="audit_open_table">View as a table</summary>
-              <table><thead><tr><th scope="col">Day</th><th scope="col">Calls scored</th><th scope="col">Profit per $100</th></tr></thead><tbody id="days-table"></tbody></table>
+            <div class="foot-line"><span id="week-total"></span><span id="week-pos"></span></div>
+            <details class="tbl"><summary data-track="audit_open_table">View all days as a table</summary>
+              <div class="tbl-scroll" tabindex="0" role="region" aria-label="Every scored day, newest first">
+                <table><thead><tr><th scope="col">Day</th><th scope="col">Calls scored</th><th scope="col">Profit per $100</th></tr></thead><tbody id="days-table"></tbody></table>
+              </div>
             </details>
+          </div>
+          <div class="panel cal-panel">
+            <div class="cal-head">
+              <div>
+                <h3 class="big">Calendar</h3>
+                <p class="sub" id="cal-sub"></p>
+              </div>
+              <div class="cal-nav">
+                <button type="button" class="cal-btn" id="cal-prev" aria-label="Previous month" data-track="audit_cal_prev"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M7 1 3 5l4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                <span class="cal-month" id="cal-month" aria-live="polite"></span>
+                <button type="button" class="cal-btn" id="cal-next" aria-label="Next month" data-track="audit_cal_next"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M3 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              </div>
+            </div>
+            <table class="cal" id="cal" aria-labelledby="cal-month"></table>
+            <p class="cal-legend" id="cal-legend"><span><i class="lsw" style="background:rgba(111,216,164,0.2);border-color:rgba(111,216,164,0.5)"></i>Gain</span><span><i class="lsw" style="background:rgba(240,144,127,0.2);border-color:rgba(240,144,127,0.5)"></i>Loss</span><span>Darker means a bigger day</span><span><i class="lsw" style="border-color:var(--accent)"></i>Latest day</span></p>
+            <div class="foot-line"><span id="best"></span><span id="worst"></span><span id="cal-pos"></span></div>
+          </div>
+        </div>
+        <div class="main-grid">
+          <div class="panel">
+            <h3 class="big">Latest calls</h3>
+            <p class="sub" id="latest-sub">Most recently scored, newest first · per $100</p>
+            <ul class="calls" id="calls"></ul>
           </div>
           <div class="panel">
             <h3 class="big">Hit rate by chart</h3>
@@ -285,11 +348,6 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
             <h3>By direction</h3>
             <div class="rate-list" id="by-dir"></div>
           </div>
-        </div>
-        <div class="panel">
-          <h3 class="big">Latest calls</h3>
-          <p class="sub" id="latest-sub">Most recently scored, newest first · per $100</p>
-          <ul class="calls" id="calls"></ul>
         </div>
       </div>
     </div>
@@ -343,7 +401,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 
 <script>
 (function () {
-  var CONFIG = { AUDIT_URL: 'audit.json', LATEST_DAYS: 15 };
+  var CONFIG = { AUDIT_URL: 'audit.json', LATEST_DAYS: 7 };
   var COLORS = { Hourly: 'var(--c-hourly)', Daily: 'var(--c-daily)', Weekly: 'var(--c-weekly)', Monthly: 'var(--c-monthly)' };
   var MINUS = '−';
   var doc = null, view = 'all';
@@ -361,6 +419,12 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   function pct(v) { return v === null || v === undefined ? '–' : v.toFixed(1) + '%'; }
   var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   function dayText(iso) { var p = iso.slice(0, 10).split('-'); return MONTHS[+p[1] - 1] + ' ' + (+p[2]); }
+  var WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+  var MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  function weekdayOf(iso) { return (new Date(Date.UTC(+iso.slice(0, 4), +iso.slice(5, 7) - 1, +iso.slice(8, 10))).getUTCDay() + 6) % 7; } /* Monday = 0 */
+  function monthIndex(iso) { return (+iso.slice(0, 4)) * 12 + (+iso.slice(5, 7) - 1); }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function plusMoney(v) { return (v < 0 ? MINUS : '+') + Math.abs(v).toFixed(2); }
   function clock(hhmm) { var h = +hhmm.slice(0, 2), m = hhmm.slice(3, 5); return ((h + 11) % 12 + 1) + ':' + m + ' ' + (h >= 12 ? 'PM' : 'AM'); }
   function callText(iso) { return dayText(iso) + ', ' + clock(iso.slice(11, 16)); }
   function updatedText(iso) {
@@ -444,39 +508,106 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     });
   }
 
+  function dayLine(id, label, d) {
+    var s = $(id); clear(s);
+    if (!d) return;
+    s.appendChild(document.createTextNode(label + ' ' + dayText(d.date) + ' ')); s.appendChild(el('b', tone(d.profit), money(d.profit)));
+  }
+
   function renderDays(v) {
     var wrap = $('bars'); clear(wrap);
-    var days = v.daily.slice(-CONFIG.LATEST_DAYS);
-    $('days-sub').textContent = 'Profit per $100 per call · ' + v.positive_days + ' of ' + v.daily.length + ' days positive' + (v.daily.length > days.length ? ' · latest ' + days.length + ' shown' : '');
+    var all = v.daily.slice().sort(function (a, b) { return a.date < b.date ? -1 : (a.date > b.date ? 1 : 0); });
+    var days = all.slice(-CONFIG.LATEST_DAYS);
+    $('days-sub').textContent = 'Profit on $100 calls · ' + (all.length > days.length ? 'latest ' + days.length + ' of ' + all.length + ' scan days' : plural(days.length, 'scan day', 'scan days'));
     var tb = $('days-table'); clear(tb);
-    v.daily.forEach(function (d) {
-      var tr = el('tr'); tr.appendChild(el('th', '', dayText(d.date))); tr.appendChild(el('td', '', String(d.settled))); tr.appendChild(el('td', '', money(d.profit))); tb.appendChild(tr);
+    all.slice().reverse().forEach(function (d) {
+      var tr = el('tr'); tr.appendChild(el('th', '', WEEKDAYS[weekdayOf(d.date)] + ' ' + dayText(d.date))); tr.appendChild(el('td', '', String(d.settled))); tr.appendChild(el('td', '', money(d.profit))); tb.appendChild(tr);
     });
-    line('best', 'Best day', v.best_day); line('worst', 'Worst day', v.worst_day); /* filled before measuring so the chart is sized to what is left */
+    var cents = 0, pos = 0;
+    days.forEach(function (d) { cents += Math.round(d.profit * 100); if (d.profit > 0) pos++; });
+    var wt = $('week-total'), wp = $('week-pos'); clear(wt); clear(wp);
+    if (days.length) {
+      wt.appendChild(document.createTextNode('Last ' + plural(days.length, 'day', 'days') + ' ')); wt.appendChild(el('b', tone(cents), money(cents / 100)));
+      wp.textContent = pos + ' of ' + days.length + ' positive';
+    }
     if (!days.length) { wrap.textContent = 'No scored days yet.'; return; }
     var scroller = wrap.parentElement, avail = scroller.clientHeight;
-    var H = Math.max(210, Math.min(420, Math.round(avail - 30))), pad = 20, maxPos = 0, maxNeg = 0;
+    var H = Math.max(210, Math.min(420, Math.round(avail - 46))), pad = 20, maxPos = 0, maxNeg = 0;
     days.forEach(function (d) { if (d.profit > maxPos) maxPos = d.profit; if (d.profit < maxNeg) maxNeg = d.profit; });
     var range = (maxPos + Math.abs(maxNeg)) || 1, usable = H - 2 * pad;
     var zeroY = pad + (maxPos / range) * usable;
-    wrap.style.minWidth = (days.length * 38) + 'px';
-    wrap.setAttribute('aria-label', 'Profit per scan day, ' + days.length + ' days');
+    wrap.setAttribute('aria-label', 'Profit per scan day, latest ' + days.length + ' days');
     days.forEach(function (d) {
-      var col = el('div', 'bcol'); col.title = dayText(d.date) + ': ' + money(d.profit) + ' per $100 per call, ' + plural(d.settled, 'call', 'calls') + ' scored';
+      var col = el('div', 'bcol'); col.title = WEEKDAYS[weekdayOf(d.date)] + ' ' + dayText(d.date) + ': ' + money(d.profit) + ' on $100 calls, ' + plural(d.settled, 'call', 'calls') + ' scored';
       var plot = el('div', 'bplot'); plot.style.height = H + 'px';
       var z = el('div', 'zero'); z.style.top = zeroY + 'px'; plot.appendChild(z);
       var h = Math.max(2, Math.abs(d.profit) / range * usable), up = d.profit >= 0;
       var bar = el('div', 'bar'); bar.style.height = h + 'px'; bar.style.background = up ? 'var(--up)' : 'var(--down)';
       bar.style.top = (up ? zeroY - h : zeroY) + 'px'; bar.style.borderRadius = up ? '4px 4px 0 0' : '0 0 4px 4px'; plot.appendChild(bar);
-      var lab = el('div', 'blabel ' + (up ? 'pos' : 'neg'), (up ? '+' : MINUS) + Math.abs(d.profit).toFixed(2));
-      lab.style.top = (up ? zeroY - h - 18 : zeroY + h + 3) + 'px'; plot.appendChild(lab);
-      col.appendChild(plot); col.appendChild(el('div', 'bdate', dayText(d.date))); wrap.appendChild(col);
+      var lab = el('div', 'blabel ' + (up ? 'pos' : 'neg'), plusMoney(d.profit));
+      lab.style.top = (up ? zeroY - h - 19 : zeroY + h + 3) + 'px'; plot.appendChild(lab);
+      var dl = el('div', 'bdate'); dl.appendChild(el('span', 'wd', WEEKDAYS[weekdayOf(d.date)])); dl.appendChild(el('span', 'dt', dayText(d.date)));
+      col.appendChild(plot); col.appendChild(dl); wrap.appendChild(col);
     });
-    function line(id, label, d) {
-      var s = $(id); clear(s);
-      if (!d) return;
-      s.appendChild(document.createTextNode(label + ' ' + dayText(d.date) + ' ')); s.appendChild(el('b', tone(d.profit), money(d.profit)));
+  }
+
+  /* Calendar: one month at a time, every scored day in it. Weekdays only unless a weekend day was ever scored. */
+  var calMonth = null;
+  function renderCal(v) {
+    var all = v.daily.slice().sort(function (a, b) { return a.date < b.date ? -1 : (a.date > b.date ? 1 : 0); });
+    var byDate = {}, maxAbs = 0, weekend = false;
+    all.forEach(function (d) { byDate[d.date] = d; if (Math.abs(d.profit) > maxAbs) maxAbs = Math.abs(d.profit); if (weekdayOf(d.date) > 4) weekend = true; });
+    var firstM = monthIndex(all[0].date), lastM = monthIndex(all[all.length - 1].date);
+    if (calMonth === null || calMonth < firstM || calMonth > lastM) calMonth = lastM;
+    var y = Math.floor(calMonth / 12), m = calMonth % 12, ncols = weekend ? 7 : 5;
+    $('cal-month').textContent = MONTH_NAMES[m] + ' ' + y;
+    $('cal-prev').disabled = calMonth <= firstM; $('cal-next').disabled = calMonth >= lastM;
+
+    var cents = 0, n = 0, pos = 0, prefix = y + '-' + pad2(m + 1) + '-';
+    all.forEach(function (d) { if (d.date.indexOf(prefix) === 0) { n++; cents += Math.round(d.profit * 100); if (d.profit > 0) pos++; } });
+    var sub = $('cal-sub'); clear(sub);
+    if (n) { sub.appendChild(el('b', tone(cents), money(cents / 100))); sub.appendChild(document.createTextNode(' over ' + plural(n, 'scored day', 'scored days') + ' · ' + pos + ' positive')); }
+    else sub.textContent = 'No scored days this month';
+
+    var rows = [], row = null, dim = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+    for (var day = 1; day <= dim; day++) {
+      var wd = (new Date(Date.UTC(y, m, day)).getUTCDay() + 6) % 7;
+      if (wd >= ncols) continue;
+      if (!row || wd === 0) { row = []; for (var k = 0; k < ncols; k++) row.push(0); rows.push(row); }
+      row[wd] = day;
     }
+    var tbl = $('cal'); clear(tbl);
+    var head = el('thead'), hr = el('tr');
+    for (var c = 0; c < ncols; c++) { var th = el('th', '', WEEKDAYS[c]); th.scope = 'col'; hr.appendChild(th); }
+    head.appendChild(hr); tbl.appendChild(head);
+    var body = el('tbody');
+    rows.forEach(function (r) {
+      var tr = el('tr');
+      r.forEach(function (day) {
+        var td = el('td');
+        if (!day) { td.className = 'empty'; tr.appendChild(td); return; }
+        var iso = prefix + pad2(day), d = byDate[iso];
+        var dEl = el('span', 'cd', String(day));
+        td.appendChild(dEl);
+        if (!d) { td.className = 'none'; tr.appendChild(td); return; }
+        var up = d.profit > 0, down = d.profit < 0;
+        td.className = up ? 'gain' : (down ? 'loss' : 'flat');
+        if (up || down) {
+          var a = 0.07 + 0.17 * Math.sqrt(Math.abs(d.profit) / (maxAbs || 1));
+          td.style.backgroundColor = (up ? 'rgba(111,216,164,' : 'rgba(240,144,127,') + a.toFixed(3) + ')';
+        }
+        if (iso === all[all.length - 1].date) td.className += ' latest';
+        td.appendChild(el('span', 'cp', plusMoney(d.profit)));
+        td.appendChild(el('span', 'cn', plural(d.settled, 'call', 'calls')));
+        td.setAttribute('aria-label', WEEKDAYS[weekdayOf(iso)] + ' ' + dayText(iso) + ': ' + money(d.profit) + ' on $100 calls, ' + plural(d.settled, 'call', 'calls') + ' scored');
+        td.title = WEEKDAYS[weekdayOf(iso)] + ' ' + dayText(iso) + ': ' + money(d.profit) + ', ' + plural(d.settled, 'call', 'calls') + ' scored';
+        tr.appendChild(td);
+      });
+      body.appendChild(tr);
+    });
+    tbl.appendChild(body);
+    dayLine('best', 'Best day', v.best_day); dayLine('worst', 'Worst day', v.worst_day);
+    $('cal-pos').textContent = v.positive_days + ' of ' + all.length + ' days positive';
   }
 
   function rateRow(g, color) {
@@ -499,7 +630,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     renderMeta();
     if (!v.settled) { $('board').hidden = true; $('error').textContent = 'No scored calls yet. The first results appear after the next close.'; $('error').hidden = false; return; }
     $('error').hidden = true; $('board').hidden = false;
-    renderKpis(v); renderCalls(v); renderRates(v); renderDays(v); /* rates first: the chart is sized to the height of the panel beside it */
+    renderKpis(v); renderCalls(v); renderRates(v); renderCal(v); renderDays(v); /* calendar first: the chart is sized to the height of the panel beside it */
   }
 
   var resizeTimer = null, lastW = window.innerWidth;
@@ -523,6 +654,10 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     });
     box.hidden = false;
   }
+
+  function stepMonth(by) { return function () { if (!doc) return; calMonth += by; renderCal(doc.views[view]); }; }
+  $('cal-prev').addEventListener('click', stepMonth(-1));
+  $('cal-next').addEventListener('click', stepMonth(1));
 
   fetch(CONFIG.AUDIT_URL, { cache: 'no-store' })
     .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
