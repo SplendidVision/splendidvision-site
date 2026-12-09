@@ -1,7 +1,19 @@
 {
-  "updated": "2026-12-09T14:00:00-05:00",
+  "updated": "2026-12-09T15:00:00-05:00",
   "sample": false,
   "signals": [
+    {
+      "time": "2026-12-09T15:00:00-05:00",
+      "ticker": "ISRG",
+      "direction": "Upside",
+      "timeframe": "Hourly"
+    },
+    {
+      "time": "2026-12-09T15:00:00-05:00",
+      "ticker": "ALGN",
+      "direction": "Upside",
+      "timeframe": "Hourly"
+    },
     {
       "time": "2026-12-09T14:00:00-05:00",
       "ticker": "TSN",
@@ -967,12 +979,6 @@
       "ticker": "UPS",
       "direction": "Downside",
       "timeframe": "Daily"
-    },
-    {
-      "time": "2026-12-02T14:00:00-05:00",
-      "ticker": "TGT",
-      "direction": "Downside",
-      "timeframe": "Hourly"
     }
   ]
 }
