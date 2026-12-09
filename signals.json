@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09T12:00:00-05:00",
+  "updated": "2026-12-09T13:00:00-05:00",
   "sample": false,
   "signals": [
     {
@@ -971,18 +971,6 @@
     {
       "time": "2026-12-02T13:00:00-05:00",
       "ticker": "LH",
-      "direction": "Downside",
-      "timeframe": "Daily"
-    },
-    {
-      "time": "2026-12-02T12:00:00-05:00",
-      "ticker": "VRSN",
-      "direction": "Downside",
-      "timeframe": "Weekly"
-    },
-    {
-      "time": "2026-12-02T12:00:00-05:00",
-      "ticker": "VRSN",
       "direction": "Downside",
       "timeframe": "Daily"
     }
