@@ -209,7 +209,8 @@ table.cal td.latest.sel { box-shadow: 0 0 0 1px var(--accent), inset 0 0 0 2px v
 footer { border-top: 1px solid var(--line); padding-block: 26px 40px; color: var(--muted); font-size: 0.9rem; }
 footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
 
-@media (min-width: 981px) { .donut-row { gap: 10px; } .donut-row svg { width: 80px; height: 80px; } .legend-col { font-size: 0.86rem; } }
+@media (min-width: 981px) { .kpis { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr); } .donut-row { gap: 10px; } .donut-row svg { width: 80px; height: 80px; } .legend-col { font-size: 0.86rem; } }
+@media (min-width: 521px) and (max-width: 600px) { .donut-row { gap: 12px; } .donut-row svg { width: 72px; height: 72px; } .legend-col { font-size: 0.82rem; } }
 @media (max-width: 860px) { .main-grid, .main-grid.even { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 520px) {
   .hero-num { font-size: 1.9rem; }
@@ -316,6 +317,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
             <svg width="96" height="96" viewBox="0 0 104 104" role="img" id="donut"></svg>
             <div class="legend-col" id="donut-legend"></div>
           </div>
+          <p class="kpi-sub" id="k-ended" hidden></p>
         </div>
         <div class="panel kpi-vs">
           <h3>Average target hit vs average miss</h3>
@@ -489,9 +491,15 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     var p = $('k-profit'); p.textContent = money(v.profit); p.className = 'hero-num ' + tone(v.profit);
     $('k-profit-sub').textContent = 'across ' + plural(v.settled, 'scored call', 'scored calls') + (v.open ? ' (' + v.open + ' still open)' : '') + ', before costs';
 
-    var C = 2 * Math.PI * 44, hits = v.settled ? v.hits / v.settled : 0, gap = 2;
+    /* The donut has up to three parts: target hits, misses that closed in profit, other misses. An older audit.json has no count of
+       profitable misses, and a view with none shows the two-part donut as before. */
+    var C = 2 * Math.PI * 44, gap = 2;
+    var mip = typeof v.misses_in_profit === 'number' ? Math.max(0, Math.min(v.misses_in_profit, v.misses)) : 0;
+    var parts = [['#6fd8a4', v.hits], ['#ffd166', mip], ['#f0907f', v.misses - mip]].filter(function (r) { return r[1] > 0; });
     var svg = $('donut'); clear(svg);
-    svg.setAttribute('aria-label', 'Target hit rate ' + pct(v.hit_rate) + ': ' + v.hits + ' target hits and ' + v.misses + ' misses out of ' + v.settled + ' scored calls');
+    svg.setAttribute('aria-label', 'Target hit rate ' + pct(v.hit_rate) + ': ' + plural(v.hits, 'target hit', 'target hits') + ', ' +
+      (mip ? plural(mip, 'miss', 'misses') + ' closed in profit and ' + plural(v.misses - mip, 'other miss', 'other misses') : plural(v.misses, 'miss', 'misses')) +
+      ' out of ' + v.settled + ' scored calls');
     var g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
     g.setAttribute('transform', 'rotate(-90 52 52)'); g.setAttribute('fill', 'none'); g.setAttribute('stroke-width', '12');
     function arc(color, from, len) {
@@ -501,9 +509,8 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       c.setAttribute('stroke-dasharray', Math.max(len, 0.1) + ' ' + C); c.setAttribute('stroke-dashoffset', -from);
       g.appendChild(c);
     }
-    var hl = hits * C, ml = C - hl;
-    if (v.misses === 0 || v.hits === 0) { arc(v.hits ? '#6fd8a4' : '#f0907f', 0, C); }
-    else { arc('#6fd8a4', 0, hl - gap); arc('#f0907f', hl, ml - gap); }
+    if (parts.length === 1) { arc(parts[0][0], 0, C); }
+    else { var at = 0; parts.forEach(function (r) { var len = r[1] / v.settled * C; arc(r[0], at, Math.max(len - gap, Math.min(len, 1.5))); at += len; }); }
     svg.appendChild(g);
     var t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
     t.setAttribute('x', 52); t.setAttribute('y', 58); t.setAttribute('text-anchor', 'middle'); t.setAttribute('fill', '#e9edf7');
@@ -511,11 +518,17 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     t.textContent = v.hit_rate === null ? '–' : v.hit_rate.toFixed(1) + '%';
     svg.appendChild(t);
     var lg = $('donut-legend'); clear(lg);
-    [['#6fd8a4', v.hits, 'target hits'], ['#f0907f', v.misses, 'misses']].forEach(function (r) {
+    (mip ? [['#6fd8a4', v.hits, 'target hits'], ['#ffd166', mip, 'closed in profit'], ['#f0907f', v.misses - mip, 'other misses']].filter(function (r, i) { return i < 2 || r[1] > 0; })
+         : [['#6fd8a4', v.hits, 'target hits'], ['#f0907f', v.misses, 'misses']]).forEach(function (r) {
       var d = el('div'); var s = el('span', 'sw'); s.style.background = r[0]; d.appendChild(s);
       d.appendChild(el('b', '', String(r[1]))); d.appendChild(document.createTextNode(' ' + r[2])); lg.appendChild(d);
     });
     lg.appendChild(el('div', 'dim', 'of ' + v.settled + ' scored'));
+    var ep = $('k-ended'); clear(ep); ep.hidden = !mip;
+    if (mip) {
+      ep.appendChild(el('b', '', (v.hits + mip) + ' of ' + v.settled));
+      ep.appendChild(document.createTextNode(' ended in profit (' + pct(100 * (v.hits + mip) / v.settled) + ')'));
+    }
 
     var vs = $('vs'); clear(vs);
     var top = Math.max(Math.abs(v.avg_hit || 0), Math.abs(v.avg_miss || 0)) || 1;
