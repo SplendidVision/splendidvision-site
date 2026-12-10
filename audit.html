@@ -307,7 +307,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     <div id="board" hidden>
       <div class="kpis">
         <div class="panel kpi-profit">
-          <h3>Profit on $100 calls</h3>
+          <h3 id="k-profit-h">Profit on $10,000</h3>
           <div class="hero-num" id="k-profit"></div>
           <p class="kpi-sub" id="k-profit-sub"></p>
         </div>
@@ -339,7 +339,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
             <div class="foot-line"><span id="week-total"></span><span id="week-pos"></span></div>
             <details class="tbl"><summary data-track="audit_open_table">View all days as a table</summary>
               <div class="tbl-scroll" tabindex="0" role="region" aria-label="Every scored day, newest first">
-                <table><thead><tr><th scope="col">Day</th><th scope="col">Scored</th><th scope="col">Target hits</th><th scope="col">Misses</th><th scope="col">Target hit rate</th><th scope="col">Profit per $100</th></tr></thead><tbody id="days-table"></tbody></table>
+                <table><thead><tr><th scope="col">Day</th><th scope="col">Scored</th><th scope="col">Target hits</th><th scope="col">Misses</th><th scope="col">Target hit rate</th><th scope="col" id="th-profit">Profit</th></tr></thead><tbody id="days-table"></tbody></table>
               </div>
             </details>
           </div>
@@ -365,7 +365,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
           <p class="sub" id="day-sub" aria-live="polite"></p>
           <div class="day-stats" id="day-stats"></div>
           <div id="day-types-box" hidden>
-            <p class="sub day-sub2">Target hits by chart on this day · profit per $100</p>
+            <p class="sub day-sub2" id="day-sub2">Target hits by chart on this day · profit</p>
             <div class="rate-list day-types" id="day-types"></div>
           </div>
           <p class="day-note" id="day-note" hidden></p>
@@ -373,12 +373,12 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         <div class="main-grid">
           <div class="panel">
             <h3 class="big">Latest calls</h3>
-            <p class="sub" id="latest-sub">Most recently scored, newest first · per $100</p>
+            <p class="sub" id="latest-sub">Most recently scored, newest first · profit on each call</p>
             <ul class="calls" id="calls"></ul>
           </div>
           <div class="panel">
             <h3 class="big">Target hit rate by chart</h3>
-            <p class="sub">Scored calls · profit per $100</p>
+            <p class="sub" id="chart-sub">Scored calls · profit</p>
             <div class="rate-list" id="by-chart"></div>
             <hr class="rule">
             <h3>By direction</h3>
@@ -405,8 +405,8 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         <p>A call that has not reached its target by its deadline is closed at the last price before it. Every miss counts at that price, so a miss can be a small loss, a large one, or occasionally a small gain. A miss that closes in profit is still a miss, and is noted as closed in profit.</p>
       </li>
       <li>
-        <h3>$100 per call, before costs</h3>
-        <p>Upside calls are scored as buys and Downside calls as short sales, $100 each. Downside profit is measured on the $100 entry value. Commissions, fees, borrowing costs, taxes and slippage are not included.</p>
+        <h3 id="money-h">A $10,000 account, before costs</h3>
+        <p id="money-p">Upside calls are scored as buys and Downside calls as short sales, in a hypothetical account that starts at $10,000 and stays fully invested. Each scan splits the free cash evenly across its new calls, and cash returns when a call closes. Downside profit is measured on the entry value. Commissions, fees, borrowing costs, taxes and slippage are not included.</p>
       </li>
       <li>
         <h3>Where the prices come from</h3>
@@ -422,7 +422,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   <section class="disclaimer" aria-labelledby="disc-h">
     <div class="wrap">
       <h2 id="disc-h">Important</h2>
-      <p>These are hypothetical results. Splendidvision calculated them after the fact from the calls its automated scan posted and from third-party market data. They assume a $100 position in every call, entered at the posted price and closed at the projected level or at the deadline. Nobody traded these calls exactly as shown, and real trading would be affected by timing, liquidity, spreads, commissions, fees and taxes.</p>
+      <p>These are hypothetical results. Splendidvision calculated them after the fact from the calls its automated scan posted and from third-party market data. <span id="disc-money">They assume a hypothetical $10,000 account in which all cash is invested in the calls of each scan, with every call entered at the posted price and closed at the projected level or at the deadline.</span> Nobody traded these calls exactly as shown, and real trading would be affected by timing, liquidity, spreads, commissions, fees and taxes.</p>
       <p>The sample is small and covers a short period. Past results do not predict future results, and trading involves a risk of loss. Nothing on this page is investment, legal or tax advice, or an offer to buy or sell any security. Do your own research and speak with a licensed professional before you make decisions.</p>
     </div>
   </section>
@@ -442,6 +442,35 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   var MINUS = '−';
   var doc = null, view = 'all';
 
+  /* Money wording. An audit.json with start_capital is figured on one $10,000 account; an older one is figured per $100 call, so the page
+     falls back to the old wording for it. The static text in the page is the account wording. */
+  var ACCT = true;
+  var LABELS = {
+    acct: {
+      hero: 'Profit on $10,000', th: 'Profit', daysSub: 'Profit each day', on: '', per: 'per call',
+      sub2: 'Target hits by chart on this day · profit', latest: 'Most recently scored, newest first · profit on each call', chart: 'Scored calls · profit',
+      methodH: 'A $10,000 account, before costs',
+      methodP: 'Upside calls are scored as buys and Downside calls as short sales, in a hypothetical account that starts at $10,000 and stays fully invested. Each scan splits the free cash evenly across its new calls, and cash returns when a call closes. Downside profit is measured on the entry value. Commissions, fees, borrowing costs, taxes and slippage are not included.',
+      disc: 'They assume a hypothetical $10,000 account in which all cash is invested in the calls of each scan, with every call entered at the posted price and closed at the projected level or at the deadline.'
+    },
+    per100: {
+      hero: 'Profit on $100 calls', th: 'Profit per $100', daysSub: 'Profit on $100 calls', on: ' on $100 calls', per: 'per $100 call',
+      sub2: 'Target hits by chart on this day · profit per $100', latest: 'Most recently scored, newest first · per $100', chart: 'Scored calls · profit per $100',
+      methodH: '$100 per call, before costs',
+      methodP: 'Upside calls are scored as buys and Downside calls as short sales, $100 each. Downside profit is measured on the $100 entry value. Commissions, fees, borrowing costs, taxes and slippage are not included.',
+      disc: 'They assume a $100 position in every call, entered at the posted price and closed at the projected level or at the deadline.'
+    }
+  };
+  var LBL = LABELS.acct;
+  function setLabels() {
+    ACCT = !!doc && typeof doc.start_capital === 'number' && doc.start_capital > 0;
+    LBL = ACCT ? LABELS.acct : LABELS.per100;
+    if (ACCT) LBL.hero = 'Profit on ' + usd0(doc.start_capital);
+    $('k-profit-h').textContent = LBL.hero; $('th-profit').textContent = LBL.th; $('day-sub2').textContent = LBL.sub2;
+    $('latest-sub').textContent = LBL.latest; $('chart-sub').textContent = LBL.chart;
+    $('money-h').textContent = LBL.methodH; $('money-p').textContent = LBL.methodP; $('disc-money').textContent = LBL.disc;
+  }
+
   function $(id) { return document.getElementById(id); }
   function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; }
   function clear(n) { n.textContent = ''; }
@@ -451,6 +480,8 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     if (v < 0) return MINUS + s;
     return (plus === false ? '' : '+') + s;
   }
+  function usd0(v) { return '$' + String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function retText(v) { return (v < 0 ? MINUS : '+') + Math.abs(v).toFixed(2) + '%'; }
   function tone(v) { return v > 0 ? 'pos' : (v < 0 ? 'neg' : ''); }
   function pct(v) { return v === null || v === undefined ? '–' : v.toFixed(1) + '%'; }
   var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -489,7 +520,9 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 
   function renderKpis(v) {
     var p = $('k-profit'); p.textContent = money(v.profit); p.className = 'hero-num ' + tone(v.profit);
-    $('k-profit-sub').textContent = 'across ' + plural(v.settled, 'scored call', 'scored calls') + (v.open ? ' (' + v.open + ' still open)' : '') + ', before costs';
+    var ps = $('k-profit-sub'); clear(ps);
+    if (ACCT && v.lifetime && typeof v.lifetime.return_pct === 'number') { ps.appendChild(el('b', tone(v.lifetime.return_pct), retText(v.lifetime.return_pct) + ' return')); ps.appendChild(document.createTextNode(' · ')); }
+    ps.appendChild(document.createTextNode('across ' + plural(v.settled, 'scored call', 'scored calls') + (v.open ? ' (' + v.open + ' still open)' : '') + ', before costs'));
 
     /* The donut has up to three parts: target hits, misses that closed in profit, other misses. An older audit.json has no count of
        profitable misses, and a view with none shows the two-part donut as before. */
@@ -538,10 +571,10 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       var tr = el('div', 'track'), f = el('div', 'fill'); f.style.width = (Math.abs(r[1] || 0) / top * 100) + '%'; f.style.background = r[2];
       tr.appendChild(f); box.appendChild(tr); vs.appendChild(box);
     });
-    vs.appendChild(el('p', 'rate-sub', 'per $100 call'));
+    vs.appendChild(el('p', 'rate-sub', LBL.per));
 
     var a = $('k-avg'); a.textContent = money(v.avg_per_call); a.className = 'hero-num ' + tone(v.avg_per_call);
-    $('k-avg-sub').textContent = 'per $100 call' + (v.avg_minutes_to_target ? ' · ' + v.avg_minutes_to_target + ' min on average to reach a target' : '');
+    $('k-avg-sub').textContent = LBL.per + (v.avg_minutes_to_target ? ' · ' + v.avg_minutes_to_target + ' min on average to reach a target' : '');
   }
 
   function renderCalls(v) {
@@ -569,7 +602,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     var wrap = $('bars'); clear(wrap);
     var all = v.daily.slice().sort(function (a, b) { return a.date < b.date ? -1 : (a.date > b.date ? 1 : 0); });
     var days = all.slice(-CONFIG.LATEST_DAYS);
-    $('days-sub').textContent = 'Profit on $100 calls' + (days.length && days.every(hasSplit) ? ', target hit rate under each date' : '') + ' · ' + (all.length > days.length ? 'latest ' + days.length + ' of ' + all.length + ' scan days' : plural(days.length, 'scan day', 'scan days'));
+    $('days-sub').textContent = LBL.daysSub + (days.length && days.every(hasSplit) ? ', target hit rate under each date' : '') + ' · ' + (all.length > days.length ? 'latest ' + days.length + ' of ' + all.length + ' scan days' : plural(days.length, 'scan day', 'scan days'));
     var tb = $('days-table'); clear(tb);
     all.slice().reverse().forEach(function (d) {
       var sp = hasSplit(d), tr = el('tr'); tr.appendChild(el('th', '', WEEKDAYS[weekdayOf(d.date)] + ' ' + dayText(d.date))); tr.appendChild(el('td', '', String(d.settled)));
@@ -591,7 +624,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     var zeroY = pad + (maxPos / range) * usable;
     wrap.setAttribute('aria-label', 'Profit per scan day, latest ' + days.length + ' days');
     days.forEach(function (d) {
-      var col = el('div', 'bcol'); col.title = WEEKDAYS[weekdayOf(d.date)] + ' ' + dayText(d.date) + ': ' + money(d.profit) + ' on $100 calls, ' + plural(d.settled, 'call', 'calls') + ' scored' + (hasSplit(d) ? ': ' + splitText(d) : '');
+      var col = el('div', 'bcol'); col.title = WEEKDAYS[weekdayOf(d.date)] + ' ' + dayText(d.date) + ': ' + money(d.profit) + LBL.on + ', ' + plural(d.settled, 'call', 'calls') + ' scored' + (hasSplit(d) ? ': ' + splitText(d) : '');
       var plot = el('div', 'bplot'); plot.style.height = H + 'px';
       var z = el('div', 'zero'); z.style.top = zeroY + 'px'; plot.appendChild(z);
       var h = Math.max(2, Math.abs(d.profit) / range * usable), up = d.profit >= 0;
@@ -620,7 +653,11 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     var cents = 0, n = 0, pos = 0, prefix = y + '-' + pad2(m + 1) + '-';
     all.forEach(function (d) { if (d.date.indexOf(prefix) === 0) { n++; cents += Math.round(d.profit * 100); if (d.profit > 0) pos++; } });
     var sub = $('cal-sub'); clear(sub);
-    if (n) { sub.appendChild(el('b', tone(cents), money(cents / 100))); sub.appendChild(document.createTextNode(' over ' + plural(n, 'scored day', 'scored days') + ' · ' + pos + ' positive')); }
+    if (n) {
+      sub.appendChild(el('b', tone(cents), money(cents / 100))); sub.appendChild(document.createTextNode(' over ' + plural(n, 'scored day', 'scored days') + ' · ' + pos + ' positive'));
+      var mo = null; (v.monthly || []).forEach(function (x) { if (x.month === prefix.slice(0, 7)) mo = x; });
+      if (ACCT && mo && typeof mo.return_pct === 'number') { sub.appendChild(document.createTextNode(' · ')); sub.appendChild(el('b', tone(mo.return_pct), retText(mo.return_pct) + ' return')); }
+    }
     else sub.textContent = 'No scored days this month';
 
     var rows = [], row = null, dim = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
@@ -651,7 +688,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         }
         if (iso === all[all.length - 1].date) td.className += ' latest';
         if (iso === selDay) td.className += ' sel';
-        var sp = hasSplit(d), btn = el('button', 'cb'), what = WEEKDAYS[weekdayOf(iso)] + ' ' + dayText(iso) + ': ' + money(d.profit) + ' on $100 calls, ' + plural(d.settled, 'call', 'calls') + ' scored' + (sp ? ', ' + splitText(d) : '');
+        var sp = hasSplit(d), btn = el('button', 'cb'), what = WEEKDAYS[weekdayOf(iso)] + ' ' + dayText(iso) + ': ' + money(d.profit) + LBL.on + ', ' + plural(d.settled, 'call', 'calls') + ' scored' + (sp ? ', ' + splitText(d) : '');
         btn.type = 'button'; btn.setAttribute('data-day', iso); btn.setAttribute('data-track', 'audit_cal_day'); btn.setAttribute('aria-pressed', iso === selDay ? 'true' : 'false');
         btn.setAttribute('aria-label', what + '. Show this day in the day detail.'); btn.title = what;
         btn.appendChild(dEl);
@@ -691,7 +728,8 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       stats.appendChild(stat('Target hits', String(d.hits), 'pos')); stats.appendChild(stat('Misses', String(d.misses), 'neg'));
       stats.appendChild(stat('Target hit rate', pct(dayRate(d))));
     }
-    stats.appendChild(stat('Scored', String(d.settled))); stats.appendChild(stat('Profit per $100', money(d.profit), tone(d.profit)));
+    stats.appendChild(stat('Scored', String(d.settled))); stats.appendChild(stat(LBL.th, money(d.profit), tone(d.profit)));
+    if (ACCT && typeof d.return_pct === 'number') stats.appendChild(stat('Return', retText(d.return_pct), tone(d.return_pct)));
     var list = sp && d.by_chart && d.by_chart.length ? d.by_chart : [];
     list.forEach(function (g) {
       types.appendChild(rateRow({ name: g.name, hits: g.hits, settled: g.settled, profit: g.profit, rate: g.settled ? 100 * g.hits / g.settled : null }, COLORS[g.name] || '#8a93a6'));
@@ -754,7 +792,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .then(function (data) {
       if (!data || !data.views || !data.views.all || !data.views.current) throw new Error('unexpected file');
-      doc = data; buildViews(); render();
+      doc = data; setLabels(); buildViews(); render();
     })
     .catch(function () {
       $('meta').textContent = 'Audit unavailable';
