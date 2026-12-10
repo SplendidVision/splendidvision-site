@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-10T13:00:00-05:00",
+  "updated": "2026-12-10T14:00:00-05:00",
   "sample": false,
   "signals": [
     {
@@ -703,18 +703,6 @@
       "ticker": "FIX",
       "direction": "Upside",
       "timeframe": "Hourly"
-    },
-    {
-      "time": "2026-12-03T13:00:00-05:00",
-      "ticker": "NXPI",
-      "direction": "Downside",
-      "timeframe": "Weekly"
-    },
-    {
-      "time": "2026-12-03T13:00:00-05:00",
-      "ticker": "NOC",
-      "direction": "Downside",
-      "timeframe": "Daily"
     }
   ]
 }
