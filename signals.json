@@ -1,7 +1,37 @@
 {
-  "updated": "2026-12-10T15:00:00-05:00",
+  "updated": "2026-12-10T16:00:00-05:00",
   "sample": false,
   "signals": [
+    {
+      "time": "2026-12-10T16:00:00-05:00",
+      "ticker": "PRU",
+      "direction": "Upside",
+      "timeframe": "Daily"
+    },
+    {
+      "time": "2026-12-10T16:00:00-05:00",
+      "ticker": "PFG",
+      "direction": "Upside",
+      "timeframe": "Daily"
+    },
+    {
+      "time": "2026-12-10T16:00:00-05:00",
+      "ticker": "MET",
+      "direction": "Upside",
+      "timeframe": "Daily"
+    },
+    {
+      "time": "2026-12-10T16:00:00-05:00",
+      "ticker": "SWK",
+      "direction": "Upside",
+      "timeframe": "Daily"
+    },
+    {
+      "time": "2026-12-10T16:00:00-05:00",
+      "ticker": "BDX",
+      "direction": "Upside",
+      "timeframe": "Daily"
+    },
     {
       "time": "2026-12-10T13:00:00-05:00",
       "ticker": "TKO",
