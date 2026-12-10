@@ -1,7 +1,25 @@
 {
-  "updated": "2026-12-10T11:00:00-05:00",
+  "updated": "2026-12-10T12:00:00-05:00",
   "sample": false,
   "signals": [
+    {
+      "time": "2026-12-10T12:00:00-05:00",
+      "ticker": "PRU",
+      "direction": "Upside",
+      "timeframe": "Hourly"
+    },
+    {
+      "time": "2026-12-10T12:00:00-05:00",
+      "ticker": "SWK",
+      "direction": "Upside",
+      "timeframe": "Hourly"
+    },
+    {
+      "time": "2026-12-10T12:00:00-05:00",
+      "ticker": "SPX",
+      "direction": "Upside",
+      "timeframe": "Hourly"
+    },
     {
       "time": "2026-12-10T11:00:00-05:00",
       "ticker": "MET",
@@ -743,180 +761,6 @@
     {
       "time": "2026-12-03T12:00:00-05:00",
       "ticker": "TER",
-      "direction": "Downside",
-      "timeframe": "Hourly"
-    },
-    {
-      "time": "2026-12-03T11:00:00-05:00",
-      "ticker": "PANW",
-      "direction": "Downside",
-      "timeframe": "Daily"
-    },
-    {
-      "time": "2026-12-03T11:00:00-05:00",
-      "ticker": "FTNT",
-      "direction": "Downside",
-      "timeframe": "Daily"
-    },
-    {
-      "time": "2026-12-03T11:00:00-05:00",
-      "ticker": "CRWD",
-      "direction": "Downside",
-      "timeframe": "Daily"
-    },
-    {
-      "time": "2026-12-03T11:00:00-05:00",
-      "ticker": "CPRT",
-      "direction": "Upside",
-      "timeframe": "Daily"
-    },
-    {
-      "time": "2026-12-03T11:00:00-05:00",
-      "ticker": "BIIB",
-      "direction": "Downside",
-      "timeframe": "Weekly"
-    },
-    {
-      "time": "2026-12-03T11:00:00-05:00",
-      "ticker": "BIIB",
-      "direction": "Downside",
-      "timeframe": "Hourly"
-    },
-    {
-      "time": "2026-12-03T11:00:00-05:00",
-      "ticker": "IBM",
-      "direction": "Downside",
-      "timeframe": "Daily"
-    },
-    {
-      "time": "2026-12-03T11:00:00-05:00",
-      "ticker": "ACGL",
-      "direction": "Upside",
-      "timeframe": "Daily"
-    },
-    {
-      "time": "2026-12-03T11:00:00-05:00",
-      "ticker": "WSM",
-      "direction": "Upside",
-      "timeframe": "Weekly"
-    },
-    {
-      "time": "2026-12-03T11:00:00-05:00",
-      "ticker": "OKTA",
-      "direction": "Downside",
-      "timeframe": "Daily"
-    },
-    {
-      "time": "2026-12-03T11:00:00-05:00",
-      "ticker": "BR",
-      "direction": "Upside",
-      "timeframe": "Hourly"
-    },
-    {
-      "time": "2026-12-03T11:00:00-05:00",
-      "ticker": "NRG",
-      "direction": "Downside",
-      "timeframe": "Hourly"
-    },
-    {
-      "time": "2026-12-03T11:00:00-05:00",
-      "ticker": "EG",
-      "direction": "Upside",
-      "timeframe": "Hourly"
-    },
-    {
-      "time": "2026-12-03T11:00:00-05:00",
-      "ticker": "FFIV",
-      "direction": "Downside",
-      "timeframe": "Hourly"
-    },
-    {
-      "time": "2026-12-03T11:00:00-05:00",
-      "ticker": "JCI",
-      "direction": "Downside",
-      "timeframe": "Hourly"
-    },
-    {
-      "time": "2026-12-03T11:00:00-05:00",
-      "ticker": "IBM",
-      "direction": "Downside",
-      "timeframe": "Weekly"
-    },
-    {
-      "time": "2026-12-03T11:00:00-05:00",
-      "ticker": "AFL",
-      "direction": "Upside",
-      "timeframe": "Hourly"
-    },
-    {
-      "time": "2026-12-03T11:00:00-05:00",
-      "ticker": "LDOS",
-      "direction": "Downside",
-      "timeframe": "Hourly"
-    },
-    {
-      "time": "2026-12-03T11:00:00-05:00",
-      "ticker": "ARM",
-      "direction": "Downside",
-      "timeframe": "Hourly"
-    },
-    {
-      "time": "2026-12-03T11:00:00-05:00",
-      "ticker": "UHS",
-      "direction": "Upside",
-      "timeframe": "Hourly"
-    },
-    {
-      "time": "2026-12-03T11:00:00-05:00",
-      "ticker": "APP",
-      "direction": "Upside",
-      "timeframe": "Hourly"
-    },
-    {
-      "time": "2026-12-03T11:00:00-05:00",
-      "ticker": "SYK",
-      "direction": "Upside",
-      "timeframe": "Hourly"
-    },
-    {
-      "time": "2026-12-03T11:00:00-05:00",
-      "ticker": "EXE",
-      "direction": "Upside",
-      "timeframe": "Hourly"
-    },
-    {
-      "time": "2026-12-03T11:00:00-05:00",
-      "ticker": "GPC",
-      "direction": "Upside",
-      "timeframe": "Hourly"
-    },
-    {
-      "time": "2026-12-03T11:00:00-05:00",
-      "ticker": "RMD",
-      "direction": "Upside",
-      "timeframe": "Hourly"
-    },
-    {
-      "time": "2026-12-03T11:00:00-05:00",
-      "ticker": "AFL",
-      "direction": "Upside",
-      "timeframe": "Daily"
-    },
-    {
-      "time": "2026-12-03T11:00:00-05:00",
-      "ticker": "L",
-      "direction": "Upside",
-      "timeframe": "Daily"
-    },
-    {
-      "time": "2026-12-03T11:00:00-05:00",
-      "ticker": "CTAS",
-      "direction": "Upside",
-      "timeframe": "Daily"
-    },
-    {
-      "time": "2026-12-03T11:00:00-05:00",
-      "ticker": "URI",
       "direction": "Downside",
       "timeframe": "Hourly"
     }
