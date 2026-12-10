@@ -1,7 +1,73 @@
 {
-  "updated": "2026-12-09T15:00:00-05:00",
+  "updated": "2026-12-10T10:00:00-05:00",
   "sample": false,
   "signals": [
+    {
+      "time": "2026-12-10T10:00:00-05:00",
+      "ticker": "GPN",
+      "direction": "Upside",
+      "timeframe": "Hourly"
+    },
+    {
+      "time": "2026-12-10T10:00:00-05:00",
+      "ticker": "AVY",
+      "direction": "Upside",
+      "timeframe": "Hourly"
+    },
+    {
+      "time": "2026-12-10T10:00:00-05:00",
+      "ticker": "PEG",
+      "direction": "Upside",
+      "timeframe": "Hourly"
+    },
+    {
+      "time": "2026-12-10T10:00:00-05:00",
+      "ticker": "ALGN",
+      "direction": "Upside",
+      "timeframe": "Hourly"
+    },
+    {
+      "time": "2026-12-10T10:00:00-05:00",
+      "ticker": "UNH",
+      "direction": "Upside",
+      "timeframe": "Hourly"
+    },
+    {
+      "time": "2026-12-10T10:00:00-05:00",
+      "ticker": "TEL",
+      "direction": "Upside",
+      "timeframe": "Hourly"
+    },
+    {
+      "time": "2026-12-10T10:00:00-05:00",
+      "ticker": "WTW",
+      "direction": "Upside",
+      "timeframe": "Hourly"
+    },
+    {
+      "time": "2026-12-10T10:00:00-05:00",
+      "ticker": "RMD",
+      "direction": "Upside",
+      "timeframe": "Hourly"
+    },
+    {
+      "time": "2026-12-10T10:00:00-05:00",
+      "ticker": "IDXX",
+      "direction": "Upside",
+      "timeframe": "Hourly"
+    },
+    {
+      "time": "2026-12-10T10:00:00-05:00",
+      "ticker": "ERIE",
+      "direction": "Upside",
+      "timeframe": "Hourly"
+    },
+    {
+      "time": "2026-12-10T10:00:00-05:00",
+      "ticker": "ECL",
+      "direction": "Upside",
+      "timeframe": "Hourly"
+    },
     {
       "time": "2026-12-09T15:00:00-05:00",
       "ticker": "ISRG",
@@ -967,18 +1033,6 @@
       "ticker": "ASML",
       "direction": "Downside",
       "timeframe": "Hourly"
-    },
-    {
-      "time": "2026-12-02T15:00:00-05:00",
-      "ticker": "LVS",
-      "direction": "Upside",
-      "timeframe": "Daily"
-    },
-    {
-      "time": "2026-12-02T15:00:00-05:00",
-      "ticker": "UPS",
-      "direction": "Downside",
-      "timeframe": "Daily"
     }
   ]
 }
