@@ -221,7 +221,7 @@
           "chart": "Hourly",
           "result": "hit",
           "pnl": 0.08,
-          "note": "hit in the first minute"
+          "note": "target hit in the first minute"
         }
       ]
     },
@@ -440,7 +440,7 @@
           "chart": "Hourly",
           "result": "hit",
           "pnl": 0.08,
-          "note": "hit in the first minute"
+          "note": "target hit in the first minute"
         }
       ]
     }
