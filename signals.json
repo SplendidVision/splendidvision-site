@@ -1,7 +1,67 @@
 {
-  "updated": "2026-12-11T15:00:00-05:00",
+  "updated": "2026-12-11T16:00:00-05:00",
   "sample": false,
   "signals": [
+    {
+      "time": "2026-12-11T16:00:00-05:00",
+      "ticker": "PFG",
+      "direction": "Upside",
+      "timeframe": "Weekly"
+    },
+    {
+      "time": "2026-12-11T16:00:00-05:00",
+      "ticker": "PFG",
+      "direction": "Upside",
+      "timeframe": "Daily"
+    },
+    {
+      "time": "2026-12-11T16:00:00-05:00",
+      "ticker": "HAL",
+      "direction": "Upside",
+      "timeframe": "Daily"
+    },
+    {
+      "time": "2026-12-11T16:00:00-05:00",
+      "ticker": "NI",
+      "direction": "Upside",
+      "timeframe": "Daily"
+    },
+    {
+      "time": "2026-12-11T16:00:00-05:00",
+      "ticker": "PRU",
+      "direction": "Upside",
+      "timeframe": "Daily"
+    },
+    {
+      "time": "2026-12-11T16:00:00-05:00",
+      "ticker": "MET",
+      "direction": "Upside",
+      "timeframe": "Daily"
+    },
+    {
+      "time": "2026-12-11T16:00:00-05:00",
+      "ticker": "AEE",
+      "direction": "Upside",
+      "timeframe": "Daily"
+    },
+    {
+      "time": "2026-12-11T16:00:00-05:00",
+      "ticker": "MET",
+      "direction": "Upside",
+      "timeframe": "Weekly"
+    },
+    {
+      "time": "2026-12-11T16:00:00-05:00",
+      "ticker": "EVRG",
+      "direction": "Upside",
+      "timeframe": "Daily"
+    },
+    {
+      "time": "2026-12-11T16:00:00-05:00",
+      "ticker": "ALL",
+      "direction": "Upside",
+      "timeframe": "Daily"
+    },
     {
       "time": "2026-12-11T13:00:00-05:00",
       "ticker": "NFLX",
