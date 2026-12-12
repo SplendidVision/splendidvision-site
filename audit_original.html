@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Performance audit, original method (archived) · Splendidvision</title>
+<meta name="description" content="The Splendidvision performance audit as it stood after the Dec 11 close, under the method used until then. Archived and no longer updated.">
+<meta name="theme-color" content="#05070d">
+<link rel="canonical" href="https://splendidvision.com/audit_original.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Splendidvision">
+<meta property="og:url" content="https://splendidvision.com/audit_original.html">
+<meta property="og:title" content="Performance audit, original method (archived) · Splendidvision">
+<meta property="og:description" content="The audit as it stood after the Dec 11 close, before the method changed. Archived.">
+<meta property="og:image" content="https://splendidvision.com/og-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Same night-sky look as the home page. Chart-type colors are the validated dark-surface categorical set (blue, orange, aqua, yellow, magenta, violet; green is left out because green means a gain here). */
+  --bg: #05070d;
+  --panel: #0b101d;
+  --line: #1c2539;
+  --ink: #e9edf7;
+  --muted: #9aa5bd;
+  --accent: #e5b76f;
+  --up: #6fd8a4;
+  --down: #f0907f;
+  --c-hourly: #338ced;
+  --c-daily: #e76624;
+  --c-weekly: #00a888;
+  --c-monthly: #d28e05;
+  --c-2hour: #e24d8b;
+  --c-4hour: #9887ef;
+  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 1.0625rem; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.wrap { width: 100%; max-width: 1040px; margin-inline: auto; padding-inline: max(16px, 4vw); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 600; line-height: 1.15; text-wrap: balance; margin: 0; }
+h2 { font-size: clamp(1.6rem, 3.4vw, 2.1rem); }
+p { margin: 0; }
+
+/* Hero */
+.hero { position: relative; overflow: hidden; background: var(--bg); }
+#sky { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.hero-inner { position: relative; z-index: 1; padding-bottom: clamp(34px, 5vw, 48px); }
+.topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; padding-block: 16px 14px; }
+.wordmark { color: var(--ink); text-decoration: none; font-weight: 700; font-size: 1rem; letter-spacing: 0.32em; text-transform: uppercase; }
+.navlinks { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 0.95rem; }
+.navlinks a { color: var(--muted); text-decoration: none; }
+.navlinks a:hover { color: var(--ink); }
+.navlinks a[aria-current="page"] { color: var(--ink); border-bottom: 1px solid var(--accent); }
+.hero-copy { padding-top: clamp(2px, 1vw, 8px); max-width: 920px; }
+.eyebrow { margin-bottom: 6px; color: var(--accent); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; }
+.hero h1 { font-size: clamp(1.85rem, 4.6vw, 2.7rem); letter-spacing: -0.01em; }
+.lede { margin-top: 8px; color: #cdd5e6; font-size: clamp(0.98rem, 2vw, 1.08rem); max-width: 80ch; }
+
+/* Sections */
+.section { padding-block: clamp(40px, 7vw, 72px); }
+#results.section { padding-top: clamp(18px, 2.5vw, 26px); padding-bottom: clamp(36px, 5vw, 56px); }
+.sr-only-h { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; }
+.toolbar .chips { margin: 0; }
+.toolbar .meta { flex: 1 1 320px; text-align: right; font-size: 0.9rem; }
+@media (max-width: 700px) { .toolbar .meta { text-align: left; } }
+.section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 24px; margin-bottom: 18px; }
+.meta { color: var(--muted); font-size: 0.95rem; font-variant-numeric: tabular-nums; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.chip { font: inherit; font-size: 0.92rem; color: var(--muted); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; min-height: 36px; cursor: pointer; font-variant-numeric: tabular-nums; }
+.chip:hover { color: var(--ink); border-color: #3a4560; }
+.chip[aria-pressed="true"] { color: #1a1205; background: var(--accent); border-color: var(--accent); font-weight: 600; }
+.view-note { margin: 10px 0 14px; color: var(--muted); font-size: 0.86rem; line-height: 1.5; }
+.archived { padding-top: 22px; }
+.archived .note { margin-bottom: 0; }
+.archived a { color: var(--accent); text-underline-offset: 3px; }
+.note { margin-bottom: 16px; padding: 12px 14px; border: 1px dashed #5b4a2a; border-radius: 8px; color: #e8d3a8; background: rgba(229, 183, 111, 0.07); font-size: 0.95rem; }
+
+.panel { padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); min-width: 0; }
+.panel h3 { font-family: var(--font-body); font-size: 0.9rem; font-weight: 600; color: var(--muted); letter-spacing: 0.02em; }
+.panel h3.big { font-family: var(--font-display); font-size: 1.15rem; color: var(--ink); letter-spacing: 0; }
+.panel .sub { margin-top: 2px; color: var(--muted); font-size: 0.85rem; }
+.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 980px) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.num { font-variant-numeric: tabular-nums; }
+.pos { color: var(--up); }
+.neg { color: var(--down); }
+.hero-num { margin-top: 8px; font-size: 2.4rem; line-height: 1.1; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.kpi-sub { margin-top: 8px; color: #c3ccdf; font-size: 0.9rem; }
+.kpi-sub.dim { color: var(--muted); }
+.donut-row { display: flex; align-items: center; gap: 14px; margin-top: 8px; }
+.donut-row svg { flex: none; }
+.legend-col { display: grid; gap: 6px; font-size: 0.9rem; color: #c3ccdf; }
+.legend-col > div { white-space: nowrap; }
+.legend-col b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.sw { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 7px; vertical-align: 0; }
+.dim { color: var(--muted); }
+.vs { margin-top: 14px; display: grid; gap: 14px; }
+.vs-line { display: flex; justify-content: space-between; font-size: 0.92rem; color: #c3ccdf; }
+.vs-line b { font-variant-numeric: tabular-nums; }
+.track { margin-top: 6px; height: 9px; border-radius: 5px; background: #172036; overflow: hidden; }
+.fill { height: 100%; border-radius: 5px; }
+
+.stack { display: grid; gap: 14px; margin-top: 14px; }
+.main-grid { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 14px; align-items: stretch; }
+.main-grid.even { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.calls { list-style: none; margin: 10px 0 0; padding: 0; }
+.call { display: flex; align-items: center; gap: 12px; padding: 9px 0; border-top: 1px solid #141b2d; }
+.res { flex: none; width: 78px; text-align: center; padding: 3px 0; border-radius: 999px; font-size: 0.8rem; font-weight: 700; white-space: nowrap; border: 1px solid transparent; }
+.res.hit { color: var(--up); background: rgba(111, 216, 164, 0.1); border-color: rgba(111, 216, 164, 0.35); }
+.res.miss { color: var(--down); background: rgba(240, 144, 127, 0.1); border-color: rgba(240, 144, 127, 0.35); }
+.call .who { flex: 1; min-width: 0; }
+.call .who b { letter-spacing: 0.04em; }
+.call .who span, .call .amt span { display: block; color: var(--muted); font-size: 0.82rem; line-height: 1.35; }
+.call .amt { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.call .amt b { font-size: 1rem; }
+
+.chart-panel { display: flex; flex-direction: column; }
+.bars-scroll { margin-top: 12px; overflow-x: auto; padding: 0 4px 4px; flex: 1 1 auto; min-height: 0; }
+.bars { position: relative; display: flex; gap: 3px; min-width: 100%; }
+.bcol { flex: 1 1 0; min-width: 28px; }
+.bplot { position: relative; height: 210px; }
+.zero { position: absolute; left: 0; right: 0; height: 1px; background: #33405e; }
+.bar { position: absolute; left: 50%; width: min(48px, 70%); transform: translateX(-50%); min-height: 2px; }
+.blabel { position: absolute; left: -4px; right: -4px; text-align: center; font-size: 0.72rem; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bdate { margin-top: 6px; text-align: center; color: var(--muted); font-size: 0.78rem; line-height: 1.3; white-space: nowrap; }
+.bdate .wd { display: block; font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; }
+.bdate .dt { display: block; color: #c3ccdf; }
+.bdate .hr { display: block; margin-top: 1px; font-size: 0.66rem; font-variant-numeric: tabular-nums; }
+.foot-line { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; color: var(--muted); font-size: 0.85rem; }
+details.tbl { margin-top: 10px; color: var(--muted); font-size: 0.85rem; }
+details.tbl summary { cursor: pointer; width: fit-content; }
+.tbl-scroll { margin-top: 8px; max-height: 240px; overflow: auto; }
+details.tbl table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+details.tbl th, details.tbl td { text-align: left; padding: 4px 8px 4px 0; border-bottom: 1px solid #141b2d; font-weight: 400; white-space: nowrap; }
+details.tbl th { color: var(--ink); font-weight: 600; }
+details.tbl thead th { position: sticky; top: 0; background: var(--panel); }
+
+/* Calendar */
+.cal-panel { display: flex; flex-direction: column; }
+.cal-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+.cal-nav { display: flex; align-items: center; gap: 6px; }
+.cal-btn { display: grid; place-items: center; width: 36px; height: 36px; padding: 0; color: var(--muted); background: transparent; border: 1px solid var(--line); border-radius: 999px; cursor: pointer; }
+.cal-btn:hover:not(:disabled) { color: var(--ink); border-color: #3a4560; }
+.cal-btn:disabled { opacity: 0.35; cursor: default; }
+.cal-btn svg { width: 12px; height: 12px; }
+.cal-month { min-width: 8.6em; text-align: center; font-weight: 600; font-size: 0.95rem; }
+table.cal { width: calc(100% + 8px); margin: 6px -4px 0; table-layout: fixed; border-collapse: separate; border-spacing: 4px; font-variant-numeric: tabular-nums; }
+table.cal th { padding: 2px 0 3px; color: var(--muted); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; text-align: center; }
+table.cal td { height: 64px; padding: 5px 6px; vertical-align: top; border: 1px solid transparent; border-radius: 8px; }
+table.cal td.empty, table.cal td.has { padding: 0; }
+table.cal td.none { background: rgba(255, 255, 255, 0.02); border-color: #121a2b; }
+table.cal td.gain { border-color: rgba(111, 216, 164, 0.24); }
+table.cal td.loss { border-color: rgba(240, 144, 127, 0.24); }
+table.cal td.flat { background: rgba(255, 255, 255, 0.04); border-color: #26324c; }
+table.cal td.latest { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.cal .cb { display: block; width: 100%; height: 62px; margin: 0; padding: 5px 6px; font: inherit; color: inherit; text-align: left; background: none; border: 0; border-radius: 7px; cursor: pointer; }
+.cal .cb:hover { background: rgba(255, 255, 255, 0.05); }
+.cal .cb:focus-visible { outline-offset: -3px; }
+table.cal td.sel { box-shadow: inset 0 0 0 2px var(--ink); }
+table.cal td.latest.sel { box-shadow: 0 0 0 1px var(--accent), inset 0 0 0 2px var(--ink); }
+.cal .cd { display: block; color: #aab4cb; font-size: 0.72rem; line-height: 1.1; }
+.cal td.none .cd { color: #6c768d; }
+.cal .cp { display: block; margin-top: 4px; font-size: 0.95rem; font-weight: 700; line-height: 1.15; text-align: center; }
+.cal .cn { display: block; margin-top: 2px; color: #aab4cb; font-size: 0.68rem; line-height: 1.2; text-align: center; white-space: nowrap; }
+.cal td.gain .cp { color: var(--up); }
+.cal td.loss .cp { color: var(--down); }
+.cal-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin: 10px 0 12px; color: var(--muted); font-size: 0.78rem; }
+.cal-legend .lsw { display: inline-block; width: 13px; height: 13px; margin-right: 5px; border: 1px solid; border-radius: 4px; vertical-align: -2px; }
+.cal-panel .foot-line { margin-top: auto; }
+
+.rate-list { display: grid; gap: 12px; margin-top: 12px; }
+.rate-head { display: flex; justify-content: space-between; align-items: center; font-size: 0.95rem; }
+.rate-head b { font-variant-numeric: tabular-nums; }
+.rate-sub { margin-top: 4px; color: var(--muted); font-size: 0.82rem; font-variant-numeric: tabular-nums; }
+.rule { margin: 16px 0 12px; border: 0; border-top: 1px solid var(--line); }
+
+/* Day detail */
+.day-stats { display: flex; flex-wrap: wrap; gap: 8px 32px; margin-top: 12px; }
+.day-stat span { display: block; color: var(--muted); font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.4; }
+.day-stat b { display: block; font-size: 1.55rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.rate-list.day-types { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px 28px; }
+.day-note { margin-top: 12px; color: var(--muted); font-size: 0.9rem; }
+.day-sub2 { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); }
+
+/* Method */
+.method { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.method li { padding: 18px 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+.method h3 { font-size: 1.15rem; margin-bottom: 6px; }
+.method p { color: #c3ccdf; font-size: 0.97rem; }
+
+/* Disclaimer and footer */
+.disclaimer { border-top: 1px solid var(--line); padding-block: 36px; }
+.disclaimer h2 { font-size: 1.15rem; margin-bottom: 10px; }
+.disclaimer p { color: var(--muted); font-size: 0.95rem; max-width: 84ch; }
+.disclaimer p + p { margin-top: 10px; }
+footer { border-top: 1px solid var(--line); padding-block: 26px 40px; color: var(--muted); font-size: 0.9rem; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+
+@media (min-width: 981px) { .kpis { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr); } .donut-row { gap: 10px; } .donut-row svg { width: 80px; height: 80px; } .legend-col { font-size: 0.86rem; } }
+@media (min-width: 521px) and (max-width: 600px) { .donut-row { gap: 12px; } .donut-row svg { width: 72px; height: 72px; } .legend-col { font-size: 0.82rem; } }
+@media (max-width: 860px) { .main-grid, .main-grid.even { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 520px) {
+  .hero-num { font-size: 1.9rem; }
+  .panel { padding: 14px; }
+  table.cal { width: calc(100% + 4px); margin-inline: -2px; border-spacing: 2px; }
+  table.cal td { height: 58px; padding: 4px 3px; border-radius: 6px; }
+  table.cal td.has { padding: 0; }
+  .cal .cb { height: 56px; padding: 4px 3px; border-radius: 5px; }
+  .day-stat b { font-size: 1.3rem; }
+  .day-stats { gap: 8px 22px; }
+  .cal .cd { font-size: 0.68rem; }
+  .cal .cp { font-size: 0.8rem; }
+  .cal .cn { font-size: 0.6rem; }
+  .cal-month { min-width: 7.6em; }
+  .call { gap: 8px; }
+  .res { width: 64px; font-size: 0.72rem; }
+  .call .amt { max-width: 96px; white-space: normal; }
+  .lede { display: none; }
+  /* Profit and average side by side, then the two wider panels full width */
+  .kpi-profit { order: 1; }
+  .kpi-avg { order: 2; }
+  .kpi-rate { order: 3; grid-column: 1 / -1; }
+  .kpi-vs { order: 4; grid-column: 1 / -1; }
+}
+</style>
+<link rel="stylesheet" href="site.css?v=20261206a">
+<noscript><style>[data-menu]{display:none}.menu-fallback{display:inline!important}</style></noscript>
+<script src="analytics.js?v=20261206a" defer></script>
+<script src="site.js?v=20261206a" defer></script>
+</head>
+<body>
+
+<header class="hero" id="top">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="wrap hero-inner">
+    <nav class="topbar" aria-label="Primary">
+      <a class="wordmark" href="index.html" data-track="nav_wordmark">Splendidvision</a>
+      <div class="navlinks">
+        <a class="nav-home" href="index.html" data-track="nav_home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg>Home</a>
+        <a href="index.html#signals" data-track="nav_signals">Signals</a>
+        <a href="audit.html" aria-current="page">Audit</a>
+        <div class="menu-group">
+          <div class="menu" data-menu>
+            <button class="menu-btn" type="button" aria-expanded="false" aria-controls="tools-menu">Tools <svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <div class="menu-list" id="tools-menu" hidden>
+              <a href="expectancy.html" data-track="nav_tools_expectancy"><strong>Trading Expectancy Calculator</strong><span>What a win rate is really worth</span></a>
+              <a href="levels.html" data-track="nav_tools_levels"><strong>Pivot &amp; Fibonacci Levels</strong><span>Reference levels from the last completed day, week or month</span></a>
+              <hr class="menu-sep">
+              <a class="menu-all" href="tools.html" data-track="nav_tools_all">All tools</a>
+            </div>
+          </div>
+          <a class="menu-fallback" href="tools.html" data-track="nav_tools_all">Tools</a>
+          <div class="menu" data-menu="games">
+            <button class="menu-btn" type="button" aria-expanded="false" aria-controls="games-menu">Games <svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <div class="menu-list" id="games-menu" hidden>
+              <a href="falcon.html" data-track="nav_games_falcon"><strong>Falcon Flappy</strong><span>Fly the candles, catch the tickers</span></a>
+              <a href="nvda-run.html" data-track="nav_games_nvda"><strong>NVDA World Run</strong><span>Run the live chart, grab the dollars</span></a>
+              <a href="spx-outbreak.html" data-track="nav_games_spx"><strong>SPX Outbreak</strong><span>Shoot the viruses, wave after wave</span></a>
+              <hr class="menu-sep">
+              <a class="menu-all" href="games.html" data-track="nav_games_all">All games</a>
+            </div>
+          </div>
+          <a class="menu-fallback" href="games.html" data-track="nav_games_all">Games</a>
+          <div class="menu" data-menu="knowledge">
+            <button class="menu-btn" type="button" aria-expanded="false" aria-controls="knowledge-menu">Knowledge <svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <div class="menu-list" id="knowledge-menu" hidden>
+              <a href="faq.html" data-track="nav_knowledge_faq"><strong>Trading FAQ</strong><span>Plain answers to common trading questions</span></a>
+              <a href="glossary.html" data-track="nav_knowledge_glossary"><strong>Trading Glossary</strong><span>Options and chart terms, with pictures</span></a>
+            </div>
+          </div>
+          <a class="menu-fallback" href="faq.html" data-track="nav_knowledge_faq">Knowledge</a>
+        </div>
+      </div>
+    </nav>
+    <div class="hero-copy">
+      <p class="eyebrow">Performance audit · archived</p>
+      <h1>Every call, scored in the open.</h1>
+      <p class="lede">Every call the scan posted through Dec 11 was checked afterwards against real prices.</p>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap archived">
+    <div class="note" id="archived-note" role="note"><strong>Archived page.</strong> This is the audit as it stood after the close on Dec 11, 2026, under the method used until then. It is kept as it was and is no longer updated. The current audit counts calls differently and says how. <a href="audit.html" data-track="click_audit_current">See the current audit &rarr;</a></div>
+  </div>
+  <section class="wrap section" id="results" aria-labelledby="results-h">
+    <h2 class="sr-only-h" id="results-h">Results</h2>
+    <div class="toolbar">
+      <div class="chips" id="views" role="group" aria-label="Which calls to include" hidden></div>
+      <p class="meta" id="meta" aria-live="polite">Loading the audit…</p>
+    </div>
+    <p class="view-note"><span id="view-note"></span> <a href="#method" data-track="click_method_note">How calls are scored</a></p>
+    <div class="note" id="error" hidden></div>
+    <noscript><p class="view-note">The audit needs JavaScript to draw its charts. Follow <a href="https://x.com/SpIendidVision">@SpIendidVision on X</a> for updates, or go back to the <a href="index.html">home page</a>.</p></noscript>
+
+    <div id="board" hidden>
+      <div class="kpis">
+        <div class="panel kpi-profit">
+          <h3 id="k-profit-h">Profit on $10,000</h3>
+          <div class="hero-num" id="k-profit"></div>
+          <p class="kpi-sub" id="k-profit-sub"></p>
+        </div>
+        <div class="panel kpi-rate">
+          <h3>Target hit rate</h3>
+          <div class="donut-row">
+            <svg width="96" height="96" viewBox="0 0 104 104" role="img" id="donut"></svg>
+            <div class="legend-col" id="donut-legend"></div>
+          </div>
+          <p class="kpi-sub" id="k-ended" hidden></p>
+        </div>
+        <div class="panel kpi-vs">
+          <h3>Average target hit vs average miss</h3>
+          <div class="vs" id="vs"></div>
+        </div>
+        <div class="panel kpi-avg">
+          <h3>Average per call</h3>
+          <div class="hero-num" id="k-avg"></div>
+          <p class="kpi-sub" id="k-avg-sub"></p>
+        </div>
+      </div>
+
+      <div class="stack">
+        <div class="main-grid even">
+          <div class="panel chart-panel">
+            <h3 class="big">Daily results</h3>
+            <p class="sub" id="days-sub"></p>
+            <div class="bars-scroll"><div class="bars" id="bars" role="img" aria-label="Profit per scan day"></div></div>
+            <div class="foot-line"><span id="week-total"></span><span id="week-pos"></span></div>
+            <details class="tbl"><summary data-track="audit_open_table">View all days as a table</summary>
+              <div class="tbl-scroll" tabindex="0" role="region" aria-label="Every scored day, newest first">
+                <table><thead><tr><th scope="col">Day</th><th scope="col">Scored</th><th scope="col">Target hits</th><th scope="col">Misses</th><th scope="col">Target hit rate</th><th scope="col" id="th-profit">Profit</th></tr></thead><tbody id="days-table"></tbody></table>
+              </div>
+            </details>
+          </div>
+          <div class="panel cal-panel">
+            <div class="cal-head">
+              <div>
+                <h3 class="big">Calendar</h3>
+                <p class="sub" id="cal-sub"></p>
+              </div>
+              <div class="cal-nav">
+                <button type="button" class="cal-btn" id="cal-prev" aria-label="Previous month" data-track="audit_cal_prev"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M7 1 3 5l4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                <span class="cal-month" id="cal-month" aria-live="polite"></span>
+                <button type="button" class="cal-btn" id="cal-next" aria-label="Next month" data-track="audit_cal_next"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M3 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              </div>
+            </div>
+            <table class="cal" id="cal" aria-labelledby="cal-month"></table>
+            <p class="cal-legend" id="cal-legend"><span><i class="lsw" style="background:rgba(111,216,164,0.2);border-color:rgba(111,216,164,0.5)"></i>Gain</span><span><i class="lsw" style="background:rgba(240,144,127,0.2);border-color:rgba(240,144,127,0.5)"></i>Loss</span><span>Darker means a bigger day</span><span>Under the profit: target hits out of calls scored</span><span><i class="lsw" style="border-color:var(--accent)"></i>Latest day</span></p>
+            <div class="foot-line"><span id="best"></span><span id="worst"></span><span id="cal-pos"></span></div>
+          </div>
+        </div>
+        <div class="panel day-panel" id="day-panel" aria-labelledby="day-h">
+          <h3 class="big" id="day-h">Day detail</h3>
+          <p class="sub" id="day-sub" aria-live="polite"></p>
+          <div class="day-stats" id="day-stats"></div>
+          <div id="day-types-box" hidden>
+            <p class="sub day-sub2" id="day-sub2">Target hits by chart on this day · profit</p>
+            <div class="rate-list day-types" id="day-types"></div>
+          </div>
+          <p class="day-note" id="day-note" hidden></p>
+        </div>
+        <div class="main-grid">
+          <div class="panel">
+            <h3 class="big">Latest calls</h3>
+            <p class="sub" id="latest-sub">Most recently scored, newest first · profit on each call</p>
+            <ul class="calls" id="calls"></ul>
+          </div>
+          <div class="panel">
+            <h3 class="big">Target hit rate by chart</h3>
+            <p class="sub" id="chart-sub">Scored calls · profit</p>
+            <div class="rate-list" id="by-chart"></div>
+            <hr class="rule">
+            <h3>By direction</h3>
+            <div class="rate-list" id="by-dir"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" id="method" aria-labelledby="method-h" style="padding-top:0">
+    <div class="section-head"><h2 id="method-h">How calls are scored</h2></div>
+    <ol class="method">
+      <li>
+        <h3>Recorded when posted</h3>
+        <p>Each call is logged with its ticker, direction, chart and the price at the time of the scan, before anyone can know how it turns out.</p>
+      </li>
+      <li>
+        <h3>Scored against real prices</h3>
+        <p>A call is a target hit when price reaches the level the system projected for it before the call's deadline, judged on one-minute prices. Deadlines are a little over an hour for hourly calls, the next trading day for daily, the following Friday for weekly, and the end of the next month for monthly.</p>
+      </li>
+      <li>
+        <h3>Misses are closed, not hidden</h3>
+        <p>A call that has not reached its target by its deadline is closed at the last price before it. Every miss counts at that price, so a miss can be a small loss, a large one, or occasionally a small gain. A miss that closes in profit is still a miss, and is noted as closed in profit.</p>
+      </li>
+      <li>
+        <h3 id="money-h">A $10,000 account, before costs</h3>
+        <p id="money-p">Upside calls are scored as buys and Downside calls as short sales, in a hypothetical account that starts at $10,000 and stays fully invested. Each scan splits the free cash evenly across its new calls, and cash returns when a call closes. Downside profit is measured on the entry value. Commissions, fees, borrowing costs, taxes and slippage are not included.</p>
+      </li>
+      <li>
+        <h3>Where the prices come from</h3>
+        <p>From Dec 1 the prices come from Schwab market data and include pre-market and after-hours trades. Earlier days used regular-hours data from another provider.</p>
+      </li>
+      <li>
+        <h3>Open calls wait</h3>
+        <p>Calls whose deadline has not come yet, such as monthly calls, stay open and are counted once they settle. They are never counted as target hits in advance.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="disclaimer" aria-labelledby="disc-h">
+    <div class="wrap">
+      <h2 id="disc-h">Important</h2>
+      <p>These are hypothetical results. Splendidvision calculated them after the fact from the calls its automated scan posted and from third-party market data. <span id="disc-money">They assume a hypothetical $10,000 account in which all cash is invested in the calls of each scan, with every call entered at the posted price and closed at the projected level or at the deadline.</span> Nobody traded these calls exactly as shown, and real trading would be affected by timing, liquidity, spreads, commissions, fees and taxes.</p>
+      <p>The sample is small and covers a short period. Past results do not predict future results, and trading involves a risk of loss. Nothing on this page is investment, legal or tax advice, or an offer to buy or sell any security. Do your own research and speak with a licensed professional before you make decisions.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><a href="index.html" data-track="click_home_footer">&larr; Back to home</a></span>
+    <span>&copy; 2026 Splendidvision · <a href="tools.html" data-track="click_tools_footer">Tools</a> · <a href="privacy.html" data-track="click_privacy_footer">Privacy</a></span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var CONFIG = { AUDIT_URL: 'audit_original.json', LATEST_DAYS: 7 };
+  var COLORS = { Hourly: 'var(--c-hourly)', '2 Hour': 'var(--c-2hour)', '4 Hour': 'var(--c-4hour)', Daily: 'var(--c-daily)', Weekly: 'var(--c-weekly)', Monthly: 'var(--c-monthly)' };
+  var MINUS = '−';
+  var doc = null, view = 'all';
+
+  /* Money wording. An audit.json with start_capital is figured on one $10,000 account; an older one is figured per $100 call, so the page
+     falls back to the old wording for it. The static text in the page is the account wording. */
+  var ACCT = true;
+  var LABELS = {
+    acct: {
+      hero: 'Profit on $10,000', th: 'Profit', daysSub: 'Profit each day', on: '', per: 'per call',
+      sub2: 'Target hits by chart on this day · profit', latest: 'Most recently scored, newest first · profit on each call', chart: 'Scored calls · profit',
+      methodH: 'A $10,000 account, before costs',
+      methodP: 'Upside calls are scored as buys and Downside calls as short sales, in a hypothetical account that starts at $10,000 and stays fully invested. Each scan splits the free cash evenly across its new calls, and cash returns when a call closes. Downside profit is measured on the entry value. Commissions, fees, borrowing costs, taxes and slippage are not included.',
+      disc: 'They assume a hypothetical $10,000 account in which all cash is invested in the calls of each scan, with every call entered at the posted price and closed at the projected level or at the deadline.'
+    },
+    per100: {
+      hero: 'Profit on $100 calls', th: 'Profit per $100', daysSub: 'Profit on $100 calls', on: ' on $100 calls', per: 'per $100 call',
+      sub2: 'Target hits by chart on this day · profit per $100', latest: 'Most recently scored, newest first · per $100', chart: 'Scored calls · profit per $100',
+      methodH: '$100 per call, before costs',
+      methodP: 'Upside calls are scored as buys and Downside calls as short sales, $100 each. Downside profit is measured on the $100 entry value. Commissions, fees, borrowing costs, taxes and slippage are not included.',
+      disc: 'They assume a $100 position in every call, entered at the posted price and closed at the projected level or at the deadline.'
+    }
+  };
+  var LBL = LABELS.acct;
+  function setLabels() {
+    ACCT = !!doc && typeof doc.start_capital === 'number' && doc.start_capital > 0;
+    LBL = ACCT ? LABELS.acct : LABELS.per100;
+    if (ACCT) LBL.hero = 'Profit on ' + usd0(doc.start_capital);
+    $('k-profit-h').textContent = LBL.hero; $('th-profit').textContent = LBL.th; $('day-sub2').textContent = LBL.sub2;
+    $('latest-sub').textContent = LBL.latest; $('chart-sub').textContent = LBL.chart;
+    $('money-h').textContent = LBL.methodH; $('money-p').textContent = LBL.methodP; $('disc-money').textContent = LBL.disc;
+  }
+
+  function $(id) { return document.getElementById(id); }
+  function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; }
+  function clear(n) { n.textContent = ''; }
+  function money(v, plus) {
+    if (v === null || v === undefined || isNaN(v)) return '–';
+    var s = '$' + Math.abs(v).toFixed(2);
+    if (v < 0) return MINUS + s;
+    return (plus === false ? '' : '+') + s;
+  }
+  function usd0(v) { return '$' + String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function retText(v) { return (v < 0 ? MINUS : '+') + Math.abs(v).toFixed(2) + '%'; }
+  function tone(v) { return v > 0 ? 'pos' : (v < 0 ? 'neg' : ''); }
+  function pct(v) { return v === null || v === undefined ? '–' : v.toFixed(1) + '%'; }
+  var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  function dayText(iso) { var p = iso.slice(0, 10).split('-'); return MONTHS[+p[1] - 1] + ' ' + (+p[2]); }
+  var WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+  var MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  function weekdayOf(iso) { return (new Date(Date.UTC(+iso.slice(0, 4), +iso.slice(5, 7) - 1, +iso.slice(8, 10))).getUTCDay() + 6) % 7; } /* Monday = 0 */
+  function monthIndex(iso) { return (+iso.slice(0, 4)) * 12 + (+iso.slice(5, 7) - 1); }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function plusMoney(v) { return (v < 0 ? MINUS : '+') + Math.abs(v).toFixed(2); }
+  function clock(hhmm) { var h = +hhmm.slice(0, 2), m = hhmm.slice(3, 5); return ((h + 11) % 12 + 1) + ':' + m + ' ' + (h >= 12 ? 'PM' : 'AM'); }
+  function callText(iso) { return dayText(iso) + ', ' + clock(iso.slice(11, 16)); }
+  function updatedText(iso) {
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return '';
+    return new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }).format(d) + ' ET';
+  }
+  function plural(n, one, many) { return n + ' ' + (n === 1 ? one : many); }
+  /* Days saved before the daily job began counting hits and misses carry only calls and profit. */
+  function hasSplit(d) { return typeof d.hits === 'number' && typeof d.misses === 'number' && d.hits + d.misses > 0; }
+  function dayRate(d) { return d.hits + d.misses ? 100 * d.hits / (d.hits + d.misses) : null; }
+  function splitText(d) { return plural(d.hits, 'target hit', 'target hits') + ' and ' + plural(d.misses, 'miss', 'misses') + ' (' + Math.round(dayRate(d)) + '%)'; }
+
+  function renderMeta() {
+    var v = doc.views[view], bits = [];
+    if (doc.scored_through) bits.push('Scored through ' + dayText(doc.scored_through));
+    if (doc.updated) bits.push('updated ' + updatedText(doc.updated));
+    $('meta').textContent = bits.join(' · ') + (bits.length ? ' · ' : '') + 'archived, no longer updated';
+    var all = doc.views.all, cur = doc.views.current;
+    if (view === 'all') {
+      $('view-note').textContent = 'Every call the scan has posted since ' + dayText(doc.first_day) + ', scored the same way. The first two days (Nov 19–20) came before the minimum-distance rule added on Nov 20, so they include some very small targets that are no longer posted. Switch to “Under the Dec 11 filters” to see all days with that rule applied.';
+    } else {
+      $('view-note').textContent = 'The scan’s minimum-distance rule as of Dec 11 (a target at least $0.20 from the call price, or more than 1% away; SPX exempt) applied to every call, earlier days included. ' + plural(all.calls - cur.calls, 'call is', 'calls are') + ' left out.';
+    }
+  }
+
+  function renderKpis(v) {
+    var p = $('k-profit'); p.textContent = money(v.profit); p.className = 'hero-num ' + tone(v.profit);
+    var ps = $('k-profit-sub'); clear(ps);
+    if (ACCT && v.lifetime && typeof v.lifetime.return_pct === 'number') { ps.appendChild(el('b', tone(v.lifetime.return_pct), retText(v.lifetime.return_pct) + ' return')); ps.appendChild(document.createTextNode(' · ')); }
+    ps.appendChild(document.createTextNode('across ' + plural(v.settled, 'scored call', 'scored calls') + (v.open ? ' (' + v.open + ' still open)' : '') + ', before costs'));
+
+    /* The donut has up to three parts: target hits, misses that closed in profit, other misses. An older audit.json has no count of
+       profitable misses, and a view with none shows the two-part donut as before. */
+    var C = 2 * Math.PI * 44, gap = 2;
+    var mip = typeof v.misses_in_profit === 'number' ? Math.max(0, Math.min(v.misses_in_profit, v.misses)) : 0;
+    var parts = [['#6fd8a4', v.hits], ['#ffd166', mip], ['#f0907f', v.misses - mip]].filter(function (r) { return r[1] > 0; });
+    var svg = $('donut'); clear(svg);
+    svg.setAttribute('aria-label', 'Target hit rate ' + pct(v.hit_rate) + ': ' + plural(v.hits, 'target hit', 'target hits') + ', ' +
+      (mip ? plural(mip, 'miss', 'misses') + ' closed in profit and ' + plural(v.misses - mip, 'other miss', 'other misses') : plural(v.misses, 'miss', 'misses')) +
+      ' out of ' + v.settled + ' scored calls');
+    var g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    g.setAttribute('transform', 'rotate(-90 52 52)'); g.setAttribute('fill', 'none'); g.setAttribute('stroke-width', '12');
+    function arc(color, from, len) {
+      if (len <= 0) return;
+      var c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      c.setAttribute('cx', 52); c.setAttribute('cy', 52); c.setAttribute('r', 44); c.setAttribute('stroke', color);
+      c.setAttribute('stroke-dasharray', Math.max(len, 0.1) + ' ' + C); c.setAttribute('stroke-dashoffset', -from);
+      g.appendChild(c);
+    }
+    if (parts.length === 1) { arc(parts[0][0], 0, C); }
+    else { var at = 0; parts.forEach(function (r) { var len = r[1] / v.settled * C; arc(r[0], at, Math.max(len - gap, Math.min(len, 1.5))); at += len; }); }
+    svg.appendChild(g);
+    var t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    t.setAttribute('x', 52); t.setAttribute('y', 58); t.setAttribute('text-anchor', 'middle'); t.setAttribute('fill', '#e9edf7');
+    t.setAttribute('style', 'font-size:19px;font-weight:700;font-family:Source Sans 3,system-ui,sans-serif');
+    t.textContent = v.hit_rate === null ? '–' : v.hit_rate.toFixed(1) + '%';
+    svg.appendChild(t);
+    var lg = $('donut-legend'); clear(lg);
+    (mip ? [['#6fd8a4', v.hits, 'target hits'], ['#ffd166', mip, 'closed in profit'], ['#f0907f', v.misses - mip, 'other misses']].filter(function (r, i) { return i < 2 || r[1] > 0; })
+         : [['#6fd8a4', v.hits, 'target hits'], ['#f0907f', v.misses, 'misses']]).forEach(function (r) {
+      var d = el('div'); var s = el('span', 'sw'); s.style.background = r[0]; d.appendChild(s);
+      d.appendChild(el('b', '', String(r[1]))); d.appendChild(document.createTextNode(' ' + r[2])); lg.appendChild(d);
+    });
+    lg.appendChild(el('div', 'dim', 'of ' + v.settled + ' scored'));
+    var ep = $('k-ended'); clear(ep); ep.hidden = !mip;
+    if (mip) {
+      ep.appendChild(el('b', '', (v.hits + mip) + ' of ' + v.settled));
+      ep.appendChild(document.createTextNode(' ended in profit (' + pct(100 * (v.hits + mip) / v.settled) + ')'));
+    }
+
+    var vs = $('vs'); clear(vs);
+    var top = Math.max(Math.abs(v.avg_hit || 0), Math.abs(v.avg_miss || 0)) || 1;
+    [['Average target hit', v.avg_hit, '#6fd8a4'], ['Average miss', v.avg_miss, '#f0907f']].forEach(function (r) {
+      var box = el('div'), line = el('div', 'vs-line'), val = el('b', tone(r[1]), money(r[1]));
+      line.appendChild(el('span', '', r[0])); line.appendChild(val); box.appendChild(line);
+      var tr = el('div', 'track'), f = el('div', 'fill'); f.style.width = (Math.abs(r[1] || 0) / top * 100) + '%'; f.style.background = r[2];
+      tr.appendChild(f); box.appendChild(tr); vs.appendChild(box);
+    });
+    vs.appendChild(el('p', 'rate-sub', LBL.per));
+
+    var a = $('k-avg'); a.textContent = money(v.avg_per_call); a.className = 'hero-num ' + tone(v.avg_per_call);
+    $('k-avg-sub').textContent = LBL.per + (v.avg_minutes_to_target ? ' · ' + v.avg_minutes_to_target + ' min on average to reach a target' : '');
+  }
+
+  function renderCalls(v) {
+    var ul = $('calls'); clear(ul);
+    if (!v.latest.length) { ul.appendChild(el('li', 'dim', 'No scored calls yet.')); return; }
+    v.latest.forEach(function (c) {
+      var li = el('li', 'call');
+      li.appendChild(el('span', 'res ' + c.result, c.result === 'hit' ? 'Target hit' : 'Miss'));
+      var who = el('div', 'who'); who.appendChild(el('b', '', c.ticker));
+      var arrow = c.direction === 'Upside' ? '▲ ' : '▼ ';
+      who.appendChild(el('span', '', arrow + c.direction + ' · ' + c.chart + ' · ' + callText(c.time)));
+      li.appendChild(who);
+      var amt = el('div', 'amt'); amt.appendChild(el('b', tone(c.pnl), money(c.pnl))); amt.appendChild(el('span', '', c.note));
+      li.appendChild(amt); ul.appendChild(li);
+    });
+  }
+
+  function dayLine(id, label, d) {
+    var s = $(id); clear(s);
+    if (!d) return;
+    s.appendChild(document.createTextNode(label + ' ' + dayText(d.date) + ' ')); s.appendChild(el('b', tone(d.profit), money(d.profit)));
+  }
+
+  function renderDays(v) {
+    var wrap = $('bars'); clear(wrap);
+    var all = v.daily.slice().sort(function (a, b) { return a.date < b.date ? -1 : (a.date > b.date ? 1 : 0); });
+    var days = all.slice(-CONFIG.LATEST_DAYS);
+    $('days-sub').textContent = LBL.daysSub + (days.length && days.every(hasSplit) ? ', target hit rate under each date' : '') + ' · ' + (all.length > days.length ? 'latest ' + days.length + ' of ' + all.length + ' scan days' : plural(days.length, 'scan day', 'scan days'));
+    var tb = $('days-table'); clear(tb);
+    all.slice().reverse().forEach(function (d) {
+      var sp = hasSplit(d), tr = el('tr'); tr.appendChild(el('th', '', WEEKDAYS[weekdayOf(d.date)] + ' ' + dayText(d.date))); tr.appendChild(el('td', '', String(d.settled)));
+      tr.appendChild(el('td', '', sp ? String(d.hits) : '–')); tr.appendChild(el('td', '', sp ? String(d.misses) : '–')); tr.appendChild(el('td', '', sp ? pct(dayRate(d)) : '–'));
+      tr.appendChild(el('td', '', money(d.profit))); tb.appendChild(tr);
+    });
+    var cents = 0, pos = 0;
+    days.forEach(function (d) { cents += Math.round(d.profit * 100); if (d.profit > 0) pos++; });
+    var wt = $('week-total'), wp = $('week-pos'); clear(wt); clear(wp);
+    if (days.length) {
+      wt.appendChild(document.createTextNode('Last ' + plural(days.length, 'day', 'days') + ' ')); wt.appendChild(el('b', tone(cents), money(cents / 100)));
+      wp.textContent = pos + ' of ' + days.length + ' positive';
+    }
+    if (!days.length) { wrap.textContent = 'No scored days yet.'; return; }
+    var scroller = wrap.parentElement, avail = scroller.clientHeight;
+    var H = Math.max(210, Math.min(420, Math.round(avail - 46))), pad = 20, maxPos = 0, maxNeg = 0;
+    days.forEach(function (d) { if (d.profit > maxPos) maxPos = d.profit; if (d.profit < maxNeg) maxNeg = d.profit; });
+    var range = (maxPos + Math.abs(maxNeg)) || 1, usable = H - 2 * pad;
+    var zeroY = pad + (maxPos / range) * usable;
+    wrap.setAttribute('aria-label', 'Profit per scan day, latest ' + days.length + ' days');
+    days.forEach(function (d) {
+      var col = el('div', 'bcol'); col.title = WEEKDAYS[weekdayOf(d.date)] + ' ' + dayText(d.date) + ': ' + money(d.profit) + LBL.on + ', ' + plural(d.settled, 'call', 'calls') + ' scored' + (hasSplit(d) ? ': ' + splitText(d) : '');
+      var plot = el('div', 'bplot'); plot.style.height = H + 'px';
+      var z = el('div', 'zero'); z.style.top = zeroY + 'px'; plot.appendChild(z);
+      var h = Math.max(2, Math.abs(d.profit) / range * usable), up = d.profit >= 0;
+      var bar = el('div', 'bar'); bar.style.height = h + 'px'; bar.style.background = up ? 'var(--up)' : 'var(--down)';
+      bar.style.top = (up ? zeroY - h : zeroY) + 'px'; bar.style.borderRadius = up ? '4px 4px 0 0' : '0 0 4px 4px'; plot.appendChild(bar);
+      var lab = el('div', 'blabel ' + (up ? 'pos' : 'neg'), plusMoney(d.profit));
+      lab.style.top = (up ? zeroY - h - 19 : zeroY + h + 3) + 'px'; plot.appendChild(lab);
+      var dl = el('div', 'bdate'); dl.appendChild(el('span', 'wd', WEEKDAYS[weekdayOf(d.date)])); dl.appendChild(el('span', 'dt', dayText(d.date)));
+      if (hasSplit(d)) dl.appendChild(el('span', 'hr', Math.round(dayRate(d)) + '%'));
+      col.appendChild(plot); col.appendChild(dl); wrap.appendChild(col);
+    });
+  }
+
+  /* Calendar: one month at a time, every scored day in it. Weekdays only unless a weekend day was ever scored. */
+  var calMonth = null;
+  function renderCal(v) {
+    var all = v.daily.slice().sort(function (a, b) { return a.date < b.date ? -1 : (a.date > b.date ? 1 : 0); });
+    var byDate = {}, maxAbs = 0, weekend = false;
+    all.forEach(function (d) { byDate[d.date] = d; if (Math.abs(d.profit) > maxAbs) maxAbs = Math.abs(d.profit); if (weekdayOf(d.date) > 4) weekend = true; });
+    var firstM = monthIndex(all[0].date), lastM = monthIndex(all[all.length - 1].date);
+    if (calMonth === null || calMonth < firstM || calMonth > lastM) calMonth = lastM;
+    var y = Math.floor(calMonth / 12), m = calMonth % 12, ncols = weekend ? 7 : 5;
+    $('cal-month').textContent = MONTH_NAMES[m] + ' ' + y;
+    $('cal-prev').disabled = calMonth <= firstM; $('cal-next').disabled = calMonth >= lastM;
+
+    var cents = 0, n = 0, pos = 0, prefix = y + '-' + pad2(m + 1) + '-';
+    all.forEach(function (d) { if (d.date.indexOf(prefix) === 0) { n++; cents += Math.round(d.profit * 100); if (d.profit > 0) pos++; } });
+    var sub = $('cal-sub'); clear(sub);
+    if (n) {
+      sub.appendChild(el('b', tone(cents), money(cents / 100))); sub.appendChild(document.createTextNode(' over ' + plural(n, 'scored day', 'scored days') + ' · ' + pos + ' positive'));
+      var mo = null; (v.monthly || []).forEach(function (x) { if (x.month === prefix.slice(0, 7)) mo = x; });
+      if (ACCT && mo && typeof mo.return_pct === 'number') { sub.appendChild(document.createTextNode(' · ')); sub.appendChild(el('b', tone(mo.return_pct), retText(mo.return_pct) + ' return')); }
+    }
+    else sub.textContent = 'No scored days this month';
+
+    var rows = [], row = null, dim = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+    for (var day = 1; day <= dim; day++) {
+      var wd = (new Date(Date.UTC(y, m, day)).getUTCDay() + 6) % 7;
+      if (wd >= ncols) continue;
+      if (!row || wd === 0) { row = []; for (var k = 0; k < ncols; k++) row.push(0); rows.push(row); }
+      row[wd] = day;
+    }
+    var tbl = $('cal'); clear(tbl);
+    var head = el('thead'), hr = el('tr');
+    for (var c = 0; c < ncols; c++) { var th = el('th', '', WEEKDAYS[c]); th.scope = 'col'; hr.appendChild(th); }
+    head.appendChild(hr); tbl.appendChild(head);
+    var body = el('tbody');
+    rows.forEach(function (r) {
+      var tr = el('tr');
+      r.forEach(function (day) {
+        var td = el('td');
+        if (!day) { td.className = 'empty'; tr.appendChild(td); return; }
+        var iso = prefix + pad2(day), d = byDate[iso];
+        var dEl = el('span', 'cd', String(day));
+        if (!d) { td.className = 'none'; td.appendChild(dEl); tr.appendChild(td); return; }
+        var up = d.profit > 0, down = d.profit < 0;
+        td.className = 'has ' + (up ? 'gain' : (down ? 'loss' : 'flat'));
+        if (up || down) {
+          var a = 0.07 + 0.17 * Math.sqrt(Math.abs(d.profit) / (maxAbs || 1));
+          td.style.backgroundColor = (up ? 'rgba(111,216,164,' : 'rgba(240,144,127,') + a.toFixed(3) + ')';
+        }
+        if (iso === all[all.length - 1].date) td.className += ' latest';
+        if (iso === selDay) td.className += ' sel';
+        var sp = hasSplit(d), btn = el('button', 'cb'), what = WEEKDAYS[weekdayOf(iso)] + ' ' + dayText(iso) + ': ' + money(d.profit) + LBL.on + ', ' + plural(d.settled, 'call', 'calls') + ' scored' + (sp ? ', ' + splitText(d) : '');
+        btn.type = 'button'; btn.setAttribute('data-day', iso); btn.setAttribute('data-track', 'audit_cal_day'); btn.setAttribute('aria-pressed', iso === selDay ? 'true' : 'false');
+        btn.setAttribute('aria-label', what + '. Show this day in the day detail.'); btn.title = what;
+        btn.appendChild(dEl);
+        btn.appendChild(el('span', 'cp', plusMoney(d.profit)));
+        btn.appendChild(el('span', 'cn', sp ? d.hits + '/' + d.settled : plural(d.settled, 'call', 'calls')));
+        btn.addEventListener('click', function () { selectDay(this.getAttribute('data-day')); });
+        td.appendChild(btn); tr.appendChild(td);
+      });
+      body.appendChild(tr);
+    });
+    tbl.appendChild(body);
+    dayLine('best', 'Best day', v.best_day); dayLine('worst', 'Worst day', v.worst_day);
+    $('cal-pos').textContent = v.positive_days + ' of ' + all.length + ' days positive';
+  }
+
+  /* Day detail: the picked day's hits and misses, and the same split by chart. Starts on the latest scored day. */
+  var selDay = null;
+  function sortedDays(v) { return v.daily.slice().sort(function (a, b) { return a.date < b.date ? -1 : (a.date > b.date ? 1 : 0); }); }
+  function markSelected() {
+    $('cal').querySelectorAll('.cb').forEach(function (b) {
+      var on = b.getAttribute('data-day') === selDay;
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.parentNode.classList.toggle('sel', on);
+    });
+  }
+  function selectDay(iso) { if (!doc) return; selDay = iso; markSelected(); renderDetail(doc.views[view]); }
+  function stat(label, value, cls) { var box = el('div', 'day-stat'); box.appendChild(el('span', '', label)); box.appendChild(el('b', cls || '', value)); return box; }
+  function renderDetail(v) {
+    var all = sortedDays(v), d = null;
+    all.forEach(function (x) { if (x.date === selDay) d = x; });
+    if (!d) { d = all[all.length - 1]; selDay = d.date; markSelected(); }
+    var isLatest = d.date === all[all.length - 1].date;
+    $('day-sub').textContent = WEEKDAYS[weekdayOf(d.date)] + ' ' + dayText(d.date) + (isLatest ? ' · latest scored day' : '') + ' · pick another day in the calendar';
+    var stats = $('day-stats'), types = $('day-types'), note = $('day-note'); clear(stats); clear(types);
+    var sp = hasSplit(d);
+    if (sp) {
+      stats.appendChild(stat('Target hits', String(d.hits), 'pos')); stats.appendChild(stat('Misses', String(d.misses), 'neg'));
+      stats.appendChild(stat('Target hit rate', pct(dayRate(d))));
+    }
+    stats.appendChild(stat('Scored', String(d.settled))); stats.appendChild(stat(LBL.th, money(d.profit), tone(d.profit)));
+    if (ACCT && typeof d.return_pct === 'number') stats.appendChild(stat('Return', retText(d.return_pct), tone(d.return_pct)));
+    var list = sp && d.by_chart && d.by_chart.length ? d.by_chart : [];
+    list.forEach(function (g) {
+      types.appendChild(rateRow({ name: g.name, hits: g.hits, settled: g.settled, profit: g.profit, rate: g.settled ? 100 * g.hits / g.settled : null }, COLORS[g.name] || '#8a93a6'));
+    });
+    $('day-types-box').hidden = !list.length;
+    note.hidden = sp;
+    if (!sp) note.textContent = 'Target hits and misses for this day appear after the next daily update.';
+  }
+
+  function rateRow(g, color) {
+    var box = el('div'), head = el('div', 'rate-head'), left = el('span');
+    var s = el('span', 'sw'); s.style.background = color; left.appendChild(s); left.appendChild(document.createTextNode(g.name));
+    head.appendChild(left); head.appendChild(el('b', '', pct(g.rate))); box.appendChild(head);
+    var tr = el('div', 'track'), f = el('div', 'fill'); f.style.width = (g.rate || 0) + '%'; f.style.background = color; tr.appendChild(f); box.appendChild(tr);
+    var sub = el('p', 'rate-sub'); sub.appendChild(document.createTextNode(g.hits + ' of ' + g.settled + ' · '));
+    sub.appendChild(el('span', tone(g.profit), money(g.profit))); box.appendChild(sub);
+    return box;
+  }
+  function renderRates(v) {
+    var a = $('by-chart'), b = $('by-dir'); clear(a); clear(b);
+    v.by_chart.forEach(function (g) { a.appendChild(rateRow(g, COLORS[g.name] || '#8a93a6')); });
+    v.by_direction.forEach(function (g) { b.appendChild(rateRow(g, '#8a93a6')); });
+  }
+
+  function render() {
+    var v = doc.views[view];
+    renderMeta();
+    if (!v.settled) { $('board').hidden = true; $('error').textContent = 'No scored calls yet. The first results appear after the next close.'; $('error').hidden = false; return; }
+    $('error').hidden = true; $('board').hidden = false;
+    renderKpis(v); renderCalls(v); renderRates(v); renderDetail(v); renderCal(v); renderDays(v); /* calendar first: the chart is sized to the height of the panel beside it */
+  }
+
+  var resizeTimer = null, lastW = window.innerWidth;
+  window.addEventListener('resize', function () {
+    if (window.innerWidth === lastW) return;
+    lastW = window.innerWidth;
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function () { if (doc && !$('board').hidden) renderDays(doc.views[view]); }, 150);
+  });
+
+  function buildViews() {
+    var box = $('views'); clear(box);
+    [['all', 'All scored calls'], ['current', 'Under the Dec 11 filters']].forEach(function (r) {
+      var b = el('button', 'chip', r[1]); b.type = 'button'; b.setAttribute('aria-pressed', r[0] === view ? 'true' : 'false'); b.setAttribute('data-track', 'audit_view_' + r[0]);
+      b.addEventListener('click', function () {
+        view = r[0];
+        box.querySelectorAll('.chip').forEach(function (c) { c.setAttribute('aria-pressed', c === b ? 'true' : 'false'); });
+        render();
+      });
+      box.appendChild(b);
+    });
+    box.hidden = false;
+  }
+
+  function stepMonth(by) { return function () { if (!doc) return; calMonth += by; renderCal(doc.views[view]); }; }
+  $('cal-prev').addEventListener('click', stepMonth(-1));
+  $('cal-next').addEventListener('click', stepMonth(1));
+
+  fetch(CONFIG.AUDIT_URL, { cache: 'no-store' })
+    .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(function (data) {
+      if (!data || !data.views || !data.views.all || !data.views.current) throw new Error('unexpected file');
+      doc = data; setLabels(); buildViews(); render();
+    })
+    .catch(function () {
+      $('meta').textContent = 'Audit unavailable';
+      $('error').textContent = 'The audit could not be loaded right now. Please try again later, or follow @SpIendidVision on X for updates.';
+      $('error').hidden = false;
+    });
+
+  /* ---------- Sky (same as the home page) ---------- */
+  var canvas = $('sky');
+  if (!canvas || !canvas.getContext) return;
+  var ctx = canvas.getContext('2d');
+  var hero = canvas.parentElement;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var W = 0, H = 0, dpr = 1, stars = [];
+
+  function lcg(seed) {
+    var s = seed >>> 0;
+    return function () { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; return s / 4294967296; };
+  }
+  function ridge(rnd, rough) {
+    var pts = [0.5, 0.5], d = 0.9, i, j, next;
+    for (i = 0; i < 7; i++) {
+      next = [];
+      for (j = 0; j < pts.length - 1; j++) {
+        next.push(pts[j]);
+        next.push((pts[j] + pts[j + 1]) / 2 + (rnd() - 0.5) * d);
+      }
+      next.push(pts[pts.length - 1]);
+      pts = next;
+      d *= rough;
+    }
+    var mn = Math.min.apply(null, pts), mx = Math.max.apply(null, pts);
+    return pts.map(function (v) { return (v - mn) / ((mx - mn) || 1); });
+  }
+
+  var rnd = lcg(20261202);
+  var far = ridge(rnd, 0.52);
+  var near = ridge(rnd, 0.5);
+  for (var i = 0; i < 140; i++) {
+    stars.push({ x: rnd(), y: Math.pow(rnd(), 1.3) * 0.82, r: 0.3 + rnd() * 1.1, a: 0.35 + rnd() * 0.65, p: rnd() * 6.28, s: 0.6 + rnd() * 1.6 });
+  }
+
+  function size() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = hero.clientWidth;
+    H = hero.clientHeight;
+    canvas.width = Math.round(W * dpr);
+    canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  function fillRidge(pts, amp, color) {
+    ctx.beginPath();
+    ctx.moveTo(0, H);
+    for (var k = 0; k < pts.length; k++) ctx.lineTo(k / (pts.length - 1) * W, H - pts[k] * amp);
+    ctx.lineTo(W, H);
+    ctx.closePath();
+    ctx.fillStyle = color;
+    ctx.fill();
+  }
+  function draw(t) {
+    ctx.clearRect(0, 0, W, H);
+    var g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, '#03050a'); g.addColorStop(0.6, '#080d1b'); g.addColorStop(1, '#16141c');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+
+    ctx.save();
+    ctx.translate(W * 0.74, H * 0.32); ctx.rotate(-0.55); ctx.scale(1, 0.16);
+    var m = ctx.createRadialGradient(0, 0, 0, 0, 0, W * 0.7);
+    m.addColorStop(0, 'rgba(200,210,255,0.22)'); m.addColorStop(0.5, 'rgba(150,165,230,0.08)'); m.addColorStop(1, 'rgba(150,165,230,0)');
+    ctx.fillStyle = m; ctx.beginPath(); ctx.arc(0, 0, W * 0.7, 0, 6.2832); ctx.fill();
+    ctx.restore();
+
+    var gl = ctx.createRadialGradient(W * 0.5, H * 0.92, 0, W * 0.5, H * 0.92, W * 0.6);
+    gl.addColorStop(0, 'rgba(229,183,111,0.22)'); gl.addColorStop(1, 'rgba(229,183,111,0)');
+    ctx.fillStyle = gl; ctx.fillRect(0, 0, W, H);
+
+    for (var n = 0; n < stars.length; n++) {
+      var s = stars[n];
+      var tw = reduce ? 1 : (0.78 + 0.22 * Math.sin(t / 1000 * s.s + s.p));
+      ctx.globalAlpha = s.a * tw;
+      ctx.fillStyle = '#eef1ff';
+      ctx.beginPath(); ctx.arc(s.x * W, s.y * H, s.r, 0, 6.2832); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+
+    var amp = Math.min(H * 0.2, 130);
+    fillRidge(far, amp, '#0b1122');
+    fillRidge(near, amp * 0.6, '#05070d');
+  }
+
+  size(); draw(0);
+  if (!reduce) {
+    var last = 0;
+    (function loop(t) {
+      if (!document.hidden && t - last > 33) { draw(t); last = t; }
+      requestAnimationFrame(loop);
+    })(0);
+  }
+  function redraw() { size(); draw(performance.now()); }
+  if (window.ResizeObserver) new ResizeObserver(redraw).observe(hero);
+  else window.addEventListener('resize', redraw);
+})();
+</script>
+</body>
+</html>

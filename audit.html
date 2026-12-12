@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Performance audit · Splendidvision</title>
-<meta name="description" content="Every call Splendidvision's scan has posted, scored afterwards against real prices and updated after each trading day's close.">
+<meta name="description" content="Calls from Splendidvision's scan, scored afterwards against real prices and updated after each trading day's close.">
 <meta name="theme-color" content="#05070d">
 <link rel="canonical" href="https://splendidvision.com/audit.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Splendidvision">
 <meta property="og:url" content="https://splendidvision.com/audit.html">
 <meta property="og:title" content="Performance audit · Splendidvision">
-<meta property="og:description" content="Every call the scan has posted, scored afterwards against real prices.">
+<meta property="og:description" content="Calls from the scan, scored afterwards against real prices.">
 <meta property="og:image" content="https://splendidvision.com/og-card.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -76,15 +76,9 @@ p { margin: 0; }
 #results.section { padding-top: clamp(18px, 2.5vw, 26px); padding-bottom: clamp(36px, 5vw, 56px); }
 .sr-only-h { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; }
-.toolbar .chips { margin: 0; }
-.toolbar .meta { flex: 1 1 320px; text-align: right; font-size: 0.9rem; }
-@media (max-width: 700px) { .toolbar .meta { text-align: left; } }
+.toolbar .meta { flex: 1 1 320px; text-align: left; font-size: 0.9rem; }
 .section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 24px; margin-bottom: 18px; }
 .meta { color: var(--muted); font-size: 0.95rem; font-variant-numeric: tabular-nums; }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
-.chip { font: inherit; font-size: 0.92rem; color: var(--muted); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; min-height: 36px; cursor: pointer; font-variant-numeric: tabular-nums; }
-.chip:hover { color: var(--ink); border-color: #3a4560; }
-.chip[aria-pressed="true"] { color: #1a1205; background: var(--accent); border-color: var(--accent); font-weight: 600; }
 .view-note { margin: 10px 0 14px; color: var(--muted); font-size: 0.86rem; line-height: 1.5; }
 .note { margin-bottom: 16px; padding: 12px 14px; border: 1px dashed #5b4a2a; border-radius: 8px; color: #e8d3a8; background: rgba(229, 183, 111, 0.07); font-size: 0.95rem; }
 
@@ -196,6 +190,8 @@ table.cal td.latest.sel { box-shadow: 0 0 0 1px var(--accent), inset 0 0 0 2px v
 .day-sub2 { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); }
 
 /* Method */
+.method-archive { margin: -6px 0 18px; color: var(--muted); font-size: 0.95rem; }
+.method-archive a { color: var(--accent); text-underline-offset: 3px; }
 .method { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
 .method li { padding: 18px 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
 .method h3 { font-size: 1.15rem; margin-bottom: 6px; }
@@ -287,8 +283,8 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     </nav>
     <div class="hero-copy">
       <p class="eyebrow">Performance audit</p>
-      <h1>Every call, scored in the open.</h1>
-      <p class="lede">Every call the scan posts is checked afterwards against real prices and counted the same way.</p>
+      <h1>Calls, scored in the open.</h1>
+      <p class="lede">Each call is checked afterwards against real prices. Some are left out, and the note says why.</p>
     </div>
   </div>
 </header>
@@ -297,7 +293,6 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   <section class="wrap section" id="results" aria-labelledby="results-h">
     <h2 class="sr-only-h" id="results-h">Results</h2>
     <div class="toolbar">
-      <div class="chips" id="views" role="group" aria-label="Which calls to include" hidden></div>
       <p class="meta" id="meta" aria-live="polite">Loading the audit…</p>
     </div>
     <p class="view-note"><span id="view-note"></span> <a href="#method" data-track="click_method_note">How calls are scored</a></p>
@@ -391,10 +386,15 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 
   <section class="wrap section" id="method" aria-labelledby="method-h" style="padding-top:0">
     <div class="section-head"><h2 id="method-h">How calls are scored</h2></div>
+    <p class="method-archive" id="prior-method">The audit as it stood after the Dec 11 close, under the method used until then, is kept as it was. <a href="audit_original.html" data-track="click_audit_original">See prior method results &rarr;</a></p>
     <ol class="method">
       <li>
         <h3>Recorded when posted</h3>
         <p>Each call is logged with its ticker, direction, chart and the price at the time of the scan, before anyone can know how it turns out.</p>
+      </li>
+      <li>
+        <h3>What is left out</h3>
+        <p>Two kinds of calls are not counted in the totals. One is a call whose target sits closer to the price than the scan's minimum distance (a target at least $0.20 from the call price, or more than 1% away; SPX exempt), a rule the scan added on Nov 20. The other is a call the scan flags, a marker it began using on Dec 12. Both rules are applied to every day, earlier days included, so results from before they existed are re-scored in hindsight. The $10,000 account is shared out among the calls that remain, so each of them carries more of it than it would if the left-out calls were counted. The note under the headline numbers says how many calls were left out of each kind.</p>
       </li>
       <li>
         <h3>Scored against real prices</h3>
@@ -407,6 +407,10 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       <li>
         <h3 id="money-h">A $10,000 account, before costs</h3>
         <p id="money-p">Upside calls are scored as buys and Downside calls as short sales, in a hypothetical account that starts at $10,000 and stays fully invested. Each scan splits the free cash evenly across its new calls, and cash returns when a call closes. Downside profit is measured on the entry value. Commissions, fees, borrowing costs, taxes and slippage are not included.</p>
+      </li>
+      <li>
+        <h3>Annualized return</h3>
+        <p>The annualized figure next to the return states it for a year. While the audit has less than 365 days of history it is a projection: the return so far, compounded over the calendar days since the first scored day and carried on to 365 days, as if the same pace held. It is not a result, and it can swing widely early on. Once there are 365 days it becomes the return over the last 365 days.</p>
       </li>
       <li>
         <h3>Where the prices come from</h3>
@@ -422,7 +426,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   <section class="disclaimer" aria-labelledby="disc-h">
     <div class="wrap">
       <h2 id="disc-h">Important</h2>
-      <p>These are hypothetical results. Splendidvision calculated them after the fact from the calls its automated scan posted and from third-party market data. <span id="disc-money">They assume a hypothetical $10,000 account in which all cash is invested in the calls of each scan, with every call entered at the posted price and closed at the projected level or at the deadline.</span> Nobody traded these calls exactly as shown, and real trading would be affected by timing, liquidity, spreads, commissions, fees and taxes.</p>
+      <p>These are hypothetical results. Splendidvision calculated them after the fact from the calls its automated scan posted and from third-party market data, leaving out the calls described under How calls are scored. The rules for leaving calls out were set after studying these same calls, so their effect on earlier days is a hindsight result, and later days may look different. <span id="disc-money">They assume a hypothetical $10,000 account in which all cash is invested in the calls of each scan, with every call entered at the posted price and closed at the projected level or at the deadline.</span> Nobody traded these calls exactly as shown, and real trading would be affected by timing, liquidity, spreads, commissions, fees and taxes.</p>
       <p>The sample is small and covers a short period. Past results do not predict future results, and trading involves a risk of loss. Nothing on this page is investment, legal or tax advice, or an offer to buy or sell any security. Do your own research and speak with a licensed professional before you make decisions.</p>
     </div>
   </section>
@@ -440,7 +444,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   var CONFIG = { AUDIT_URL: 'audit.json', LATEST_DAYS: 7 };
   var COLORS = { Hourly: 'var(--c-hourly)', '2 Hour': 'var(--c-2hour)', '4 Hour': 'var(--c-4hour)', Daily: 'var(--c-daily)', Weekly: 'var(--c-weekly)', Monthly: 'var(--c-monthly)' };
   var MINUS = '−';
-  var doc = null, view = 'all';
+  var doc = null;
 
   /* Money wording. An audit.json with start_capital is figured on one $10,000 account; an older one is figured per $100 call, so the page
      falls back to the old wording for it. The static text in the page is the account wording. */
@@ -506,22 +510,32 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   function splitText(d) { return plural(d.hits, 'target hit', 'target hits') + ' and ' + plural(d.misses, 'miss', 'misses') + ' (' + Math.round(dayRate(d)) + '%)'; }
 
   function renderMeta() {
-    var v = doc.views[view], bits = [];
+    var v = doc.views.all, bits = [];
     if (doc.scored_through) bits.push('Scored through ' + dayText(doc.scored_through));
     if (doc.updated) bits.push('updated ' + updatedText(doc.updated));
     $('meta').textContent = bits.join(' · ') + (bits.length ? ' · ' : '') + 'refreshed after each trading day’s close';
-    var all = doc.views.all, cur = doc.views.current;
-    if (view === 'all') {
-      $('view-note').textContent = 'Every call the scan has posted since ' + dayText(doc.first_day) + ', scored the same way. The first two days (Nov 19–20) came before the minimum-distance rule added on Nov 20, so they include some very small targets that are no longer posted. Switch to “Under today’s filters” to see all days with that rule applied.';
-    } else {
-      $('view-note').textContent = 'The scan’s current minimum-distance rule (a target at least $0.20 from the call price, or more than 1% away; SPX exempt) applied to every call, earlier days included. ' + plural(all.calls - cur.calls, 'call is', 'calls are') + ' left out.';
-    }
+    var out = doc.left_out || {}, close = out.distance || 0, flagged = out.flagged || 0, waiting = doc.awaiting_flag || 0;
+    var posted = typeof doc.posted_calls === 'number' ? doc.posted_calls : v.calls + close + flagged + waiting;
+    var note = 'The calls the scan has posted since ' + dayText(doc.first_day) + ', scored the same way: ' + posted + ' posted, ' + v.calls + ' counted here. ' +
+      'Left out: ' + close + ' whose target sat too close to the price, and ' + flagged + ' that the scan flags. ' +
+      'The flag was set on ' + dayText(doc.rule_set) + ' after studying these same calls, so earlier days show what it would have done in hindsight, not calls that were held back at the time.';
+    if (waiting) note += ' ' + plural(waiting, 'call is', 'calls are') + ' waiting for a market check and not counted yet.';
+    $('view-note').textContent = note;
   }
 
   function renderKpis(v) {
     var p = $('k-profit'); p.textContent = money(v.profit); p.className = 'hero-num ' + tone(v.profit);
     var ps = $('k-profit-sub'); clear(ps);
-    if (ACCT && v.lifetime && typeof v.lifetime.return_pct === 'number') { ps.appendChild(el('b', tone(v.lifetime.return_pct), retText(v.lifetime.return_pct) + ' return')); ps.appendChild(document.createTextNode(' · ')); }
+    if (ACCT && v.lifetime && typeof v.lifetime.return_pct === 'number') {
+      ps.appendChild(el('b', tone(v.lifetime.return_pct), retText(v.lifetime.return_pct) + ' return'));
+      var an = v.lifetime.annualized_pct;
+      if (typeof an === 'number' && isFinite(an)) {
+        var at = el('span', '', ' (' + retText(an).replace(/\B(?=(\d{3})+(?!\d)(?=\.))/g, ',') + ' annualized)');
+        at.title = v.lifetime.annualized_basis === 'trailing' ? 'The return over the last 365 days' : 'The return so far, compounded over its ' + (v.lifetime.annualized_days || '') + ' calendar days and carried on to a full year';
+        ps.appendChild(at);
+      }
+      ps.appendChild(document.createTextNode(' · '));
+    }
     ps.appendChild(document.createTextNode('across ' + plural(v.settled, 'scored call', 'scored calls') + (v.open ? ' (' + v.open + ' still open)' : '') + ', before costs'));
 
     /* The donut has up to three parts: target hits, misses that closed in profit, other misses. An older audit.json has no count of
@@ -714,7 +728,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       b.parentNode.classList.toggle('sel', on);
     });
   }
-  function selectDay(iso) { if (!doc) return; selDay = iso; markSelected(); renderDetail(doc.views[view]); }
+  function selectDay(iso) { if (!doc) return; selDay = iso; markSelected(); renderDetail(doc.views.all); }
   function stat(label, value, cls) { var box = el('div', 'day-stat'); box.appendChild(el('span', '', label)); box.appendChild(el('b', cls || '', value)); return box; }
   function renderDetail(v) {
     var all = sortedDays(v), d = null;
@@ -755,7 +769,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   }
 
   function render() {
-    var v = doc.views[view];
+    var v = doc.views.all;
     renderMeta();
     if (!v.settled) { $('board').hidden = true; $('error').textContent = 'No scored calls yet. The first results appear after the next close.'; $('error').hidden = false; return; }
     $('error').hidden = true; $('board').hidden = false;
@@ -767,32 +781,24 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     if (window.innerWidth === lastW) return;
     lastW = window.innerWidth;
     clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(function () { if (doc && !$('board').hidden) renderDays(doc.views[view]); }, 150);
+    resizeTimer = setTimeout(function () { if (doc && !$('board').hidden) renderDays(doc.views.all); }, 150);
   });
 
-  function buildViews() {
-    var box = $('views'); clear(box);
-    [['all', 'All scored calls'], ['current', 'Under today’s filters']].forEach(function (r) {
-      var b = el('button', 'chip', r[1]); b.type = 'button'; b.setAttribute('aria-pressed', r[0] === view ? 'true' : 'false'); b.setAttribute('data-track', 'audit_view_' + r[0]);
-      b.addEventListener('click', function () {
-        view = r[0];
-        box.querySelectorAll('.chip').forEach(function (c) { c.setAttribute('aria-pressed', c === b ? 'true' : 'false'); });
-        render();
-      });
-      box.appendChild(b);
-    });
-    box.hidden = false;
-  }
-
-  function stepMonth(by) { return function () { if (!doc) return; calMonth += by; renderCal(doc.views[view]); }; }
+  function stepMonth(by) { return function () { if (!doc) return; calMonth += by; renderCal(doc.views.all); }; }
   $('cal-prev').addEventListener('click', stepMonth(-1));
   $('cal-next').addEventListener('click', stepMonth(1));
 
   fetch(CONFIG.AUDIT_URL, { cache: 'no-store' })
     .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .then(function (data) {
-      if (!data || !data.views || !data.views.all || !data.views.current) throw new Error('unexpected file');
-      doc = data; setLabels(); buildViews(); render();
+      if (!data || !data.views || !data.views.all) throw new Error('unexpected file');
+      if (!data.rule_set) {   /* an audit.json written before the audit moved to this method: show nothing from it */
+        $('meta').textContent = 'The audit is being refreshed';
+        $('error').textContent = 'The audit is being refreshed with the method described below. Please check back after the next close.';
+        $('error').hidden = false;
+        return;
+      }
+      doc = data; setLabels(); render();
     })
     .catch(function () {
       $('meta').textContent = 'Audit unavailable';
