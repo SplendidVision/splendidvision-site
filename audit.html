@@ -284,7 +284,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     <div class="hero-copy">
       <p class="eyebrow">Performance audit</p>
       <h1>Calls, scored in the open.</h1>
-      <p class="lede">Each call is checked afterwards against real prices. Some are left out, and the note says why.</p>
+      <p class="lede">Each call is checked afterwards against real prices.</p>
     </div>
   </div>
 </header>
@@ -394,7 +394,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       </li>
       <li>
         <h3>What is left out</h3>
-        <p>Two kinds of calls are not counted in the totals. One is a call whose target sits closer to the price than the scan's minimum distance (a target at least $0.20 from the call price, or more than 1% away; SPX exempt), a rule the scan added on Nov 20. The other is a call the scan flags, a marker it began using on Dec 12. Both rules are applied to every day, earlier days included, so results from before they existed are re-scored in hindsight. The $10,000 account is shared out among the calls that remain, so each of them carries more of it than it would if the left-out calls were counted. The note under the headline numbers says how many calls were left out of each kind.</p>
+        <p>Two kinds of calls are not counted in the totals. One is a call whose target sits closer to the price than the scan's minimum distance (a target at least $0.20 from the call price, or more than 1% away; SPX exempt), a rule the scan added on Nov 20. The other is a call the scan flags, a marker it began using on Dec 12. Both rules are applied to every day, earlier days included, so results from before they existed are re-scored in hindsight. The $10,000 account is shared out among the calls that remain, so each of them carries more of it than it would if the left-out calls were counted.</p>
       </li>
       <li>
         <h3>Scored against real prices</h3>
@@ -516,9 +516,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     $('meta').textContent = bits.join(' · ') + (bits.length ? ' · ' : '') + 'refreshed after each trading day’s close';
     var out = doc.left_out || {}, close = out.distance || 0, flagged = out.flagged || 0, waiting = doc.awaiting_flag || 0;
     var posted = typeof doc.posted_calls === 'number' ? doc.posted_calls : v.calls + close + flagged + waiting;
-    var note = 'The calls the scan has posted since ' + dayText(doc.first_day) + ', scored the same way: ' + posted + ' posted, ' + v.calls + ' counted here. ' +
-      'Left out: ' + close + ' whose target sat too close to the price, and ' + flagged + ' that the scan flags. ' +
-      'The flag was set on ' + dayText(doc.rule_set) + ' after studying these same calls, so earlier days show what it would have done in hindsight, not calls that were held back at the time.';
+    var note = 'The calls the scan has posted since ' + dayText(doc.first_day) + ', scored the same way: ' + posted + ' posted, ' + v.calls + ' counted here.';
     if (waiting) note += ' ' + plural(waiting, 'call is', 'calls are') + ' waiting for a market check and not counted yet.';
     $('view-note').textContent = note;
   }
