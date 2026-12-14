@@ -139,6 +139,7 @@ p { margin: 0; }
 .controls .range { flex: 1 1 260px; display: flex; align-items: center; gap: 10px; min-width: 0; }
 .controls .end { color: var(--muted); font-size: 0.8rem; font-variant-numeric: tabular-nums; }
 input[type="range"] { flex: 1; min-width: 0; height: 28px; margin: 0; background: transparent; -webkit-appearance: none; appearance: none; cursor: pointer; }
+input[type="range"]:disabled { opacity: 0.4; cursor: not-allowed; }
 input[type="range"]::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: var(--line); }
 input[type="range"]::-moz-range-track { height: 4px; border-radius: 2px; background: var(--line); }
 input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; margin-top: -8px; border-radius: 50%; background: var(--accent); border: 3px solid var(--panel); box-shadow: 0 0 0 1px var(--accent); }
@@ -191,6 +192,26 @@ details.tbl th:first-child, details.tbl td:first-child { text-align: left; }
 details.tbl thead th { position: sticky; top: 0; background: var(--panel); color: var(--ink); font-weight: 600; }
 details.tbl tr.wall td { background: rgba(229, 183, 111, 0.07); }
 .neg-t { color: var(--ink); }
+
+/* Expiration windows and the source chart */
+.wins { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; margin: 0 0 8px; }
+.wins-label { align-self: center; margin-right: 4px; color: var(--muted); font-size: 0.86rem; font-weight: 600; letter-spacing: 0.02em; }
+.win { min-width: 124px; padding: 7px 14px; color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 12px; font: inherit; text-align: left; line-height: 1.25; cursor: pointer; }
+.win b { display: block; font-size: 0.93rem; }
+.win span { display: block; color: var(--muted); font-size: 0.78rem; font-variant-numeric: tabular-nums; }
+.win:hover:not(:disabled) { border-color: var(--accent); }
+.win[aria-pressed="true"] { color: #05070d; background: var(--accent); border-color: var(--accent); }
+.win[aria-pressed="true"] span { color: #3a3120; }
+.win:disabled { opacity: 0.45; cursor: not-allowed; }
+.win-note { max-width: 80ch; margin: 0 0 12px; color: var(--muted); font-size: 0.88rem; line-height: 1.5; }
+.src-line { margin-top: 10px; color: #cdd5e6; font-size: 0.92rem; line-height: 1.5; max-width: 84ch; font-variant-numeric: tabular-nums; }
+.src-line:empty { display: none; }
+.legend i.flag { background: transparent; border: 2px solid var(--accent); }
+.chart .bar-out { opacity: 0.28; }
+.chart .flagbox { fill: none; stroke: var(--accent); stroke-width: 2; }
+.chart .ref { stroke: var(--accent); stroke-width: 1; stroke-dasharray: 4 4; opacity: 0.7; }
+.chart .small { font-size: 10.5px; opacity: 0.85; }
+button:disabled, input:disabled { cursor: not-allowed; }
 
 /* About and disclaimer */
 .about { padding-block: clamp(24px, 4vw, 40px); border-top: 1px solid var(--line); }
@@ -259,7 +280,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     <div class="hero-copy">
       <p class="eyebrow">Tool</p>
       <h1>Gamma Dashboard</h1>
-      <p class="lede">Where option hedging is concentrated, strike by strike, and how that picture changes if the price moves. Pick any of the 500+ US stocks and ETFs we cover. Calculated from open interest in the option chain and updated each trading day.</p>
+      <p class="lede">Where option hedging is concentrated, strike by strike, how that picture changes if the price moves, and how much of it comes from options that expire soon. Pick any of the 500+ US stocks and ETFs we cover. Calculated from open interest in the option chain and updated each trading day.</p>
     </div>
   </div>
 </header>
@@ -295,6 +316,9 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       <p id="goneP"></p>
     </div>
 
+    <div class="wins" id="wins" role="group" aria-label="Expirations to include" hidden></div>
+    <p class="win-note" id="winNote" hidden></p>
+
     <div class="kpis" id="kpis">
       <div class="panel kpi hero-tile"><div class="label" id="k-net-label">Net gamma, all strikes</div><div class="val" id="k-net">&nbsp;</div><div class="sub" id="k-net-sub"></div></div>
       <div class="panel kpi"><div class="label"><span class="key pos"></span>Call wall</div><div class="val" id="k-call">&nbsp;</div><div class="sub" id="k-call-sub"></div></div>
@@ -327,12 +351,28 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         <div class="chart" id="chartB" role="img" aria-label="Net gamma across all strikes for price moves from minus 5 percent to plus 5 percent." style="touch-action: none"></div>
         <div class="foot-line"><span id="footB"></span><span>Where the curve crosses zero is the gamma flip</span></div>
       </div>
+
+      <div class="panel" id="panelC" hidden>
+        <div class="panel-head">
+          <div><h3>Where the exposure comes from</h3><p class="sub">Each bar is one expiration's share of the total, with calls and puts added together.</p></div>
+          <div class="legend" aria-label="Legend"><span><i class="pos"></i>Net positive</span><span><i class="neg"></i>Net negative</span><span><i class="flag"></i>Over 20% of the total</span></div>
+        </div>
+        <p class="src-line" id="agree"></p>
+        <div class="chart" id="chartC" role="img" aria-label="Share of the total gamma exposure held by each expiration."></div>
+        <p class="src-line" id="srcNote"></p>
+        <div class="foot-line"><span id="footC"></span><span>Bars outside the chosen window are dimmed</span></div>
+      </div>
     </div>
 
     <details class="tbl" id="tbl">
       <summary>Table view</summary>
       <p class="sub" id="tblCap" style="margin-top:6px"></p>
       <div class="scroll"><table><thead><tr><th scope="col">Strike</th><th scope="col">Calls</th><th scope="col">Puts</th><th scope="col">Net</th></tr></thead><tbody id="tblBody"></tbody></table></div>
+    </details>
+    <details class="tbl" id="tblExp" hidden>
+      <summary>Expiration table</summary>
+      <p class="sub" id="tblExpCap" style="margin-top:6px"></p>
+      <div class="scroll"><table><thead><tr><th scope="col">Expiration</th><th scope="col">Days out</th><th scope="col">Share of total</th><th scope="col">Net</th></tr></thead><tbody id="tblExpBody"></tbody></table></div>
     </details>
   </section>
 
@@ -345,6 +385,8 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         <li><b>Walls</b> are the strikes with the largest call and put exposure near the price. They show where a lot of hedging is concentrated. They are not price targets.</li>
         <li><b>The gamma flip</b> is the price where the total changes sign. It comes from recalculating every contract at each price on the slider, using the contract's own implied volatility and time left.</li>
         <li><b>One assumption matters most:</b> the calculation treats dealers as long the calls and short the puts. The option chain does not say who holds what, so read the result as one view of the market, not a measurement.</li>
+        <li><b>Expiration windows</b> split the same calculation by how soon the options expire. The nearest expiration is the soonest date that has usable contracts, so for most stocks it is the coming Friday, not today. Options close to expiring react the most to a move in the price and to time passing. The bars under "Where the exposure comes from" show how much of the total each expiration holds, and a gold outline marks any single expiration with more than 20%.</li>
+        <li><b>The price-move slider</b> works in every window for SPY, SPX, QQQ, GLD, SLV and TLT. For the other names it works for all expirations, and the shorter windows show the picture at the current price.</li>
         <li><b>Open interest</b> is published once a day. During the day the numbers move with the price, implied volatility and time left, not with new positions.</li>
       </ul>
     </div>
@@ -375,7 +417,10 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   var SVGNS = 'http://www.w3.org/2000/svg';
   var S = null, SYM = '';                 // the file on screen and its symbol
   var IDX = { list: [], by: {}, latest: '' };
-  var st = { i: 0, active: -1, req: 0, cur: '' };
+  var st = { i: 0, active: -1, req: 0, cur: '', win: 'all' };
+  var CW = null;            // the window on screen: its arrays, flip and counts (see winBlock)
+  var WINKEYS = ['nearest', 'd7', 'd30', 'all'];
+  var geoC = null, srcRows = [];
   var vis = [];            // chart A: the strikes in view [{j, k, x, net, call, put}]
   var geoA = null, geoB = null;
 
@@ -421,10 +466,31 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     return d.toLocaleString('en-US', { timeZone: 'America/New_York', weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + ' ET';
   }
 
+  function shortDay(day) {
+    var d = new Date(day + 'T12:00:00Z');
+    return isNaN(d.getTime()) ? '' : d.toLocaleDateString('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric' });
+  }
   function dayLabel(day) {
     var d = new Date(day + 'T12:00:00Z');
     return isNaN(d.getTime()) ? '' : d.toLocaleDateString('en-US', { timeZone: 'UTC', weekday: 'short', month: 'short', day: 'numeric' });
   }
+
+  /* ---------- expiration windows ---------- */
+  /* The file's top level is "all expirations". S.windows holds the nearest expiration, the next 7 days and the next 30 days: a block with the same arrays, {same: 'd30'} or {same: 'all'} when it holds exactly the same contracts as that window, or {none: true}. A block with 'sh' keeps only the listed price moves (indexes), the rest keep all of them. */
+  function lastExp() { return S.exp && S.exp.length ? S.exp[S.exp.length - 1][0] : ''; }
+  function allWin(key) {
+    return { key: key, full: true, sh: null, call: S.call, put: S.put, total: S.total_all, flip: S.flip, contracts: S.contracts, expirations: S.expirations, last: lastExp(), isAll: true };
+  }
+  function winBlock(key) {
+    if (key === 'all' || !S.windows) { return allWin('all'); }
+    var b = S.windows[key], hops = 0;
+    while (b && b.same && hops++ < 4) { if (b.same === 'all') { return allWin(key); } b = S.windows[b.same]; }
+    if (!b || b.none || !b.total) { return null; }
+    return { key: key, full: !b.sh, sh: b.sh || null, call: b.call, put: b.put, total: b.total, flip: b.sh ? null : (b.flip || null), contracts: b.contracts, expirations: b.expirations, last: b.last, isAll: false };
+  }
+  function rowOf(w, i) { return w.sh ? Math.max(0, w.sh.indexOf(i)) : i; }
+  function shortName(key) { return key === 'nearest' ? 'the nearest expiration' : key === 'd7' ? 'the next 7 days' : key === 'd30' ? 'the next 30 days' : 'all expirations'; }
+  function inWin(key, idx, dte) { return key === 'all' ? true : key === 'nearest' ? idx === 0 : dte <= (key === 'd7' ? 7 : 30); }
 
   /* ---------- data for the current view ---------- */
   function levelNow() { return S.spot * (1 + S.shifts[st.i] / 100); }
@@ -432,7 +498,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   function view() {
     var i = st.i, level = levelNow(), w = S.win[i], rows = [];
     for (var j = w[0]; j < w[1]; j++) {
-      var c = S.call[i][j - w[0]], p = S.put[i][j - w[0]];
+      var r = rowOf(CW, i), c = CW.call[r][j - w[0]], p = CW.put[r][j - w[0]];
       rows.push({ j: j, k: S.strikes[j], call: c, put: p, net: c + p });
     }
     return { level: level, rows: rows };
@@ -448,12 +514,12 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 
   /* ---------- readout ---------- */
   function renderReadout(v) {
-    var i = st.i, total = S.total_all[i], w = walls(v.rows);
+    var i = st.i, total = CW.total[rowOf(CW, i)], w = walls(v.rows), named = CW.key !== 'all';
     var u = unitFor(Math.abs(total));
     $('px').textContent = fixed(S.spot, 2);
     $('asof').textContent = clock(S.quote_time || S.run_day);
     var shifted = S.shifts[i] !== 0;
-    $('k-net-label').textContent = shifted ? 'Net gamma if ' + SYM + ' is at ' + fixed(v.level, 2) : 'Net gamma, all strikes';
+    $('k-net-label').textContent = shifted ? 'Net gamma if ' + SYM + ' is at ' + fixed(v.level, 2) + (named ? ' (' + shortName(CW.key) + ')' : '') : (named ? 'Net gamma, ' + shortName(CW.key) : 'Net gamma, all strikes');
     var nv = $('k-net');
     nv.textContent = '';
     nv.appendChild(document.createTextNode(money(total, u, true) + ' '));
@@ -468,7 +534,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     svg.appendChild(el('path', { d: pos ? 'M4.5 8h7M8 4.5v7' : 'M4.5 8h7', fill: 'none', stroke: 'currentColor', 'stroke-width': 1.6, 'stroke-linecap': 'round' }));
     pill.appendChild(svg);
     pill.appendChild(document.createTextNode(pos ? 'Positive gamma: hedging tends to calm moves' : 'Negative gamma: hedging tends to speed up moves'));
-    $('k-net-sub').textContent = 'Net of every call and put in the chain: ' + S.contracts.toLocaleString('en-US') + ' contracts, ' + plural(S.expirations, 'expiration') + '.';
+    $('k-net-sub').textContent = (named ? 'Net of every call and put in ' + shortName(CW.key) + ': ' : 'Net of every call and put in the chain: ') + CW.contracts.toLocaleString('en-US') + ' contracts, ' + plural(CW.expirations, 'expiration') + '.';
     function wallTile(id, r, which) {
       if (!r) { $(id).textContent = 'None'; $(id + '-sub').textContent = 'No ' + which + ' exposure in view'; return; }
       var uu = unitFor(Math.abs(which === 'call' ? r.call : r.put));
@@ -478,14 +544,17 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     }
     wallTile('k-call', w.call, 'call');
     wallTile('k-put', w.put, 'put');
-    if (S.flip) {
-      $('k-flip').textContent = fixed(S.flip.level, 2);
-      $('k-flip-sub').textContent = sgn(S.flip.shift_pct, 2) + '% from ' + SYM + ' now. ' + (S.spot >= S.flip.level ? 'Price is above it.' : 'Price is below it.');
+    if (!CW.full) {
+      $('k-flip').textContent = 'Not shown';
+      $('k-flip-sub').textContent = 'The flip needs the price-move views, which this name has for all expirations.';
+    } else if (CW.flip) {
+      $('k-flip').textContent = fixed(CW.flip.level, 2);
+      $('k-flip-sub').textContent = sgn(CW.flip.shift_pct, 2) + '% from ' + SYM + ' now. ' + (S.spot >= CW.flip.level ? 'Price is above it.' : 'Price is below it.');
     } else {
       $('k-flip').textContent = 'None';
       $('k-flip-sub').textContent = 'The total keeps its sign across moves of ' + MINUS + '5% to +5%.';
     }
-    $('viewNote').textContent = shifted ? 'Showing the market as if ' + SYM + ' were at ' + fixed(v.level, 2) + ' (' + sgn(S.shifts[i], 1) + '%). Option positions stay as they are.' : '';
+    $('viewNote').textContent = !CW.full ? 'The price-move slider works for all expirations on this name. This window shows the picture at the current price.' : shifted ? 'Showing the market as if ' + SYM + ' were at ' + fixed(v.level, 2) + ' (' + sgn(S.shifts[i], 1) + '%). Option positions stay as they are.' : '';
     $('reset').hidden = !shifted;
     var out = $('shiftOut');
     out.textContent = sgn(S.shifts[i], 1) + '%' + (shifted ? ' (' + SYM + ' ' + fixed(v.level, 2) + ')' : '');
@@ -632,9 +701,10 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 
   /* ---------- chart B: net gamma at each price ---------- */
   function drawB(v) {
+    var WIN = CW;
     var host = $('chartB'), W = Math.max(280, host.clientWidth || 640), narrow = W < 520;
     var H = narrow ? 240 : 272, m = { l: narrow ? 42 : 56, r: narrow ? 14 : 24, t: 30, b: narrow ? 30 : 48 };
-    var pw = W - m.l - m.r, ph = H - m.t - m.b, sh = S.shifts, tot = S.total_all;
+    var pw = W - m.l - m.r, ph = H - m.t - m.b, sh = S.shifts, tot = WIN.total;
     var lo = Math.min.apply(null, tot.concat([0])), hi = Math.max.apply(null, tot.concat([0])), head = (hi - lo) * 0.1;
     var u = unitFor(Math.max(Math.abs(lo), Math.abs(hi)));
     var tk = niceTicks(lo < 0 ? lo - head : 0, hi > 0 ? hi + head : 0, 4);
@@ -669,11 +739,11 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       if (!narrow) { svg.appendChild(el('text', { x: X(s), y: bot + 33, 'text-anchor': 'middle', style: 'font-size:11px;opacity:.8' }, fixed(S.spot * (1 + s / 100), 0))); }
     });
     // flip marker
-    if (S.flip) {
-      var fx = X(S.flip.shift_pct), fy = zy;
+    if (WIN.flip) {
+      var fx = X(WIN.flip.shift_pct), fy = zy;
       svg.appendChild(el('circle', { cx: fx, cy: fy, r: 5, fill: 'var(--accent)', class: 'ring' }));
-      var ft = 'Flip ' + fixed(S.flip.level, 2), flw = ft.length * 6.8 + 6;
-      var li = clamp(Math.floor((S.flip.shift_pct - sh[0]) / (sh[1] - sh[0])), 0, sh.length - 1);
+      var ft = 'Flip ' + fixed(WIN.flip.level, 2), flw = ft.length * 6.8 + 6;
+      var li = clamp(Math.floor((WIN.flip.shift_pct - sh[0]) / (sh[1] - sh[0])), 0, sh.length - 1);
       var leftBelow = tot[li] < 0;                      // the empty side of the zero line, to the left of the flip
       svg.appendChild(el('text', { class: 'halo', x: Math.max(m.l + flw, fx - 10), y: fy + (leftBelow ? -10 : 19), 'text-anchor': 'end' }, ft));
     }
@@ -699,12 +769,12 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   function wireB() {
     var host = $('chartB'), hit = $('hitB');
     function move(e) {
-      var i = idxFromX(e.clientX), s = S.shifts[i], lvl = S.spot * (1 + s / 100), x = geoB.X(s), y = geoB.Y(S.total_all[i]);
+      var i = idxFromX(e.clientX), s = S.shifts[i], lvl = S.spot * (1 + s / 100), x = geoB.X(s), y = geoB.Y(CW.total[i]);
       var xh = $('xhB'), dot = $('dotB');
       xh.setAttribute('x1', x); xh.setAttribute('x2', x); xh.setAttribute('visibility', 'visible');
       dot.setAttribute('cx', x); dot.setAttribute('cy', y); dot.setAttribute('visibility', 'visible');
       var t = ensureTip(host);
-      fillTip(t, SYM + ' ' + fixed(lvl, 2) + ' · ' + (s === 0 ? 'now' : sgn(s, 1) + '%'), money(S.total_all[i], geoB.u, true), [{ label: 'Net gamma per 1% move', value: '' }]);
+      fillTip(t, SYM + ' ' + fixed(lvl, 2) + ' · ' + (s === 0 ? 'now' : sgn(s, 1) + '%'), money(CW.total[i], geoB.u, true), [{ label: 'Net gamma per 1% move', value: '' }]);
       var box = host.getBoundingClientRect(), k = box.width / geoB.W;
       placeTip(host, t, x * k, y * k);
     }
@@ -740,7 +810,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       });
       body.appendChild(tr);
     });
-    $('tblCap').textContent = 'Dollars of hedging per 1% move in ' + SYM + ', strikes in view, with ' + SYM + ' at ' + fixed(v.level, 2) + '.';
+    $('tblCap').textContent = 'Dollars of hedging per 1% move in ' + SYM + (CW.key === 'all' ? '' : ', ' + shortName(CW.key)) + ', strikes in view, with ' + SYM + ' at ' + fixed(v.level, 2) + '.';
   }
 
   /* ---------- driver ---------- */
@@ -751,15 +821,172 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     render();
   }
   function render() {
+    var zero = S.shifts.indexOf(0), named;
+    CW = winBlock(st.win);
+    if (!CW) { st.win = 'all'; CW = winBlock('all'); syncUrl(); }
+    named = CW.key !== 'all';
+    if (!CW.full && st.i !== zero) { st.i = zero; $('shift').value = 0; }
     var v = view();
+    markWins();
     renderReadout(v);
     drawA(v);
     wireA();
-    drawB(v);
-    wireB();
+    $('panelB').hidden = !CW.full;
+    $('shift').disabled = !CW.full;
+    if (CW.full) { drawB(v); wireB(); }
     renderTable(v);
-    $('footA').textContent = plural(S.expirations, 'expiration') + ' up to ' + S.max_dte + ' days out. Strikes ' + (v.rows.length ? kfmt(v.rows[0].k) : '0') + ' to ' + (v.rows.length ? kfmt(v.rows[v.rows.length - 1].k) : '0') + ' in view.';
-    $('footB').textContent = 'All ' + S.contracts.toLocaleString('en-US') + ' contracts, recalculated at each price.';
+    renderSource();
+    $('subA').textContent = 'Dollars of hedging for a 1% move in ' + SYM + (named ? ', ' + shortName(CW.key) : '');
+    $('subB').textContent = 'Total across all strikes if ' + SYM + ' moved to that level' + (named ? ' (' + shortName(CW.key) + ')' : '') + '. Click the curve to move the slider.';
+    $('footA').textContent = plural(CW.expirations, 'expiration') + (!named ? ' up to ' + S.max_dte + ' days out' : CW.key === 'nearest' ? ', ' + dayLabel(CW.last) : ' through ' + dayLabel(CW.last)) + '. Strikes ' + (v.rows.length ? kfmt(v.rows[0].k) : '0') + ' to ' + (v.rows.length ? kfmt(v.rows[v.rows.length - 1].k) : '0') + ' in view.';
+    $('footB').textContent = 'All ' + CW.contracts.toLocaleString('en-US') + ' contracts, recalculated at each price.';
+  }
+
+  /* ---------- window buttons and the source chart ---------- */
+  function buildWins() {
+    var box = $('wins'); box.textContent = '';
+    var on = !!(S.windows && S.exp && S.exp.length);
+    box.hidden = !on;
+    if (!on) { return; }
+    var lab = document.createElement('span'); lab.className = 'wins-label'; lab.textContent = 'Expirations'; box.appendChild(lab);
+    [['nearest', 'Nearest expiration'], ['d7', 'Next 7 days'], ['d30', 'Next 30 days'], ['all', 'All expirations']].forEach(function (d) {
+      var b = winBlock(d[0]);
+      var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'win'; btn.setAttribute('data-win', d[0]); btn.setAttribute('aria-pressed', 'false');
+      var t = document.createElement('b'); t.textContent = d[1];
+      var sub = document.createElement('span');
+      if (!b) { btn.disabled = true; sub.textContent = 'None in range'; }
+      else if (d[0] === 'nearest') { sub.textContent = (S.exp[0][1] === 0 ? 'Today, ' : '') + shortDay(S.exp[0][0]); }
+      else if (d[0] === 'all') { sub.textContent = 'Up to ' + S.max_dte + ' days'; }
+      else { sub.textContent = plural(b.expirations, 'expiration'); }
+      btn.appendChild(t); btn.appendChild(sub);
+      btn.addEventListener('click', function () { setWindow(d[0]); });
+      box.appendChild(btn);
+    });
+  }
+  function markWins() {
+    document.querySelectorAll('#wins .win').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-win') === st.win ? 'true' : 'false'); });
+  }
+  function setWindow(key) { st.win = key; st.active = -1; render(); syncUrl(); }
+  function syncUrl() {
+    try {
+      var url = new URL(window.location.href);
+      if (st.cur) { url.searchParams.set('t', st.cur); }
+      if (st.win && st.win !== 'all') { url.searchParams.set('w', st.win); } else { url.searchParams.delete('w'); }
+      window.history.replaceState(null, '', url.pathname + url.search + url.hash);
+    } catch (err) { /* a sandboxed preview may not allow this */ }
+  }
+  function pc(x) { return fixed(x * 100, x >= 0.095 ? 0 : 1) + '%'; }
+  function dueText(dte) { return dte === 0 ? 'today' : dte + (dte === 1 ? ' day out' : ' days out'); }
+  function renderSource() {
+    var has = !!(S.exp && S.exp.length), winsOn = !$('wins').hidden;
+    $('panelC').hidden = !has; $('tblExp').hidden = !has;
+    var note = $('winNote');
+    note.hidden = !(winsOn && st.win === 'nearest');
+    if (!note.hidden) { note.textContent = 'The nearest expiration moves the most with the price and with time left. It is also where the assumption about who holds the options is least certain, so read this view as a rough picture.'; }
+    if (!has) { return; }
+    var rows = S.exp.map(function (e, idx) { return { idx: idx, date: e[0], dte: e[1], gross: e[2], net: e[3] }; });
+    var total = rows.reduce(function (a, r) { return a + r.gross; }, 0);
+    rows.forEach(function (r) { r.share = total > 0 ? r.gross / total : 0; r.inw = inWin(st.win, r.idx, r.dte); });
+    srcRows = rows;
+    var sum7 = 0, sum30 = 0;
+    rows.forEach(function (r) { if (r.dte <= 7) { sum7 += r.share; } if (r.dte <= 30) { sum30 += r.share; } });
+    var near = rows[0], flagged = rows.filter(function (r) { return r.share > 0.2; });
+    var text = 'The nearest expiration (' + dayLabel(near.date) + (near.dte === 0 ? ', today' : '') + ') holds ' + pc(near.share) + ' of the total. Within 7 days the share is ' + pc(sum7) + ', and within 30 days it is ' + pc(sum30) + '. ';
+    if (flagged.length) {
+      text += 'Over 20%: ' + flagged.slice(0, 3).map(function (r) { return dayLabel(r.date) + ' (' + dueText(r.dte) + ') holds ' + pc(r.share); }).join('; ') + (flagged.length > 3 ? '; and ' + (flagged.length - 3) + ' more' : '') + '.';
+    } else { text += 'No single expiration holds more than 20% of the total.'; }
+    $('srcNote').textContent = text;
+    var zero = S.shifts.indexOf(0), b7 = winBlock('d7'), a = $('agree');
+    a.textContent = '';
+    if (b7 && !b7.isAll) {
+      var n7 = b7.total[rowOf(b7, zero)], na = S.total_all[zero];
+      if (n7 !== 0 && na !== 0) {
+        var p7 = n7 > 0, pa = na > 0, m7 = money(n7, unitFor(Math.abs(n7)), true), ma = money(na, unitFor(Math.abs(na)), true);
+        a.textContent = p7 === pa
+          ? 'The next 7 days and all expirations both lean ' + (p7 ? 'positive' : 'negative') + ' (' + m7 + ' and ' + ma + ' per 1% move).'
+          : 'The next 7 days lean ' + (p7 ? 'positive' : 'negative') + ' (' + m7 + '), while all expirations lean ' + (pa ? 'positive' : 'negative') + ' (' + ma + ') per 1% move.';
+      }
+    }
+    var ug = unitFor(total);
+    $('footC').textContent = plural(rows.length, 'expiration') + ' up to ' + S.max_dte + ' days out. Before netting calls against puts the total is ' + money(total, ug, false) + ' per 1% move.';
+    $('chartC').setAttribute('aria-label', 'Share of the total gamma exposure held by each expiration for ' + SYM + '. ' + text);
+    drawC(rows);
+    wireC();
+    var body = $('tblExpBody'), uu = unitFor(rows.reduce(function (a2, r) { return Math.max(a2, Math.abs(r.net)); }, 0));
+    body.textContent = '';
+    rows.forEach(function (r) {
+      var tr = document.createElement('tr');
+      if (r.share > 0.2) { tr.className = 'wall'; }
+      [dayLabel(r.date), String(r.dte), pc(r.share), money(r.net, uu, true)].forEach(function (txt) { var td = document.createElement('td'); td.textContent = txt; tr.appendChild(td); });
+      body.appendChild(tr);
+    });
+    $('tblExpCap').textContent = 'Each expiration\'s share of the total for ' + SYM + ', and its net gamma per 1% move at the current price.';
+  }
+  function drawC(rows) {
+    var host = $('chartC'), Wd = Math.max(280, host.clientWidth || 640), narrow = Wd < 520;
+    var H = narrow ? 210 : 236, m = { l: narrow ? 38 : 48, r: narrow ? 8 : 18, t: 26, b: narrow ? 40 : 52 };
+    var pw = Wd - m.l - m.r, ph = H - m.t - m.b, n = rows.length, slot = pw / n, bw = Math.max(3, Math.min(28, slot - 2));
+    var maxS = rows.reduce(function (a, r) { return Math.max(a, r.share); }, 0);
+    var tk = niceTicks(0, Math.max(maxS * 100 * 1.15, 24), 4), yv = tk.ticks[tk.ticks.length - 1];
+    var X0 = function (idx) { return m.l + slot * idx + (slot - bw) / 2; };
+    var Y = function (pct) { return m.t + (yv - pct) / yv * ph; };
+    var svg = el('svg', { viewBox: '0 0 ' + Wd + ' ' + H, role: 'presentation', focusable: 'false' });
+    tk.ticks.forEach(function (t) {
+      var y = Y(t);
+      svg.appendChild(el('line', { class: t === 0 ? 'zero' : 'grid', x1: m.l, x2: Wd - m.r, y1: y, y2: y }));
+      svg.appendChild(el('text', { x: m.l - 8, y: y + 4, 'text-anchor': 'end' }, fixed(t, 0) + '%'));
+    });
+    svg.appendChild(el('line', { class: 'ref', x1: m.l, x2: Wd - m.r, y1: Y(20), y2: Y(20) }));
+    var g = el('g', {}), y0 = Y(0);
+    rows.forEach(function (r, idx) {
+      var x = X0(idx), y1 = Y(r.share * 100);
+      var d = barPath(+x.toFixed(2), +bw.toFixed(2), +y0.toFixed(2), +y1.toFixed(2));
+      if (!d) { return; }
+      g.appendChild(el('path', { class: (r.net >= 0 ? 'bar-pos' : 'bar-neg') + (r.inw ? '' : ' bar-out'), d: d }));
+      if (r.share > 0.2) {
+        g.appendChild(el('path', { class: 'flagbox', d: d }));
+        g.appendChild(el('text', { class: 'halo', x: x + bw / 2, y: y1 - 6, 'text-anchor': 'middle' }, pc(r.share)));
+      }
+    });
+    svg.appendChild(g);
+    var every = Math.max(1, Math.ceil(46 / slot));
+    rows.forEach(function (r, idx) {
+      if (idx % every !== 0) { return; }
+      var cx = m.l + slot * idx + slot / 2;
+      svg.appendChild(el('line', { class: 'grid', x1: cx, x2: cx, y1: H - m.b, y2: H - m.b + 4 }));
+      svg.appendChild(el('text', { x: cx, y: H - m.b + 17, 'text-anchor': 'middle' }, shortDay(r.date)));
+      if (!narrow) { svg.appendChild(el('text', { class: 'small', x: cx, y: H - m.b + 31, 'text-anchor': 'middle' }, r.dte === 0 ? 'today' : r.dte + 'd')); }
+    });
+    svg.appendChild(el('text', { class: 'axis-title', x: m.l - 8, y: m.t - 12, 'text-anchor': 'end' }, 'Share'));
+    svg.appendChild(el('text', { class: 'axis-title', x: m.l + pw / 2, y: H - 4, 'text-anchor': 'middle' }, 'Expiration date'));
+    svg.appendChild(el('rect', { class: 'hov', id: 'hovC', x: 0, y: m.t, width: 0, height: ph, rx: 4, visibility: 'hidden' }));
+    rows.forEach(function (r, idx) { svg.appendChild(el('rect', { x: m.l + slot * idx, y: m.t, width: slot, height: ph, fill: 'transparent', 'data-idx': idx })); });
+    host.querySelectorAll('svg').forEach(function (nd) { nd.remove(); });
+    host.insertBefore(svg, host.firstChild);
+    geoC = { W: Wd, m: m, slot: slot, bw: bw, Y: Y, X0: X0 };
+  }
+  function showTipC(idx) {
+    var host = $('chartC'), r = srcRows[idx]; if (!r || !geoC) { return; }
+    var hov = $('hovC');
+    hov.setAttribute('x', geoC.m.l + geoC.slot * idx); hov.setAttribute('width', geoC.slot); hov.setAttribute('visibility', 'visible');
+    var t = ensureTip(host);
+    fillTip(t, dayLabel(r.date) + ' · ' + dueText(r.dte), pc(r.share) + ' of the total', [
+      { label: 'Calls and puts added', value: money(r.gross, unitFor(r.gross), false) },
+      { key: r.net >= 0 ? 'pos' : 'neg', label: 'Net at the current price', value: money(r.net, unitFor(Math.abs(r.net)), true) }
+    ]);
+    placeTip(host, t, geoC.X0(idx) + geoC.bw / 2, geoC.Y(r.share * 100));
+  }
+  function hideTipC() {
+    var hov = $('hovC'); if (hov) { hov.setAttribute('visibility', 'hidden'); }
+    var t = $('chartC').querySelector('.tip'); if (t) { t.hidden = true; }
+  }
+  function wireC() {
+    var host = $('chartC');
+    host.querySelectorAll('rect[data-idx]').forEach(function (r) {
+      r.addEventListener('pointermove', function () { showTipC(+r.getAttribute('data-idx')); });
+      r.addEventListener('pointerdown', function () { showTipC(+r.getAttribute('data-idx')); });
+    });
+    host.querySelector('svg').addEventListener('pointerleave', hideTipC);
   }
   /* ---------- messages and states ---------- */
   var notes = { preview: '', stale: '', limited: '' };
@@ -771,6 +998,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   function showData(on) {
     $('kpis').hidden = !on; $('panelA').hidden = !on; $('panelB').hidden = !on; $('tbl').hidden = !on;
     $('gone').hidden = on;
+    if (!on) { $('wins').hidden = true; $('winNote').hidden = true; $('panelC').hidden = true; $('tblExp').hidden = true; }
     if (!on) { $('regime').hidden = true; $('px').textContent = ' '; $('asof').textContent = ''; }
   }
   function gone(sym, name, heading, text, detail) {
@@ -902,10 +1130,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     var mine = ++st.req;
     st.cur = sym; say(''); markPressed(sym);
     $('q').value = sym;
-    try {
-      var url = new URL(window.location.href); url.searchParams.set('t', sym);
-      window.history.replaceState(null, '', url.pathname + url.search + url.hash);
-    } catch (err) { /* a sandboxed preview may not allow this */ }
+    syncUrl();
     document.title = sym + ' Gamma Dashboard' + (PREVIEW ? ' preview' : ' · Splendidvision');
     $('sym').textContent = sym; $('nm').textContent = e.n || '';
     if (e.st === 'thin') {
@@ -913,7 +1138,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       return;
     }
     if (e.st === 'no_options') {
-      gone(sym, e.n, 'No listed options for ' + sym, 'There are no listed options within 45 days of today, so there is nothing to calculate.', '');
+      gone(sym, e.n, 'No listed options for ' + sym, 'There are no listed options within the next 60 days, so there is nothing to calculate.', '');
       return;
     }
     $('gx').classList.add('loading');
@@ -959,6 +1184,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     }
     refreshNotice();
     showData(true);
+    buildWins();
     render();
   }
 
@@ -983,7 +1209,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   }
   function fail() {
     var n = $('notice'); n.textContent = 'The gamma numbers are not available right now. They are updated each trading day, so check back soon.'; n.className = 'notice error'; n.hidden = false;
-    $('kpis').hidden = true; $('panelA').hidden = true; $('panelB').hidden = true; $('tbl').hidden = true; $('browse').hidden = true;
+    $('kpis').hidden = true; $('panelA').hidden = true; $('panelB').hidden = true; $('tbl').hidden = true; $('browse').hidden = true; $('wins').hidden = true; $('winNote').hidden = true; $('panelC').hidden = true; $('tblExp').hidden = true;
     $('gone').hidden = true; document.querySelector('.finder').hidden = true; document.querySelector('.toolbar').hidden = true;
     $('qmsg').textContent = '';
   }
@@ -995,6 +1221,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     wireOnce(); setupFinder();
     var want = '';
     try { want = new URLSearchParams(window.location.search).get('t') || ''; } catch (err) { want = ''; }
+    try { var wq = new URLSearchParams(window.location.search).get('w') || ''; if (WINKEYS.indexOf(wq) >= 0) { st.win = wq; } } catch (err) { /* ignore */ }
     var sym = want ? normSym(want) : '', unknown = '';
     if (want && !IDX.by[sym]) { unknown = want.trim().toUpperCase(); sym = ''; }
     if (!sym) { sym = IDX.by.SPY ? 'SPY' : list[0].s; }
