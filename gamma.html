@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gamma Dashboard · Splendidvision</title>
+<title>Gamma Exposure Chart · Splendidvision</title>
 <meta name="description" content="Where option hedging is concentrated in any of 500+ US stocks and ETFs, strike by strike, and how that changes if the price moves. Calculated from open interest in the option chain.">
 <meta name="theme-color" content="#05070d">
 <link rel="canonical" href="https://splendidvision.com/gamma.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Splendidvision">
 <meta property="og:url" content="https://splendidvision.com/gamma.html">
-<meta property="og:title" content="Gamma Dashboard · Splendidvision">
+<meta property="og:title" content="Gamma Exposure Chart · Splendidvision">
 <meta property="og:description" content="Where option hedging is concentrated in any of 500+ US stocks and ETFs, strike by strike.">
 <meta property="og:image" content="https://splendidvision.com/og-card.jpg">
 <meta property="og:image:width" content="1200">
@@ -249,7 +249,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
             <div class="menu-list" id="tools-menu" hidden>
               <a href="expectancy.html" data-track="nav_tools_expectancy"><strong>Trading Expectancy Calculator</strong><span>What a win rate is really worth</span></a>
               <a href="levels.html" data-track="nav_tools_levels"><strong>Pivot &amp; Fibonacci Levels</strong><span>Reference levels from the last completed day, week or month</span></a>
-              <a href="gamma.html" aria-current="page" data-track="nav_tools_gamma"><strong>Gamma Dashboard</strong><span>Where option hedging is concentrated, by strike</span></a>
+              <a href="gamma.html" aria-current="page" data-track="nav_tools_gamma"><strong>Gamma Exposure Chart</strong><span>Where option hedging is concentrated, by strike</span></a>
               <hr class="menu-sep">
               <a class="menu-all" href="tools.html" data-track="nav_tools_all">All tools</a>
             </div>
@@ -279,14 +279,14 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     </nav>
     <div class="hero-copy">
       <p class="eyebrow">Tool</p>
-      <h1>Gamma Dashboard</h1>
+      <h1>Gamma Exposure Chart</h1>
       <p class="lede">Where option hedging is concentrated, strike by strike, how that picture changes if the price moves, and how much of it comes from options that expire soon. Pick any of the 500+ US stocks and ETFs we cover. Calculated from open interest in the option chain and updated each trading day.</p>
     </div>
   </div>
 </header>
 
 <main>
-  <section class="wrap section" id="gx" aria-label="Gamma Dashboard">
+  <section class="wrap section" id="gx" aria-label="Gamma Exposure Chart">
     <div id="notice" class="notice" role="status" hidden></div>
 
     <div class="finder">
@@ -1131,7 +1131,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     st.cur = sym; say(''); markPressed(sym);
     $('q').value = sym;
     syncUrl();
-    document.title = sym + ' Gamma Dashboard' + (PREVIEW ? ' preview' : ' · Splendidvision');
+    document.title = sym + ' Gamma Exposure Chart' + (PREVIEW ? ' preview' : ' · Splendidvision');
     $('sym').textContent = sym; $('nm').textContent = e.n || '';
     if (e.st === 'thin') {
       gone(sym, e.n, 'Not enough option data for ' + sym, sym + ' has too few option contracts with open interest to give a reliable picture, so we do not show one.', e.why);
