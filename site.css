@@ -27,5 +27,8 @@
 .nav-home { display: inline-flex; align-items: center; gap: 7px; }
 .nav-home svg { width: 17px; height: 17px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 
+/* Keep an open drop-down above everything under the header. Some pages clip the sky picture with overflow: hidden, which also cut the menu off at the bottom of the header, and later sections could paint over it. */
+header.hero { position: relative; z-index: 20; overflow: visible; }
+
 /* Without JavaScript the dropdown cannot open, so a plain link to the Tools page stands in for it. */
 .menu-fallback { display: none; }
