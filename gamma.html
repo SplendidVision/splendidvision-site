@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gamma Dashboard · Splendidvision</title>
+<meta name="description" content="Where option hedging is concentrated in any of 500+ US stocks and ETFs, strike by strike, and how that changes if the price moves. Calculated from open interest in the option chain.">
+<meta name="theme-color" content="#05070d">
+<link rel="canonical" href="https://splendidvision.com/gamma.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Splendidvision">
+<meta property="og:url" content="https://splendidvision.com/gamma.html">
+<meta property="og:title" content="Gamma Dashboard · Splendidvision">
+<meta property="og:description" content="Where option hedging is concentrated in any of 500+ US stocks and ETFs, strike by strike.">
+<meta property="og:image" content="https://splendidvision.com/og-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="site.css?v=20261206a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* One night-sky page like the rest of the site. Layout idea: a readout of the market state on top (net gamma, walls, flip), the strike chart with a spot-move slider, then the net-gamma-by-price curve. Bars use the validated blue and red pair, never green (green means a gain on this site). */
+  --bg: #05070d;
+  --panel: #0b101d;
+  --line: #1c2539;
+  --grid: #172033;
+  --ink: #e9edf7;
+  --muted: #9aa5bd;
+  --accent: #e5b76f;
+  --pos: #338ced;
+  --neg: #eb6263;
+  --pos-soft: rgba(51, 140, 237, 0.13);
+  --neg-soft: rgba(235, 98, 99, 0.13);
+  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 1.0625rem; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, .chart:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.wrap { width: 100%; max-width: 1040px; margin-inline: auto; padding-inline: max(16px, 4vw); }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 600; line-height: 1.15; text-wrap: balance; margin: 0; }
+h2 { font-size: clamp(1.4rem, 3vw, 1.8rem); }
+p { margin: 0; }
+
+/* Hero */
+.hero { position: relative; overflow: hidden; background: var(--bg); }
+#sky { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.hero-inner { position: relative; z-index: 1; padding-bottom: clamp(26px, 4vw, 40px); }
+.topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; padding-block: 16px 14px; }
+.wordmark { color: var(--ink); text-decoration: none; font-weight: 700; font-size: 1rem; letter-spacing: 0.32em; text-transform: uppercase; }
+.navlinks { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 0.95rem; }
+.navlinks a { color: var(--muted); text-decoration: none; }
+.navlinks a:hover { color: var(--ink); }
+.navlinks a[aria-current="page"] { color: var(--ink); border-bottom: 1px solid var(--accent); }
+.hero-copy { padding-top: clamp(2px, 1vw, 8px); max-width: 920px; }
+.eyebrow { margin-bottom: 6px; color: var(--accent); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; }
+.hero h1 { font-size: clamp(1.85rem, 4.6vw, 2.7rem); letter-spacing: -0.01em; }
+.lede { margin-top: 8px; color: #cdd5e6; font-size: clamp(0.98rem, 2vw, 1.08rem); max-width: 80ch; }
+
+/* Readout */
+.section { padding-block: clamp(22px, 3.5vw, 36px); }
+.notice { margin-bottom: 14px; padding: 10px 14px; color: #f3dcae; background: rgba(229, 183, 111, 0.09); border: 1px solid rgba(229, 183, 111, 0.35); border-radius: 12px; font-size: 0.9rem; line-height: 1.5; }
+.notice.error { color: #f6c3bd; background: rgba(235, 98, 99, 0.08); border-color: rgba(235, 98, 99, 0.4); }
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px; margin-bottom: 14px; }
+.ticker { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.sym { font-weight: 700; font-size: 1.05rem; letter-spacing: 0.14em; }
+.px { font-size: 1.5rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.meta { color: var(--muted); font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+.pill { display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px 5px 9px; border: 1px solid var(--line); border-radius: 999px; font-size: 0.88rem; font-weight: 600; background: var(--panel); }
+.pill svg { width: 16px; height: 16px; flex: none; }
+.pill.pos svg { color: var(--pos); }
+.pill.neg svg { color: var(--neg); }
+.kpis { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+.panel { padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); min-width: 0; }
+.kpi .label { color: var(--muted); font-size: 0.86rem; font-weight: 600; letter-spacing: 0.02em; }
+.kpi .val { margin-top: 4px; font-size: 1.7rem; font-weight: 600; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.kpi.hero-tile .val { font-size: clamp(2.6rem, 6vw, 3.4rem); line-height: 1.05; letter-spacing: -0.01em; }
+.kpi .val small { font-size: 0.95rem; font-weight: 600; color: var(--muted); letter-spacing: 0; }
+.kpi .sub { margin-top: 6px; color: var(--muted); font-size: 0.84rem; line-height: 1.4; font-variant-numeric: tabular-nums; }
+.kpi .key { display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 3px; vertical-align: baseline; }
+.kpi .key.pos { background: var(--pos); }
+.kpi .key.neg { background: var(--neg); }
+.kpi .key.flip { background: var(--accent); border-radius: 50%; }
+
+/* Ticker finder */
+.finder { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 18px; margin-bottom: 16px; }
+.finder-box { flex: 1 1 340px; max-width: 520px; min-width: 0; }
+.finder label { display: block; margin-bottom: 4px; color: var(--muted); font-size: 0.86rem; font-weight: 600; letter-spacing: 0.02em; }
+.combo { position: relative; display: flex; gap: 8px; }
+.combo input { flex: 1; min-width: 0; padding: 10px 14px; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 12px; font: inherit; font-size: 1rem; letter-spacing: 0.01em; }
+.combo input::placeholder { color: #6f7a93; }
+.combo input:hover { border-color: #2a3552; }
+.btn.solid { padding: 9px 18px; color: #05070d; background: var(--accent); border-color: var(--accent); font-weight: 700; font-size: 0.95rem; border-radius: 12px; }
+.btn.solid:hover { filter: brightness(1.08); }
+.opts { position: absolute; z-index: 20; top: calc(100% + 6px); left: 0; right: 0; max-height: 340px; margin: 0; padding: 6px; overflow: auto; list-style: none; background: #101727; border: 1px solid #2a3552; border-radius: 12px; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5); }
+.opts li { display: flex; align-items: baseline; gap: 10px; padding: 8px 10px; border-radius: 8px; cursor: pointer; }
+.opts li[aria-selected="true"], .opts li:hover { background: rgba(229, 183, 111, 0.12); }
+.opts .o-sym { min-width: 5.2ch; font-weight: 700; letter-spacing: 0.06em; }
+.opts .o-name { flex: 1; min-width: 0; overflow: hidden; color: var(--muted); font-size: 0.9rem; text-overflow: ellipsis; white-space: nowrap; }
+.opts .o-tag { color: var(--muted); font-size: 0.76rem; letter-spacing: 0.04em; text-transform: uppercase; }
+.finder-msg { min-height: 1.3em; margin-top: 6px; color: var(--accent); font-size: 0.88rem; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 2px; }
+.chip { padding: 5px 12px; color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 999px; font: inherit; font-size: 0.86rem; font-weight: 600; letter-spacing: 0.05em; cursor: pointer; }
+.chip:hover { border-color: var(--accent); }
+.chip[aria-pressed="true"] { color: #05070d; background: var(--accent); border-color: var(--accent); }
+.allgrid { display: flex; flex-wrap: wrap; gap: 6px; max-height: 300px; margin-top: 8px; padding: 12px; overflow: auto; border: 1px solid var(--line); border-radius: 10px; }
+.allgrid .chip { padding: 3px 9px; font-size: 0.8rem; }
+.allgrid .chip.off { color: var(--muted); border-style: dashed; }
+.gone { padding: 22px 20px; text-align: left; }
+.gone h3 { margin-bottom: 6px; font-size: 1.1rem; }
+.gone p { color: #cdd5e6; max-width: 70ch; }
+.loading .kpis, .loading .stack { opacity: 0.45; transition: opacity 0.15s; }
+.name { color: var(--muted); font-size: 0.95rem; }
+
+/* Chart panels */
+.panel-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 20px; }
+.panel h3 { font-family: var(--font-body); font-size: 1rem; font-weight: 700; letter-spacing: 0.01em; }
+.panel .sub { margin-top: 2px; color: var(--muted); font-size: 0.85rem; }
+.legend { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; color: var(--muted); font-size: 0.82rem; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; }
+.legend i.line { width: 16px; height: 0; border-top: 2px solid var(--accent); border-radius: 0; }
+.legend i.pos { background: var(--pos); }
+.legend i.neg { background: var(--neg); }
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 14px 0 6px; }
+.controls label { font-size: 0.9rem; font-weight: 600; }
+.controls output { min-width: 15ch; color: var(--ink); font-size: 0.92rem; font-variant-numeric: tabular-nums; }
+.controls .range { flex: 1 1 260px; display: flex; align-items: center; gap: 10px; min-width: 0; }
+.controls .end { color: var(--muted); font-size: 0.8rem; font-variant-numeric: tabular-nums; }
+input[type="range"] { flex: 1; min-width: 0; height: 28px; margin: 0; background: transparent; -webkit-appearance: none; appearance: none; cursor: pointer; }
+input[type="range"]::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: var(--line); }
+input[type="range"]::-moz-range-track { height: 4px; border-radius: 2px; background: var(--line); }
+input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; margin-top: -8px; border-radius: 50%; background: var(--accent); border: 3px solid var(--panel); box-shadow: 0 0 0 1px var(--accent); }
+input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: var(--accent); border: 3px solid var(--panel); box-shadow: 0 0 0 1px var(--accent); }
+.btn { padding: 5px 12px; color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 999px; font: inherit; font-size: 0.85rem; cursor: pointer; }
+.btn:hover { border-color: var(--accent); }
+.view-note { min-height: 1.4em; margin: 2px 0 6px; color: var(--accent); font-size: 0.88rem; font-variant-numeric: tabular-nums; }
+.chart { position: relative; width: 100%; margin-top: 6px; touch-action: pan-y; }
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; pointer-events: none; }
+.chart rect[data-idx], .chart #hitB { pointer-events: all; }
+.chart text { font-family: var(--font-body); fill: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.chart .halo { fill: var(--ink); stroke: var(--panel); stroke-width: 4px; paint-order: stroke; font-size: 12px; font-weight: 600; }
+.chart .grid { stroke: var(--grid); stroke-width: 1; }
+.chart .zero { stroke: #3a4663; stroke-width: 1; }
+.chart .bar-pos { fill: var(--pos); }
+.chart .bar-neg { fill: var(--neg); }
+.chart .bar-dim { opacity: 0.55; }
+.chart .band-pos { fill: var(--pos-soft); }
+.chart .band-neg { fill: var(--neg-soft); }
+.chart .spot { stroke: var(--accent); stroke-width: 1.5; }
+.chart .ghost { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 4; }
+.chart .pill-bg { fill: var(--accent); }
+.chart .pill-tx { fill: #05070d; font-weight: 700; font-size: 12px; }
+.chart .hov { fill: rgba(233, 237, 247, 0.07); }
+.chart .cross { stroke: #7f8aa6; stroke-width: 1; }
+.chart .ring { stroke: var(--panel); stroke-width: 2; }
+.chart .line-pos { stroke: var(--pos); fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.chart .line-neg { stroke: var(--neg); fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.chart .area-pos { fill: var(--pos); opacity: 0.1; }
+.chart .area-neg { fill: var(--neg); opacity: 0.1; }
+.chart .axis-title { font-size: 11.5px; letter-spacing: 0.02em; }
+.tip { position: absolute; z-index: 5; min-width: 168px; max-width: 240px; padding: 9px 11px; color: var(--ink); background: #121a2c; border: 1px solid #2a3552; border-radius: 10px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45); font-size: 0.84rem; line-height: 1.4; pointer-events: none; font-variant-numeric: tabular-nums; }
+.tip .t-head { color: var(--muted); font-size: 0.8rem; }
+.tip .t-val { margin: 2px 0 6px; font-size: 1.15rem; font-weight: 700; }
+.tip .t-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--muted); }
+.tip .t-row b { color: var(--ink); font-weight: 600; }
+.tip .t-row i { display: inline-block; width: 10px; height: 0; margin-right: 6px; border-top: 3px solid; }
+.tip .t-row i.pos { border-color: var(--pos); }
+.tip .t-row i.neg { border-color: var(--neg); }
+.foot-line { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; color: var(--muted); font-size: 0.82rem; }
+.stack { display: grid; gap: 14px; }
+details.browse { margin: -4px 0 14px; color: var(--muted); font-size: 0.88rem; }
+details.browse summary { cursor: pointer; color: var(--ink); font-weight: 600; }
+details.tbl { margin-top: 14px; color: var(--muted); font-size: 0.88rem; }
+details.tbl summary { cursor: pointer; color: var(--ink); font-weight: 600; }
+details.tbl .scroll { max-height: 340px; margin-top: 8px; overflow: auto; border: 1px solid var(--line); border-radius: 10px; }
+details.tbl table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+details.tbl th, details.tbl td { padding: 6px 12px; text-align: right; border-bottom: 1px solid var(--line); white-space: nowrap; }
+details.tbl th:first-child, details.tbl td:first-child { text-align: left; }
+details.tbl thead th { position: sticky; top: 0; background: var(--panel); color: var(--ink); font-weight: 600; }
+details.tbl tr.wall td { background: rgba(229, 183, 111, 0.07); }
+.neg-t { color: var(--ink); }
+
+/* About and disclaimer */
+.about { padding-block: clamp(24px, 4vw, 40px); border-top: 1px solid var(--line); }
+.about h2 { margin-bottom: 14px; }
+.about ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; max-width: 80ch; color: #cdd5e6; font-size: 0.98rem; }
+.about li { padding-left: 16px; position: relative; }
+.about li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.about li b { color: var(--ink); }
+.disclaimer { border-top: 1px solid var(--line); padding-block: 36px; }
+.disclaimer h2 { font-size: 1.15rem; margin-bottom: 10px; }
+.disclaimer p { color: var(--muted); font-size: 0.95rem; max-width: 84ch; }
+.disclaimer p + p { margin-top: 10px; }
+footer { border-top: 1px solid var(--line); padding-block: 22px 34px; color: var(--muted); font-size: 0.9rem; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; }
+
+@media (max-width: 860px) { .kpis { grid-template-columns: 1fr 1fr; } .kpi.hero-tile { grid-column: 1 / -1; } }
+@media (max-width: 520px) { .kpis .kpi:last-child { grid-column: 1 / -1; } .panel { padding: 14px 12px; } .controls output { min-width: 0; flex: 1 1 100%; order: 3; } }
+@media (forced-colors: active) { .chart .bar-pos { fill: Highlight; } .chart .bar-neg { fill: CanvasText; } .chart .band-pos, .chart .band-neg { fill: none; stroke: GrayText; } }
+</style>
+</head>
+<body>
+
+<header class="hero" id="top">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="wrap hero-inner">
+    <nav class="topbar" aria-label="Primary">
+      <a class="wordmark" href="index.html" data-track="nav_wordmark">Splendidvision</a>
+      <div class="navlinks">
+        <a class="nav-home" href="index.html" data-track="nav_home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg>Home</a>
+        <a href="index.html#signals" data-track="nav_signals">Signals</a>
+        <a href="audit.html" data-track="nav_audit">Audit</a>
+        <div class="menu-group">
+          <div class="menu" data-menu>
+            <button class="menu-btn" type="button" aria-expanded="false" aria-controls="tools-menu" data-current>Tools <svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <div class="menu-list" id="tools-menu" hidden>
+              <a href="expectancy.html" data-track="nav_tools_expectancy"><strong>Trading Expectancy Calculator</strong><span>What a win rate is really worth</span></a>
+              <a href="levels.html" data-track="nav_tools_levels"><strong>Pivot &amp; Fibonacci Levels</strong><span>Reference levels from the last completed day, week or month</span></a>
+              <a href="gamma.html" aria-current="page" data-track="nav_tools_gamma"><strong>Gamma Dashboard</strong><span>Where option hedging is concentrated, by strike</span></a>
+              <hr class="menu-sep">
+              <a class="menu-all" href="tools.html" data-track="nav_tools_all">All tools</a>
+            </div>
+          </div>
+          <a class="menu-fallback" href="tools.html" aria-current="page">Tools</a>
+          <div class="menu" data-menu="games">
+            <button class="menu-btn" type="button" aria-expanded="false" aria-controls="games-menu">Games <svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <div class="menu-list" id="games-menu" hidden>
+              <a href="falcon.html" data-track="nav_games_falcon"><strong>Falcon Flappy</strong><span>Fly the candles, catch the tickers</span></a>
+              <a href="nvda-run.html" data-track="nav_games_nvda"><strong>NVDA World Run</strong><span>Run the live chart, grab the dollars</span></a>
+              <a href="spx-outbreak.html" data-track="nav_games_spx"><strong>SPX Outbreak</strong><span>Shoot the viruses, wave after wave</span></a>
+              <hr class="menu-sep">
+              <a class="menu-all" href="games.html" data-track="nav_games_all">All games</a>
+            </div>
+          </div>
+          <a class="menu-fallback" href="games.html" data-track="nav_games_all">Games</a>
+          <div class="menu" data-menu="knowledge">
+            <button class="menu-btn" type="button" aria-expanded="false" aria-controls="knowledge-menu">Knowledge <svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <div class="menu-list" id="knowledge-menu" hidden>
+              <a href="faq.html" data-track="nav_knowledge_faq"><strong>Trading FAQ</strong><span>Plain answers to common trading questions</span></a>
+              <a href="glossary.html" data-track="nav_knowledge_glossary"><strong>Trading Glossary</strong><span>Options and chart terms, with pictures</span></a>
+            </div>
+          </div>
+          <a class="menu-fallback" href="faq.html" data-track="nav_knowledge_faq">Knowledge</a>
+        </div>
+      </div>
+    </nav>
+    <div class="hero-copy">
+      <p class="eyebrow">Tool</p>
+      <h1>Gamma Dashboard</h1>
+      <p class="lede">Where option hedging is concentrated, strike by strike, and how that picture changes if the price moves. Pick any of the 500+ US stocks and ETFs we cover. Calculated from open interest in the option chain and updated each trading day.</p>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="wrap section" id="gx" aria-label="Gamma Dashboard">
+    <div id="notice" class="notice" role="status" hidden></div>
+
+    <div class="finder">
+      <div class="finder-box">
+        <label for="q">Ticker</label>
+        <div class="combo">
+          <input id="q" type="text" role="combobox" aria-expanded="false" aria-controls="qlist" aria-autocomplete="list" aria-describedby="qmsg" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Search a ticker or company, such as AAPL" disabled>
+          <button class="btn solid" type="button" id="qgo" disabled>Show</button>
+          <ul class="opts" id="qlist" role="listbox" aria-label="Matching tickers" hidden></ul>
+        </div>
+        <p class="finder-msg" id="qmsg" role="status" aria-live="polite"></p>
+      </div>
+      <div class="chips" id="chips" role="group" aria-label="Quick picks"></div>
+    </div>
+    <details class="browse" id="browse">
+      <summary>Browse all <span id="browseN">500+</span> tickers</summary>
+      <div class="allgrid" id="allgrid" role="group" aria-label="All tickers"></div>
+    </details>
+
+    <div class="toolbar">
+      <div class="ticker"><span class="sym" id="sym">&nbsp;</span><span class="name" id="nm"></span><span class="px" id="px">&nbsp;</span><span class="meta" id="asof"></span></div>
+      <span class="pill" id="regime" hidden></span>
+    </div>
+
+    <div class="panel gone" id="gone" hidden>
+      <h3 id="goneH"></h3>
+      <p id="goneP"></p>
+    </div>
+
+    <div class="kpis" id="kpis">
+      <div class="panel kpi hero-tile"><div class="label" id="k-net-label">Net gamma, all strikes</div><div class="val" id="k-net">&nbsp;</div><div class="sub" id="k-net-sub"></div></div>
+      <div class="panel kpi"><div class="label"><span class="key pos"></span>Call wall</div><div class="val" id="k-call">&nbsp;</div><div class="sub" id="k-call-sub"></div></div>
+      <div class="panel kpi"><div class="label"><span class="key neg"></span>Put wall</div><div class="val" id="k-put">&nbsp;</div><div class="sub" id="k-put-sub"></div></div>
+      <div class="panel kpi"><div class="label"><span class="key flip"></span>Gamma flip</div><div class="val" id="k-flip">&nbsp;</div><div class="sub" id="k-flip-sub"></div></div>
+    </div>
+
+    <div class="stack">
+      <div class="panel" id="panelA">
+        <div class="panel-head">
+          <div><h3>Gamma exposure by strike</h3><p class="sub" id="subA">Dollars of hedging for a 1% move</p></div>
+          <div class="legend" aria-label="Legend"><span><i class="pos"></i>Positive net gamma</span><span><i class="neg"></i>Negative net gamma</span><span><i class="line"></i>Price</span></div>
+        </div>
+        <div class="controls">
+          <label for="shift" id="shiftLbl">If the price moves</label>
+          <div class="range"><span class="end" aria-hidden="true" id="endLo">−5%</span><input type="range" id="shift" min="-5" max="5" step="0.5" value="0"><span class="end" aria-hidden="true" id="endHi">+5%</span></div>
+          <output id="shiftOut" for="shift">0.0%</output>
+          <button class="btn" type="button" id="reset" hidden>Back to now</button>
+        </div>
+        <p class="view-note" id="viewNote" aria-live="polite"></p>
+        <div class="chart" id="chartA" tabindex="0" role="group" aria-label="Gamma exposure by strike. Use the left and right arrow keys to move between strikes. The table view below lists every value."></div>
+        <div class="foot-line"><span id="footA"></span><span>Open interest is from the prior close</span></div>
+      </div>
+
+      <div class="panel" id="panelB">
+        <div class="panel-head">
+          <div><h3>Net gamma at each price</h3><p class="sub" id="subB">Total across all strikes if the price moved to that level. Click the curve to move the slider.</p></div>
+          <div class="legend" aria-label="Legend"><span><i class="pos"></i>Positive</span><span><i class="neg"></i>Negative</span></div>
+        </div>
+        <div class="chart" id="chartB" role="img" aria-label="Net gamma across all strikes for price moves from minus 5 percent to plus 5 percent." style="touch-action: none"></div>
+        <div class="foot-line"><span id="footB"></span><span>Where the curve crosses zero is the gamma flip</span></div>
+      </div>
+    </div>
+
+    <details class="tbl" id="tbl">
+      <summary>Table view</summary>
+      <p class="sub" id="tblCap" style="margin-top:6px"></p>
+      <div class="scroll"><table><thead><tr><th scope="col">Strike</th><th scope="col">Calls</th><th scope="col">Puts</th><th scope="col">Net</th></tr></thead><tbody id="tblBody"></tbody></table></div>
+    </details>
+  </section>
+
+  <section class="about" aria-labelledby="about-h">
+    <div class="wrap">
+      <h2 id="about-h">How to read this</h2>
+      <ul>
+        <li><b>Each bar</b> estimates how many dollars of the stock or ETF dealers would need to buy or sell to stay hedged for a 1% move, from the options at that strike. Blue is positive net gamma and red is negative.</li>
+        <li><b>Positive net gamma</b> usually means hedging pushes against a move, which tends to calm prices. <b>Negative net gamma</b> usually means hedging pushes with the move, which can speed it up.</li>
+        <li><b>Walls</b> are the strikes with the largest call and put exposure near the price. They show where a lot of hedging is concentrated. They are not price targets.</li>
+        <li><b>The gamma flip</b> is the price where the total changes sign. It comes from recalculating every contract at each price on the slider, using the contract's own implied volatility and time left.</li>
+        <li><b>One assumption matters most:</b> the calculation treats dealers as long the calls and short the puts. The option chain does not say who holds what, so read the result as one view of the market, not a measurement.</li>
+        <li><b>Open interest</b> is published once a day. During the day the numbers move with the price, implied volatility and time left, not with new positions.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="disclaimer" aria-labelledby="disc-h">
+    <div class="wrap">
+      <h2 id="disc-h">Important</h2>
+      <p>This page is for general information and education only. It is a calculation from public option data. The numbers are not signals, predictions, price targets or recommendations, and they are not Splendidvision results. Nothing here is investment, legal or tax advice, or an offer to buy or sell any security.</p>
+      <p>Option data comes from a third party and may be delayed, adjusted or inaccurate. The method rests on assumptions that may not hold. Past results do not predict future results, and trading involves a risk of loss. Do your own research and speak with a licensed professional before you make decisions with your money.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><a href="tools.html" data-track="click_tools_footer">&larr; All tools</a> · <a href="index.html" data-track="click_home_footer">Home</a></span>
+    <span>&copy; 2026 Splendidvision · <a href="audit.html" data-track="click_audit_footer">Performance audit</a> · <a href="privacy.html" data-track="click_privacy_footer">Privacy</a></span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var CONFIG = { BASE: 'gamma-data/', QUICK: ['SPY', 'SPX', 'QQQ', 'AAPL', 'NVDA', 'TSLA', 'MSFT'] };
+  var PREVIEW = null;          // preview only: { index, files } in place of the site's gamma-data/ folder
+  var MINUS = '−';
+  var SVGNS = 'http://www.w3.org/2000/svg';
+  var S = null, SYM = '';                 // the file on screen and its symbol
+  var IDX = { list: [], by: {}, latest: '' };
+  var st = { i: 0, active: -1, req: 0, cur: '' };
+  var vis = [];            // chart A: the strikes in view [{j, k, x, net, call, put}]
+  var geoA = null, geoB = null;
+
+  function $(id) { return document.getElementById(id); }
+  function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
+  function fixed(x, d) { return x.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }); }
+  function plural(n, word) { return n.toLocaleString('en-US') + ' ' + word + (n === 1 ? '' : 's'); }
+  function sgn(x, d) { return (x < 0 ? MINUS : '+') + fixed(Math.abs(x), d); }
+  /* values are in $ millions: K below $1M, M, B from $1,000M, T from $1,000,000M */
+  function unitFor(maxAbs) { return maxAbs >= 1e6 ? { div: 1e6, s: 'T' } : maxAbs >= 1000 ? { div: 1000, s: 'B' } : maxAbs >= 1 || maxAbs === 0 ? { div: 1, s: 'M' } : { div: 0.001, s: 'K' }; }
+  function kfmt(k) { return fixed(k, k % 1 === 0 ? 0 : Math.abs(k * 10 - Math.round(k * 10)) < 1e-6 ? 1 : 2); }
+  function digits(a) { return a >= 100 ? 0 : a >= 10 ? 1 : 2; }
+  function money(v, u, signed) {
+    var x = v / u.div, a = Math.abs(x), d = digits(a);
+    return (signed ? (x < 0 ? MINUS : '+') : (x < 0 ? MINUS : '')) + '$' + fixed(a, d) + u.s;
+  }
+  function niceStep(raw) {
+    var p = Math.pow(10, Math.floor(Math.log10(raw))), f = raw / p;
+    return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * p;
+  }
+  function niceTicks(lo, hi, n) {
+    if (!(hi > lo)) { hi = lo + 1; }
+    var step = niceStep((hi - lo) / n);
+    var a = Math.floor(lo / step + 1e-9) * step, b = Math.ceil(hi / step - 1e-9) * step, t = [];
+    for (var v = a; v <= b + step / 2; v += step) { t.push(Math.round(v / step) * step); }
+    return { ticks: t, step: step };
+  }
+  function tickLabel(v, step, u) {
+    var x = v / u.div, s = step / u.div, d = 0, str = String(+s.toPrecision(6));
+    if (str.indexOf('.') >= 0) { d = str.split('.')[1].length; }
+    return (x < 0 ? MINUS : '') + fixed(Math.abs(x), d);
+  }
+  function el(name, attrs, text) {
+    var n = document.createElementNS(SVGNS, name);
+    for (var k in attrs) { if (Object.prototype.hasOwnProperty.call(attrs, k)) { n.setAttribute(k, attrs[k]); } }
+    if (text != null) { n.textContent = text; }
+    return n;
+  }
+  function clock(iso) {
+    if (iso && String(iso).length === 10) { return dayLabel(iso); }
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) { return ''; }
+    return d.toLocaleString('en-US', { timeZone: 'America/New_York', weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + ' ET';
+  }
+
+  function dayLabel(day) {
+    var d = new Date(day + 'T12:00:00Z');
+    return isNaN(d.getTime()) ? '' : d.toLocaleDateString('en-US', { timeZone: 'UTC', weekday: 'short', month: 'short', day: 'numeric' });
+  }
+
+  /* ---------- data for the current view ---------- */
+  function levelNow() { return S.spot * (1 + S.shifts[st.i] / 100); }
+  /* the file keeps, for each price move, the 10 listed strikes at or below the price and the 10 above it: win[i] = [from, to) into strikes */
+  function view() {
+    var i = st.i, level = levelNow(), w = S.win[i], rows = [];
+    for (var j = w[0]; j < w[1]; j++) {
+      var c = S.call[i][j - w[0]], p = S.put[i][j - w[0]];
+      rows.push({ j: j, k: S.strikes[j], call: c, put: p, net: c + p });
+    }
+    return { level: level, rows: rows };
+  }
+  function walls(rows) {
+    var c = null, p = null;
+    rows.forEach(function (r) {
+      if (r.call > 0 && (!c || r.call > c.call)) { c = r; }
+      if (r.put < 0 && (!p || r.put < p.put)) { p = r; }
+    });
+    return { call: c, put: p };
+  }
+
+  /* ---------- readout ---------- */
+  function renderReadout(v) {
+    var i = st.i, total = S.total_all[i], w = walls(v.rows);
+    var u = unitFor(Math.abs(total));
+    $('px').textContent = fixed(S.spot, 2);
+    $('asof').textContent = clock(S.quote_time || S.run_day);
+    var shifted = S.shifts[i] !== 0;
+    $('k-net-label').textContent = shifted ? 'Net gamma if ' + SYM + ' is at ' + fixed(v.level, 2) : 'Net gamma, all strikes';
+    var nv = $('k-net');
+    nv.textContent = '';
+    nv.appendChild(document.createTextNode(money(total, u, true) + ' '));
+    var sm = document.createElement('small'); sm.textContent = 'per 1% move'; nv.appendChild(sm);
+    var pos = total >= 0;
+    var pill = $('regime');
+    pill.hidden = false;
+    pill.className = 'pill ' + (pos ? 'pos' : 'neg');
+    pill.textContent = '';
+    var svg = el('svg', { viewBox: '0 0 16 16', 'aria-hidden': 'true' });
+    svg.appendChild(el('circle', { cx: 8, cy: 8, r: 7, fill: 'none', stroke: 'currentColor', 'stroke-width': 1.6 }));
+    svg.appendChild(el('path', { d: pos ? 'M4.5 8h7M8 4.5v7' : 'M4.5 8h7', fill: 'none', stroke: 'currentColor', 'stroke-width': 1.6, 'stroke-linecap': 'round' }));
+    pill.appendChild(svg);
+    pill.appendChild(document.createTextNode(pos ? 'Positive gamma: hedging tends to calm moves' : 'Negative gamma: hedging tends to speed up moves'));
+    $('k-net-sub').textContent = 'Net of every call and put in the chain: ' + S.contracts.toLocaleString('en-US') + ' contracts, ' + plural(S.expirations, 'expiration') + '.';
+    function wallTile(id, r, which) {
+      if (!r) { $(id).textContent = 'None'; $(id + '-sub').textContent = 'No ' + which + ' exposure in view'; return; }
+      var uu = unitFor(Math.abs(which === 'call' ? r.call : r.put));
+      $(id).textContent = kfmt(r.k);
+      var d = r.k - v.level;
+      $(id + '-sub').textContent = money(which === 'call' ? r.call : r.put, uu, true) + ' · ' + fixed(Math.abs(d), 2) + (d >= 0 ? ' above' : ' below') + ' the price';
+    }
+    wallTile('k-call', w.call, 'call');
+    wallTile('k-put', w.put, 'put');
+    if (S.flip) {
+      $('k-flip').textContent = fixed(S.flip.level, 2);
+      $('k-flip-sub').textContent = sgn(S.flip.shift_pct, 2) + '% from ' + SYM + ' now. ' + (S.spot >= S.flip.level ? 'Price is above it.' : 'Price is below it.');
+    } else {
+      $('k-flip').textContent = 'None';
+      $('k-flip-sub').textContent = 'The total keeps its sign across moves of ' + MINUS + '5% to +5%.';
+    }
+    $('viewNote').textContent = shifted ? 'Showing the market as if ' + SYM + ' were at ' + fixed(v.level, 2) + ' (' + sgn(S.shifts[i], 1) + '%). Option positions stay as they are.' : '';
+    $('reset').hidden = !shifted;
+    var out = $('shiftOut');
+    out.textContent = sgn(S.shifts[i], 1) + '%' + (shifted ? ' (' + SYM + ' ' + fixed(v.level, 2) + ')' : '');
+    if (!shifted) { out.textContent = '0.0% (' + SYM + ' ' + fixed(S.spot, 2) + ')'; }
+    $('shift').setAttribute('aria-valuetext', out.textContent);
+  }
+
+  /* ---------- chart A: bars by strike ---------- */
+  function barPath(x, w, y0, y1) {
+    var h = Math.abs(y1 - y0), r = Math.min(4, h / 2, w / 2), up = y1 < y0;
+    if (h < 0.6) { return ''; }
+    if (up) {
+      return 'M' + x + ',' + y0 + 'V' + (y1 + r) + 'Q' + x + ',' + y1 + ' ' + (x + r) + ',' + y1 + 'H' + (x + w - r) + 'Q' + (x + w) + ',' + y1 + ' ' + (x + w) + ',' + (y1 + r) + 'V' + y0 + 'Z';
+    }
+    return 'M' + x + ',' + y0 + 'V' + (y1 - r) + 'Q' + x + ',' + y1 + ' ' + (x + r) + ',' + y1 + 'H' + (x + w - r) + 'Q' + (x + w) + ',' + y1 + ' ' + (x + w) + ',' + (y1 - r) + 'V' + y0 + 'Z';
+  }
+  function drawA(v) {
+    var host = $('chartA'), W = Math.max(280, host.clientWidth || 640), narrow = W < 520;
+    var H = narrow ? 320 : 400, m = { l: narrow ? 42 : 56, r: narrow ? 8 : 18, t: 40, b: 42 };
+    var rows = v.rows;
+    var pw = W - m.l - m.r, ph = H - m.t - m.b;
+    var lo = 0, hi = 0;
+    rows.forEach(function (r) { lo = Math.min(lo, r.net); hi = Math.max(hi, r.net); });
+    if (hi === 0 && lo === 0) { hi = 1; }
+    var head = (hi - lo) * 0.14;
+    var u = unitFor(Math.max(Math.abs(lo), Math.abs(hi)));
+    var tk = niceTicks(lo < 0 ? lo - head : 0, hi > 0 ? hi + head : 0, narrow ? 4 : 6);
+    var y0v = tk.ticks[0], y1v = tk.ticks[tk.ticks.length - 1];
+    var minGap = Infinity;
+    for (var q = 1; q < rows.length; q++) { minGap = Math.min(minGap, rows[q].k - rows[q - 1].k); }
+    if (!isFinite(minGap)) { minGap = Math.max(v.level * 0.01, 0.5); }
+    // centered on the price, wide enough for the farther end of the strikes shown
+    var first = rows.length ? rows[0].k : v.level, last = rows.length ? rows[rows.length - 1].k : v.level;
+    var D = Math.max(v.level - first, last - v.level) + minGap * 0.6;
+    var ppd = pw / (2 * D);
+    var X = function (k) { return m.l + (k - (v.level - D)) * ppd; };
+    var Y = function (val) { return m.t + (y1v - val) / (y1v - y0v) * ph; };
+    var slot = minGap * ppd, bw = Math.max(3, Math.min(24, slot - 2));
+    var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'presentation', focusable: 'false' });
+    var wl = walls(rows), g;
+    // wall bands
+    [['call', wl.call], ['put', wl.put]].forEach(function (p) {
+      if (p[1]) { svg.appendChild(el('rect', { class: p[0] === 'call' ? 'band-pos' : 'band-neg', x: X(p[1].k) - slot / 2, y: m.t, width: slot, height: ph, rx: 4 })); }
+    });
+    // grid and y axis
+    tk.ticks.forEach(function (t) {
+      var y = Y(t);
+      svg.appendChild(el('line', { class: t === 0 ? 'zero' : 'grid', x1: m.l, x2: W - m.r, y1: y, y2: y }));
+      svg.appendChild(el('text', { x: m.l - 8, y: y + 4, 'text-anchor': 'end' }, tickLabel(t, tk.step, u)));
+    });
+    svg.appendChild(el('text', { class: 'axis-title', x: m.l - 8, y: m.t - 14, 'text-anchor': 'end' }, '$' + u.s));
+    // bars
+    var zeroY = Y(0);
+    g = el('g', {});
+    rows.forEach(function (r) {
+      var d = barPath(+(X(r.k) - bw / 2).toFixed(2), +bw.toFixed(2), +zeroY.toFixed(2), +Y(r.net).toFixed(2));
+      if (d) { g.appendChild(el('path', { class: r.net >= 0 ? 'bar-pos' : 'bar-neg', d: d, 'data-j': r.j })); }
+    });
+    svg.appendChild(g);
+    // x labels
+    var labW = rows.reduce(function (a, r) { return Math.max(a, kfmt(r.k).length); }, 3) * 7.4 + 10;
+    var every = Math.max(1, Math.ceil(labW / slot));
+    rows.forEach(function (r, idx) {
+      if (idx % every === 0) {
+        svg.appendChild(el('line', { class: 'grid', x1: X(r.k), x2: X(r.k), y1: H - m.b, y2: H - m.b + 4 }));
+        svg.appendChild(el('text', { x: X(r.k), y: H - m.b + 18, 'text-anchor': 'middle' }, kfmt(r.k)));
+      }
+    });
+    svg.appendChild(el('text', { class: 'axis-title', x: m.l + pw / 2, y: H - 6, 'text-anchor': 'middle' }, 'Strike'));
+    // wall labels
+    if (wl.call) { svg.appendChild(el('text', { class: 'halo', x: X(wl.call.k), y: Y(wl.call.net) - 8, 'text-anchor': 'middle' }, 'Call wall ' + kfmt(wl.call.k))); }
+    if (wl.put) { svg.appendChild(el('text', { class: 'halo', x: X(wl.put.k), y: Y(wl.put.net) + 17, 'text-anchor': 'middle' }, 'Put wall ' + kfmt(wl.put.k))); }
+    // price lines
+    var xs = X(v.level), shifted = S.shifts[st.i] !== 0;
+    if (shifted) {
+      var xn = X(S.spot);
+      if (xn > m.l && xn < W - m.r) {
+        svg.appendChild(el('line', { class: 'ghost', x1: xn, x2: xn, y1: m.t, y2: H - m.b }));
+        svg.appendChild(el('text', { class: 'halo', x: xn, y: H - m.b - 8, 'text-anchor': 'middle' }, 'now ' + fixed(S.spot, 2)));
+      }
+    }
+    svg.appendChild(el('line', { class: 'spot', x1: xs, x2: xs, y1: m.t - 6, y2: H - m.b }));
+    var label = SYM + ' ' + fixed(v.level, 2), pwid = label.length * 7.2 + 18, px = clamp(xs, m.l + pwid / 2, W - m.r - pwid / 2);
+    svg.appendChild(el('rect', { class: 'pill-bg', x: px - pwid / 2, y: m.t - 30, width: pwid, height: 22, rx: 11 }));
+    svg.appendChild(el('text', { class: 'pill-tx', x: px, y: m.t - 15, 'text-anchor': 'middle' }, label));
+    // hover layer
+    var hov = el('rect', { class: 'hov', x: 0, y: m.t, width: 0, height: ph, rx: 4, visibility: 'hidden', id: 'hovA' });
+    svg.appendChild(hov);
+    rows.forEach(function (r, idx) {
+      var rect = el('rect', { x: X(r.k) - slot / 2, y: m.t, width: slot, height: ph, fill: 'transparent', 'data-idx': idx });
+      svg.appendChild(rect);
+    });
+    host.querySelectorAll('svg').forEach(function (n) { n.remove(); });
+    host.insertBefore(svg, host.firstChild);
+    vis = rows.map(function (r) { return { j: r.j, k: r.k, x: X(r.k), net: r.net, call: r.call, put: r.put }; });
+    geoA = { W: W, H: H, m: m, slot: slot, u: u, level: v.level, zeroY: zeroY, Y: Y };
+    if (st.active >= vis.length) { st.active = -1; }
+    if (st.active >= 0) { showTipA(st.active); }
+  }
+  function ensureTip(host) {
+    var t = host.querySelector('.tip');
+    if (!t) { t = document.createElement('div'); t.className = 'tip'; t.hidden = true; host.appendChild(t); }
+    return t;
+  }
+  function fillTip(t, head, val, rows) {
+    t.textContent = '';
+    var a = document.createElement('div'); a.className = 't-head'; a.textContent = head; t.appendChild(a);
+    var b = document.createElement('div'); b.className = 't-val'; b.textContent = val; t.appendChild(b);
+    rows.forEach(function (r) {
+      var d = document.createElement('div'); d.className = 't-row';
+      var l = document.createElement('span');
+      if (r.key) { var i = document.createElement('i'); i.className = r.key; l.appendChild(i); }
+      l.appendChild(document.createTextNode(r.label)); d.appendChild(l);
+      var s = document.createElement('b'); s.textContent = r.value; d.appendChild(s);
+      t.appendChild(d);
+    });
+  }
+  function placeTip(host, t, x, y) {
+    t.hidden = false;
+    var w = t.offsetWidth, h = t.offsetHeight, W = host.clientWidth;
+    var left = x + 14; if (left + w > W - 4) { left = x - w - 14; }
+    t.style.left = clamp(left, 4, Math.max(4, W - w - 4)) + 'px';
+    t.style.top = clamp(y - h / 2, 0, Math.max(0, host.clientHeight - h)) + 'px';
+  }
+  function showTipA(idx) {
+    var host = $('chartA'), r = vis[idx]; if (!r) { return; }
+    st.active = idx;
+    var hov = $('hovA');
+    hov.setAttribute('x', r.x - geoA.slot / 2); hov.setAttribute('width', geoA.slot); hov.setAttribute('visibility', 'visible');
+    var u = geoA.u, d = r.k - geoA.level;
+    var t = ensureTip(host);
+    fillTip(t, 'Strike ' + kfmt(r.k) + ' · ' + fixed(Math.abs(d), 2) + (d >= 0 ? ' above' : ' below') + ' ' + SYM,
+      money(r.net, u, true), [
+        { key: 'pos', label: 'Calls', value: money(r.call, u, true) },
+        { key: 'neg', label: 'Puts', value: money(r.put, u, true) }
+      ]);
+    placeTip(host, t, r.x, geoA.Y(r.net));
+  }
+  function hideTipA() {
+    st.active = -1;
+    var hov = $('hovA'); if (hov) { hov.setAttribute('visibility', 'hidden'); }
+    var t = $('chartA').querySelector('.tip'); if (t) { t.hidden = true; }
+  }
+
+  /* ---------- chart B: net gamma at each price ---------- */
+  function drawB(v) {
+    var host = $('chartB'), W = Math.max(280, host.clientWidth || 640), narrow = W < 520;
+    var H = narrow ? 240 : 272, m = { l: narrow ? 42 : 56, r: narrow ? 14 : 24, t: 30, b: narrow ? 30 : 48 };
+    var pw = W - m.l - m.r, ph = H - m.t - m.b, sh = S.shifts, tot = S.total_all;
+    var lo = Math.min.apply(null, tot.concat([0])), hi = Math.max.apply(null, tot.concat([0])), head = (hi - lo) * 0.1;
+    var u = unitFor(Math.max(Math.abs(lo), Math.abs(hi)));
+    var tk = niceTicks(lo < 0 ? lo - head : 0, hi > 0 ? hi + head : 0, 4);
+    var y0v = tk.ticks[0], y1v = tk.ticks[tk.ticks.length - 1];
+    var X = function (s) { return m.l + (s - sh[0]) / (sh[sh.length - 1] - sh[0]) * pw; };
+    var Y = function (val) { return m.t + (y1v - val) / (y1v - y0v) * ph; };
+    var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'presentation', focusable: 'false' });
+    var zy = Y(0), top = m.t, bot = H - m.b;
+    var cid = 'cl' + Math.round(Math.random() * 1e6);
+    var defs = el('defs', {});
+    var cu = el('clipPath', { id: cid + 'u' }); cu.appendChild(el('rect', { x: m.l - 2, y: top - 2, width: pw + 4, height: Math.max(0, zy - top + 2) })); defs.appendChild(cu);
+    var cd = el('clipPath', { id: cid + 'd' }); cd.appendChild(el('rect', { x: m.l - 2, y: zy, width: pw + 4, height: Math.max(0, bot - zy + 2) })); defs.appendChild(cd);
+    svg.appendChild(defs);
+    tk.ticks.forEach(function (t) {
+      var y = Y(t);
+      svg.appendChild(el('line', { class: t === 0 ? 'zero' : 'grid', x1: m.l, x2: W - m.r, y1: y, y2: y }));
+      svg.appendChild(el('text', { x: m.l - 8, y: y + 4, 'text-anchor': 'end' }, tickLabel(t, tk.step, u)));
+    });
+    svg.appendChild(el('text', { class: 'axis-title', x: m.l - 8, y: m.t - 16, 'text-anchor': 'end' }, '$' + u.s));
+    var pts = sh.map(function (s, i) { return X(s).toFixed(1) + ',' + Y(tot[i]).toFixed(1); });
+    var line = 'M' + pts.join('L');
+    var area = line + 'L' + X(sh[sh.length - 1]).toFixed(1) + ',' + zy.toFixed(1) + 'L' + X(sh[0]).toFixed(1) + ',' + zy.toFixed(1) + 'Z';
+    svg.appendChild(el('path', { class: 'area-pos', d: area, 'clip-path': 'url(#' + cid + 'u)' }));
+    svg.appendChild(el('path', { class: 'area-neg', d: area, 'clip-path': 'url(#' + cid + 'd)' }));
+    svg.appendChild(el('path', { class: 'line-pos', d: line, 'clip-path': 'url(#' + cid + 'u)' }));
+    svg.appendChild(el('path', { class: 'line-neg', d: line, 'clip-path': 'url(#' + cid + 'd)' }));
+    // x axis: whole-percent ticks, with the price level underneath when there is room
+    sh.forEach(function (s) {
+      if (Math.abs(s - Math.round(s)) > 1e-9) { return; }
+      if (narrow && Math.round(s) % 2 !== 0) { return; }
+      svg.appendChild(el('text', { x: X(s), y: bot + 17, 'text-anchor': 'middle' }, s === 0 ? '0%' : sgn(s, 0) + '%'));
+      if (!narrow) { svg.appendChild(el('text', { x: X(s), y: bot + 33, 'text-anchor': 'middle', style: 'font-size:11px;opacity:.8' }, fixed(S.spot * (1 + s / 100), 0))); }
+    });
+    // flip marker
+    if (S.flip) {
+      var fx = X(S.flip.shift_pct), fy = zy;
+      svg.appendChild(el('circle', { cx: fx, cy: fy, r: 5, fill: 'var(--accent)', class: 'ring' }));
+      var ft = 'Flip ' + fixed(S.flip.level, 2), flw = ft.length * 6.8 + 6;
+      var li = clamp(Math.floor((S.flip.shift_pct - sh[0]) / (sh[1] - sh[0])), 0, sh.length - 1);
+      var leftBelow = tot[li] < 0;                      // the empty side of the zero line, to the left of the flip
+      svg.appendChild(el('text', { class: 'halo', x: Math.max(m.l + flw, fx - 10), y: fy + (leftBelow ? -10 : 19), 'text-anchor': 'end' }, ft));
+    }
+    // current position
+    var cx = X(sh[st.i]), cy = Y(tot[st.i]);
+    svg.appendChild(el('line', { class: 'cross', x1: cx, x2: cx, y1: top, y2: bot, 'stroke-dasharray': '0' }));
+    svg.appendChild(el('circle', { cx: cx, cy: cy, r: 5, fill: tot[st.i] >= 0 ? 'var(--pos)' : 'var(--neg)', class: 'ring' }));
+    // hover layer
+    svg.appendChild(el('line', { class: 'cross', id: 'xhB', x1: 0, x2: 0, y1: top, y2: bot, visibility: 'hidden', opacity: 0.6 }));
+    svg.appendChild(el('circle', { id: 'dotB', cx: 0, cy: 0, r: 4, fill: 'var(--ink)', class: 'ring', visibility: 'hidden' }));
+    svg.appendChild(el('rect', { x: m.l, y: m.t, width: pw, height: ph, fill: 'transparent', id: 'hitB' }));
+    host.querySelectorAll('svg').forEach(function (n) { n.remove(); });
+    host.insertBefore(svg, host.firstChild);
+    geoB = { W: W, H: H, m: m, pw: pw, X: X, Y: Y, u: u };
+  }
+  function idxFromX(clientX) {
+    var host = $('chartB'), box = host.getBoundingClientRect();
+    var sx = (clientX - box.left) * (geoB.W / box.width);
+    var f = (sx - geoB.m.l) / geoB.pw, sh = S.shifts;
+    var s = sh[0] + f * (sh[sh.length - 1] - sh[0]);
+    return clamp(Math.round((s - sh[0]) / (sh[1] - sh[0])), 0, sh.length - 1);
+  }
+  function wireB() {
+    var host = $('chartB'), hit = $('hitB');
+    function move(e) {
+      var i = idxFromX(e.clientX), s = S.shifts[i], lvl = S.spot * (1 + s / 100), x = geoB.X(s), y = geoB.Y(S.total_all[i]);
+      var xh = $('xhB'), dot = $('dotB');
+      xh.setAttribute('x1', x); xh.setAttribute('x2', x); xh.setAttribute('visibility', 'visible');
+      dot.setAttribute('cx', x); dot.setAttribute('cy', y); dot.setAttribute('visibility', 'visible');
+      var t = ensureTip(host);
+      fillTip(t, SYM + ' ' + fixed(lvl, 2) + ' · ' + (s === 0 ? 'now' : sgn(s, 1) + '%'), money(S.total_all[i], geoB.u, true), [{ label: 'Net gamma per 1% move', value: '' }]);
+      var box = host.getBoundingClientRect(), k = box.width / geoB.W;
+      placeTip(host, t, x * k, y * k);
+    }
+    function leave() {
+      $('xhB').setAttribute('visibility', 'hidden'); $('dotB').setAttribute('visibility', 'hidden');
+      var t = host.querySelector('.tip'); if (t) { t.hidden = true; }
+    }
+    hit.addEventListener('pointermove', move);
+    hit.addEventListener('pointerleave', leave);
+    hit.addEventListener('pointerdown', function (e) { move(e); });
+    hit.addEventListener('click', function (e) { setShift(idxFromX(e.clientX)); });
+  }
+  function wireA() {
+    var host = $('chartA');
+    host.querySelectorAll('rect[data-idx]').forEach(function (r) {
+      r.addEventListener('pointermove', function () { showTipA(+r.getAttribute('data-idx')); });
+      r.addEventListener('pointerdown', function () { showTipA(+r.getAttribute('data-idx')); });
+    });
+    host.querySelector('svg').addEventListener('pointerleave', function () { if (document.activeElement !== host) { hideTipA(); } });
+  }
+
+  /* ---------- table ---------- */
+  function renderTable(v) {
+    var u = unitFor(v.rows.reduce(function (a, r) { return Math.max(a, Math.abs(r.net), Math.abs(r.call), Math.abs(r.put)); }, 0));
+    var w = walls(v.rows), body = $('tblBody');
+    body.textContent = '';
+    v.rows.forEach(function (r) {
+      var tr = document.createElement('tr');
+      var isWall = (w.call && r.k === w.call.k) || (w.put && r.k === w.put.k);
+      if (isWall) { tr.className = 'wall'; }
+      [kfmt(r.k) + (w.call && r.k === w.call.k ? ' (call wall)' : '') + (w.put && r.k === w.put.k ? ' (put wall)' : ''), money(r.call, u, true), money(r.put, u, true), money(r.net, u, true)].forEach(function (txt) {
+        var td = document.createElement('td'); td.textContent = txt; tr.appendChild(td);
+      });
+      body.appendChild(tr);
+    });
+    $('tblCap').textContent = 'Dollars of hedging per 1% move in ' + SYM + ', strikes in view, with ' + SYM + ' at ' + fixed(v.level, 2) + '.';
+  }
+
+  /* ---------- driver ---------- */
+  function setShift(i) {
+    st.i = clamp(i, 0, S.shifts.length - 1);
+    $('shift').value = S.shifts[st.i];
+    st.active = -1;
+    render();
+  }
+  function render() {
+    var v = view();
+    renderReadout(v);
+    drawA(v);
+    wireA();
+    drawB(v);
+    wireB();
+    renderTable(v);
+    $('footA').textContent = plural(S.expirations, 'expiration') + ' up to ' + S.max_dte + ' days out. Strikes ' + (v.rows.length ? kfmt(v.rows[0].k) : '0') + ' to ' + (v.rows.length ? kfmt(v.rows[v.rows.length - 1].k) : '0') + ' in view.';
+    $('footB').textContent = 'All ' + S.contracts.toLocaleString('en-US') + ' contracts, recalculated at each price.';
+  }
+  /* ---------- messages and states ---------- */
+  var notes = { preview: '', stale: '', limited: '' };
+  function refreshNotice() {
+    var parts = [notes.stale, notes.limited, notes.preview].filter(Boolean);
+    var n = $('notice'); n.textContent = parts.join(' '); n.className = 'notice' + (notes.stale ? ' error' : ''); n.hidden = !parts.length;
+  }
+  function say(text) { $('qmsg').textContent = text || ''; }
+  function showData(on) {
+    $('kpis').hidden = !on; $('panelA').hidden = !on; $('panelB').hidden = !on; $('tbl').hidden = !on;
+    $('gone').hidden = on;
+    if (!on) { $('regime').hidden = true; $('px').textContent = ' '; $('asof').textContent = ''; }
+  }
+  function gone(sym, name, heading, text, detail) {
+    $('sym').textContent = sym; $('nm').textContent = name || '';
+    $('goneH').textContent = heading;
+    var p = $('goneP'); p.textContent = text;
+    if (detail) { var d = document.createElement('span'); d.className = 'name'; d.style.display = 'block'; d.style.marginTop = '8px'; d.textContent = detail; p.appendChild(d); }
+    S = null; notes.stale = ''; notes.limited = ''; refreshNotice();
+    showData(false);
+  }
+
+  /* ---------- the ticker list ---------- */
+  function normSym(t) {
+    var x = String(t || '').trim().toUpperCase().replace(/^[$^]+/, '').replace(/[.\/\s]+/g, '-');
+    return x === 'GSPC' ? 'SPX' : x;
+  }
+  function search(q) {
+    var raw = String(q || '').trim().toLowerCase(), out = [];
+    if (!raw) {
+      return CONFIG.QUICK.filter(function (s) { return IDX.by[s]; }).map(function (s) { return IDX.by[s]; });
+    }
+    var sym = normSym(q).toLowerCase();
+    IDX.list.forEach(function (e) {
+      var s = e.s.toLowerCase(), n = (e.n || '').toLowerCase(), sc = 0;
+      if (s === sym) { sc = 100; }
+      else if (s.indexOf(sym) === 0) { sc = 80 - Math.min(s.length - sym.length, 10); }
+      else if (n.indexOf(raw) === 0) { sc = 60; }
+      else if (n.indexOf(' ' + raw) >= 0) { sc = 50; }
+      else if (s.indexOf(sym) > 0) { sc = 30; }
+      else if (n.indexOf(raw) > 0) { sc = 20; }
+      if (sc) { out.push({ e: e, sc: sc + (e.st === 'ok' ? 1 : 0) }); }
+    });
+    out.sort(function (a, b) { return b.sc - a.sc || (a.e.s < b.e.s ? -1 : 1); });
+    return out.slice(0, 8).map(function (o) { return o.e; });
+  }
+  var shown = [], active = -1;
+  function openList(items) {
+    var ul = $('qlist'), q = $('q');
+    shown = items; active = -1;
+    ul.textContent = '';
+    items.forEach(function (e, i) {
+      var li = document.createElement('li'); li.id = 'qo' + i; li.setAttribute('role', 'option'); li.setAttribute('aria-selected', 'false');
+      var a = document.createElement('span'); a.className = 'o-sym'; a.textContent = e.s;
+      var b = document.createElement('span'); b.className = 'o-name'; b.textContent = e.n || '';
+      li.appendChild(a); li.appendChild(b);
+      if (e.st && e.st !== 'ok') { var t = document.createElement('span'); t.className = 'o-tag'; t.textContent = e.st === 'thin' ? 'Not enough data' : e.st === 'no_options' ? 'No options' : 'Late'; li.appendChild(t); }
+      li.addEventListener('pointerdown', function (ev) { ev.preventDefault(); choose(e.s); });
+      ul.appendChild(li);
+    });
+    ul.hidden = !items.length;
+    q.setAttribute('aria-expanded', items.length ? 'true' : 'false');
+    q.removeAttribute('aria-activedescendant');
+  }
+  function closeList() { var q = $('q'); $('qlist').hidden = true; q.setAttribute('aria-expanded', 'false'); q.removeAttribute('aria-activedescendant'); active = -1; }
+  function setActive(i) {
+    var opts = $('qlist').children;
+    if (!opts.length) { return; }
+    active = (i + opts.length) % opts.length;
+    for (var k = 0; k < opts.length; k++) { opts[k].setAttribute('aria-selected', k === active ? 'true' : 'false'); }
+    $('q').setAttribute('aria-activedescendant', opts[active].id);
+    opts[active].scrollIntoView({ block: 'nearest' });
+  }
+  function choose(sym) { closeList(); $('q').value = sym; select(sym, true); }
+  function submit() {
+    if (active >= 0 && shown[active]) { choose(shown[active].s); return; }
+    var text = $('q').value;
+    if (!text.trim()) { return; }
+    var sym = normSym(text);
+    if (IDX.by[sym]) { choose(sym); return; }
+    var m = search(text);
+    if (m.length) { choose(m[0].s); return; }
+    closeList();
+    say('We do not cover ' + text.trim().toUpperCase() + '. Search by ticker or company name.');
+  }
+  function setupFinder() {
+    var q = $('q'), chips = $('chips');
+    CONFIG.QUICK.forEach(function (s) {
+      if (!IDX.by[s]) { return; }
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = s; b.setAttribute('data-sym', s); b.setAttribute('aria-pressed', 'false');
+      b.addEventListener('click', function () { q.value = s; closeList(); select(s, true); });
+      chips.appendChild(b);
+    });
+    $('browseN').textContent = IDX.list.length.toLocaleString('en-US');
+    var filled = false;
+    $('browse').addEventListener('toggle', function () {
+      if (!this.open || filled) { return; }
+      filled = true;
+      var g = $('allgrid'), frag = document.createDocumentFragment();
+      IDX.list.forEach(function (e) {
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'chip' + (e.st !== 'ok' ? ' off' : ''); b.textContent = e.s; b.title = e.n || ''; b.setAttribute('data-sym', e.s); b.setAttribute('aria-pressed', e.s === st.cur ? 'true' : 'false');
+        b.addEventListener('click', function () { q.value = e.s; select(e.s, true); window.scrollTo({ top: $('gx').getBoundingClientRect().top + window.pageYOffset - 12, behavior: 'smooth' }); });
+        frag.appendChild(b);
+      });
+      g.appendChild(frag);
+    });
+    q.addEventListener('input', function () { say(''); openList(search(q.value)); });
+    q.addEventListener('focus', function () { q.select(); openList(search(q.value === st.cur ? '' : q.value)); });
+    q.addEventListener('blur', function () { closeList(); if (!q.value.trim()) { q.value = st.cur; } });
+    q.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown') { e.preventDefault(); if ($('qlist').hidden) { openList(search(q.value === st.cur ? '' : q.value)); } setActive(active + 1); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); setActive(active - 1); }
+      else if (e.key === 'Enter') { e.preventDefault(); submit(); }
+      else if (e.key === 'Escape') { if (!$('qlist').hidden) { e.preventDefault(); closeList(); } }
+    });
+    $('qgo').addEventListener('click', submit);
+    q.disabled = false; $('qgo').disabled = false;
+  }
+  function markPressed(sym) {
+    document.querySelectorAll('[data-sym]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-sym') === sym ? 'true' : 'false'); });
+  }
+
+  /* ---------- loading ---------- */
+  function getJSON(name) {
+    if (PREVIEW) {
+      var hit = name === 'index' ? PREVIEW.index : PREVIEW.files[name];
+      return hit ? Promise.resolve(hit) : Promise.reject(new Error('HTTP 404'));
+    }
+    return fetch(CONFIG.BASE + encodeURIComponent(name) + '.json', { cache: 'no-cache' }).then(function (r) {
+      if (!r.ok) { throw new Error('HTTP ' + r.status); }
+      return r.json();
+    });
+  }
+  function valid(d) { return d && d.strikes && d.strikes.length && d.win && d.call && d.put && d.total_all && d.shifts && d.shifts.indexOf(0) >= 0; }
+  function dayOf(d) { return String(d.quote_time || d.run_day || '').slice(0, 10); }
+
+  function select(sym, userPick) {
+    var e = IDX.by[sym];
+    if (!e) { say('We do not cover ' + sym + '. Search by ticker or company name.'); return; }
+    var mine = ++st.req;
+    st.cur = sym; say(''); markPressed(sym);
+    $('q').value = sym;
+    try {
+      var url = new URL(window.location.href); url.searchParams.set('t', sym);
+      window.history.replaceState(null, '', url.pathname + url.search + url.hash);
+    } catch (err) { /* a sandboxed preview may not allow this */ }
+    document.title = sym + ' Gamma Dashboard' + (PREVIEW ? ' preview' : ' · Splendidvision');
+    $('sym').textContent = sym; $('nm').textContent = e.n || '';
+    if (e.st === 'thin') {
+      gone(sym, e.n, 'Not enough option data for ' + sym, sym + ' has too few option contracts with open interest to give a reliable picture, so we do not show one.', e.why);
+      return;
+    }
+    if (e.st === 'no_options') {
+      gone(sym, e.n, 'No listed options for ' + sym, 'There are no listed options within 45 days of today, so there is nothing to calculate.', '');
+      return;
+    }
+    $('gx').classList.add('loading');
+    getJSON(sym).then(function (d) {
+      if (mine !== st.req) { return; }
+      $('gx').classList.remove('loading');
+      if (!valid(d)) { throw new Error('bad file'); }
+      show(d, e);
+    }).catch(function (err) {
+      if (mine !== st.req) { return; }
+      $('gx').classList.remove('loading');
+      var missing = /404/.test(String(err.message));
+      if (missing && e.st === 'error') {
+        gone(sym, e.n, 'No numbers for ' + sym + ' yet', 'The last update could not get option data for ' + sym + '. Try again after the next update.', '');
+      } else if (missing && PREVIEW) {
+        gone(sym, e.n, 'No sample for ' + sym + ' in this preview', 'The preview holds sample data for only a few tickers. The live page reads the real file for every name in the list.', '');
+      } else if (missing) {
+        gone(sym, e.n, 'No numbers for ' + sym + ' yet', 'The numbers for ' + sym + ' have not been published yet. Try again after the next update.', '');
+      } else {
+        gone(sym, e.n, 'We could not load ' + sym, 'Try again in a moment.', '');
+      }
+    });
+  }
+
+  function show(d, entry) {
+    S = d; SYM = d.symbol || entry.s;
+    var sl = $('shift');
+    sl.min = S.shifts[0]; sl.max = S.shifts[S.shifts.length - 1]; sl.step = S.shifts[1] - S.shifts[0];
+    $('endLo').textContent = sgn(S.shifts[0], 0) + '%'; $('endHi').textContent = sgn(S.shifts[S.shifts.length - 1], 0) + '%';
+    st.i = S.shifts.indexOf(0); st.active = -1;
+    sl.value = 0;
+    $('sym').textContent = SYM; $('nm').textContent = S.name || entry.n || '';
+    $('subA').textContent = 'Dollars of hedging for a 1% move in ' + SYM;
+    $('shiftLbl').textContent = 'If ' + SYM + ' moves';
+    $('subB').textContent = 'Total across all strikes if ' + SYM + ' moved to that level. Click the curve to move the slider.';
+    $('chartB').setAttribute('aria-label', 'Net gamma across all strikes for ' + SYM + ' for price moves from minus 5 percent to plus 5 percent.');
+    var day = dayOf(S);
+    notes.stale = (day && IDX.latest && day < IDX.latest) ? 'These numbers for ' + SYM + ' are from ' + dayLabel(day) + '. The newest update has not come in for this name yet, so the page shows the last good copy.' : '';
+    notes.limited = S.limited ? 'Listed strikes for ' + SYM + ' do not reach the full range of the slider, so the views near its ends leave out strikes that are not listed.' : '';
+    if (PREVIEW) {
+      var r = S.sample_range;
+      notes.preview = 'Preview with sample data. ' + (r ? 'The bars for strikes ' + r[0] + ' to ' + r[1] + ' are read from a screenshot of another dashboard. ' : '') + 'Everything else is modeled, so the slider and the gamma flip show how the page behaves, not the market. Only a few tickers have a sample here. The live page reads real Schwab option data for all ' + IDX.list.length.toLocaleString('en-US') + ' names.';
+    }
+    refreshNotice();
+    showData(true);
+    render();
+  }
+
+  /* ---------- start ---------- */
+  function wireOnce() {
+    var sl = $('shift');
+    sl.addEventListener('input', function () { if (S) { setShift(Math.round((parseFloat(sl.value) - S.shifts[0]) / (S.shifts[1] - S.shifts[0]))); } });
+    $('reset').addEventListener('click', function () { if (S) { setShift(S.shifts.indexOf(0)); } });
+    var host = $('chartA');
+    host.addEventListener('keydown', function (e) {
+      if (!vis.length) { return; }
+      var a = st.active;
+      if (e.key === 'ArrowRight') { a = a < 0 ? Math.floor(vis.length / 2) : Math.min(vis.length - 1, a + 1); }
+      else if (e.key === 'ArrowLeft') { a = a < 0 ? Math.floor(vis.length / 2) : Math.max(0, a - 1); }
+      else if (e.key === 'Home') { a = 0; } else if (e.key === 'End') { a = vis.length - 1; }
+      else if (e.key === 'Escape') { hideTipA(); return; } else { return; }
+      e.preventDefault(); showTipA(a);
+    });
+    host.addEventListener('blur', hideTipA);
+    var rt = null;
+    window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { if (S) { render(); } }, 120); });
+  }
+  function fail() {
+    var n = $('notice'); n.textContent = 'The gamma numbers are not available right now. They are updated each trading day, so check back soon.'; n.className = 'notice error'; n.hidden = false;
+    $('kpis').hidden = true; $('panelA').hidden = true; $('panelB').hidden = true; $('tbl').hidden = true; $('browse').hidden = true;
+    $('gone').hidden = true; document.querySelector('.finder').hidden = true; document.querySelector('.toolbar').hidden = true;
+    $('qmsg').textContent = '';
+  }
+  function begin(index) {
+    var list = (index && index.symbols || []).filter(function (e) { return e && e.s; });
+    if (!list.length) { fail(); return; }
+    IDX.list = list; IDX.by = {}; IDX.latest = '';
+    list.forEach(function (e) { IDX.by[e.s] = e; if (e.d && e.d > IDX.latest) { IDX.latest = e.d; } });
+    wireOnce(); setupFinder();
+    var want = '';
+    try { want = new URLSearchParams(window.location.search).get('t') || ''; } catch (err) { want = ''; }
+    var sym = want ? normSym(want) : '', unknown = '';
+    if (want && !IDX.by[sym]) { unknown = want.trim().toUpperCase(); sym = ''; }
+    if (!sym) { sym = IDX.by.SPY ? 'SPY' : list[0].s; }
+    select(sym, false);
+    if (unknown) { say('We do not cover ' + unknown + '. Search by ticker or company name.'); }
+  }
+  getJSON('index').then(begin).catch(fail);
+})();
+</script>
+<script src="analytics.js?v=20261206a" defer></script>
+<script src="site.js?v=20261206a" defer></script>
+<script src="sky.js?v=20261206a"></script>
+</body>
+</html>
