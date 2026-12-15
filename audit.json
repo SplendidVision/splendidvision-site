@@ -1,13 +1,13 @@
 {
-  "updated": "2026-12-14T16:20:01-05:00",
+  "updated": "2026-12-15T16:20:02-05:00",
   "first_day": "2026-11-19",
-  "scored_through": "2026-12-14",
-  "scan_days": 17,
+  "scored_through": "2026-12-15",
+  "scan_days": 18,
   "rule_set": "2026-12-12",
-  "posted_calls": 657,
+  "posted_calls": 677,
   "left_out": {
     "distance": 83,
-    "flagged": 112
+    "flagged": 119
   },
   "awaiting_flag": 0,
   "basis": "Downside profit is measured on the entry value",
@@ -17,32 +17,32 @@
   "extended_hours": true,
   "views": {
     "all": {
-      "calls": 462,
-      "settled": 459,
-      "open": 3,
-      "hits": 383,
-      "misses": 76,
+      "calls": 475,
+      "settled": 473,
+      "open": 2,
+      "hits": 393,
+      "misses": 80,
       "misses_in_profit": 9,
-      "hit_rate": 83.4,
-      "profit": 995.16,
-      "avg_per_call": 2.17,
-      "avg_hit": 4.97,
-      "avg_miss": -11.94,
-      "avg_minutes_to_target": 191,
+      "hit_rate": 83.1,
+      "profit": 996.8,
+      "avg_per_call": 2.11,
+      "avg_hit": 4.92,
+      "avg_miss": -11.73,
+      "avg_minutes_to_target": 189,
       "by_chart": [
         {
           "name": "Hourly",
-          "settled": 336,
-          "hits": 276,
+          "settled": 347,
+          "hits": 285,
           "rate": 82.1,
-          "profit": 656.88
+          "profit": 674.91
         },
         {
           "name": "Daily",
-          "settled": 91,
-          "hits": 75,
-          "rate": 82.4,
-          "profit": 12.14
+          "settled": 94,
+          "hits": 76,
+          "rate": 80.9,
+          "profit": -4.25
         },
         {
           "name": "Weekly",
@@ -62,17 +62,17 @@
       "by_direction": [
         {
           "name": "Upside",
-          "settled": 247,
-          "hits": 202,
-          "rate": 81.8,
-          "profit": 239.52
+          "settled": 259,
+          "hits": 211,
+          "rate": 81.5,
+          "profit": 239.73
         },
         {
           "name": "Downside",
-          "settled": 212,
-          "hits": 181,
-          "rate": 85.4,
-          "profit": 755.64
+          "settled": 214,
+          "hits": 182,
+          "rate": 85.0,
+          "profit": 757.07
         }
       ],
       "daily": [
@@ -92,33 +92,34 @@
         {"date": "2026-12-09", "calls": 22, "settled": 22, "hits": 20, "misses": 2, "profit": 95.75, "by_chart": [{"name": "Hourly", "settled": 22, "hits": 20, "profit": 95.75}], "max_invested": 1600, "max_invested_at": "2026-12-09T09:48", "return_pct": 0.873, "account_start": 10973.36},
         {"date": "2026-12-10", "calls": 22, "settled": 22, "hits": 14, "misses": 8, "profit": -170.96, "by_chart": [{"name": "Hourly", "settled": 17, "hits": 11, "profit": 82.69}, {"name": "Daily", "settled": 5, "hits": 3, "profit": -253.65}], "max_invested": 800, "max_invested_at": "2026-12-10T09:48", "return_pct": -1.544, "account_start": 11069.11},
         {"date": "2026-12-11", "calls": 12, "settled": 12, "hits": 10, "misses": 2, "profit": 63.36, "by_chart": [{"name": "Hourly", "settled": 2, "hits": 2, "profit": 30.62}, {"name": "Daily", "settled": 8, "hits": 6, "profit": 2.17}, {"name": "Weekly", "settled": 2, "hits": 2, "profit": 30.57}], "max_invested": 1200, "max_invested_at": "2026-12-11T15:45", "return_pct": 0.581, "account_start": 10898.15},
-        {"date": "2026-12-14", "calls": 25, "settled": 22, "hits": 17, "misses": 5, "profit": 33.65, "by_chart": [{"name": "Hourly", "settled": 22, "hits": 17, "profit": 33.65}], "max_invested": 2100, "max_invested_at": "2026-12-14T09:48", "return_pct": 0.307, "account_start": 10961.51}
+        {"date": "2026-12-14", "calls": 25, "settled": 25, "hits": 18, "misses": 7, "profit": 17.26, "by_chart": [{"name": "Hourly", "settled": 22, "hits": 17, "profit": 33.65}, {"name": "Daily", "settled": 3, "hits": 1, "profit": -16.39}], "max_invested": 2100, "max_invested_at": "2026-12-14T09:48", "return_pct": 0.157, "account_start": 10961.51},
+        {"date": "2026-12-15", "calls": 13, "settled": 11, "hits": 9, "misses": 2, "profit": 18.03, "by_chart": [{"name": "Hourly", "settled": 11, "hits": 9, "profit": 18.03}], "max_invested": 900, "max_invested_at": "2026-12-15T10:48", "return_pct": 0.164, "account_start": 10978.77}
       ],
       "weekly": [
         {"week": "2026-11-16", "days": 2, "settled": 186, "profit": 103.56, "max_invested": 5800, "max_invested_at": "2026-11-20T09:50", "return_pct": 1.036, "account_start": 10000.0},
         {"week": "2026-11-23", "days": 4, "settled": 59, "profit": 314.42, "max_invested": 1200, "max_invested_at": "2026-11-25T09:50", "return_pct": 3.112, "account_start": 10103.56},
         {"week": "2026-11-30", "days": 5, "settled": 103, "profit": 302.07, "max_invested": 3300, "max_invested_at": "2026-12-03T10:50", "return_pct": 2.9, "account_start": 10417.98},
         {"week": "2026-12-07", "days": 5, "settled": 89, "profit": 241.46, "max_invested": 1700, "max_invested_at": "2026-12-07T09:52", "return_pct": 2.252, "account_start": 10720.05},
-        {"week": "2026-12-14", "days": 1, "settled": 22, "profit": 33.65, "max_invested": 2100, "max_invested_at": "2026-12-14T09:48", "return_pct": 0.307, "account_start": 10961.51}
+        {"week": "2026-12-14", "days": 2, "settled": 36, "profit": 35.29, "max_invested": 2100, "max_invested_at": "2026-12-14T09:48", "return_pct": 0.322, "account_start": 10961.51}
       ],
       "monthly": [
         {"month": "2026-11", "days": 7, "settled": 257, "profit": 430.38, "max_invested": 5800, "max_invested_at": "2026-11-20T09:50", "return_pct": 4.304, "account_start": 10000.0},
-        {"month": "2026-12", "days": 10, "settled": 202, "profit": 564.78, "max_invested": 3300, "max_invested_at": "2026-12-03T10:50", "return_pct": 5.415, "account_start": 10430.38}
+        {"month": "2026-12", "days": 11, "settled": 216, "profit": 566.42, "max_invested": 3300, "max_invested_at": "2026-12-03T10:50", "return_pct": 5.43, "account_start": 10430.38}
       ],
       "lifetime": {
         "since": "2026-11-19",
-        "days": 17,
-        "settled": 459,
-        "profit": 995.16,
+        "days": 18,
+        "settled": 473,
+        "profit": 996.8,
         "max_invested": 5800,
         "max_invested_at": "2026-11-20T09:50",
-        "return_pct": 9.952,
+        "return_pct": 9.968,
         "account_start": 10000.0,
-        "annualized_pct": 278.8,
+        "annualized_pct": 261.29,
         "annualized_basis": "projected",
-        "annualized_days": 26
+        "annualized_days": 27
       },
-      "positive_days": 16,
+      "positive_days": 17,
       "best_day": {
         "date": "2026-12-08",
         "calls": 14,
@@ -173,76 +174,76 @@
       },
       "latest": [
         {
-          "time": "2026-12-14T11:48",
-          "ticker": "NUE",
+          "time": "2026-12-15T12:48",
+          "ticker": "NTAP",
+          "direction": "Downside",
+          "chart": "Hourly",
+          "result": "hit",
+          "pnl": 9.77,
+          "note": "4 min to target"
+        },
+        {
+          "time": "2026-12-15T10:48",
+          "ticker": "MLM",
           "direction": "Upside",
           "chart": "Hourly",
           "result": "hit",
-          "pnl": 8.79,
+          "pnl": 0.91,
           "note": "12 min to target"
         },
         {
-          "time": "2026-12-14T11:48",
-          "ticker": "JPM",
+          "time": "2026-12-15T10:48",
+          "ticker": "JKHY",
           "direction": "Upside",
           "chart": "Hourly",
           "result": "hit",
-          "pnl": 5.87,
-          "note": "12 min to target"
+          "pnl": 1.83,
+          "note": "14 min to target"
         },
         {
-          "time": "2026-12-14T10:48",
-          "ticker": "JPM",
+          "time": "2026-12-15T10:48",
+          "ticker": "DASH",
+          "direction": "Upside",
+          "chart": "Hourly",
+          "result": "hit",
+          "pnl": 1.31,
+          "note": "1 min to target"
+        },
+        {
+          "time": "2026-12-15T10:48",
+          "ticker": "BRK-B",
           "direction": "Upside",
           "chart": "Hourly",
           "result": "miss",
-          "pnl": -15.34,
+          "pnl": -1.61,
           "note": "closed at the deadline"
         },
         {
-          "time": "2026-12-14T10:48",
-          "ticker": "CBOE",
+          "time": "2026-12-15T10:48",
+          "ticker": "AZO",
           "direction": "Upside",
           "chart": "Hourly",
           "result": "hit",
-          "pnl": 1.79,
-          "note": "target hit in the first minute"
+          "pnl": 1.49,
+          "note": "3 min to target"
         },
         {
-          "time": "2026-12-14T10:48",
-          "ticker": "CAT",
-          "direction": "Downside",
-          "chart": "Hourly",
-          "result": "hit",
-          "pnl": 1.54,
-          "note": "2 min to target"
-        },
-        {
-          "time": "2026-12-14T10:48",
-          "ticker": "APP",
+          "time": "2026-12-15T09:48",
+          "ticker": "V",
           "direction": "Upside",
           "chart": "Hourly",
           "result": "hit",
-          "pnl": 1.93,
+          "pnl": 1.07,
           "note": "target hit in the first minute"
         },
         {
-          "time": "2026-12-14T09:48",
-          "ticker": "WDC",
-          "direction": "Downside",
+          "time": "2026-12-15T09:48",
+          "ticker": "MTD",
+          "direction": "Upside",
           "chart": "Hourly",
           "result": "miss",
-          "pnl": 3.0,
-          "note": "closed in profit"
-        },
-        {
-          "time": "2026-12-14T09:48",
-          "ticker": "TWLO",
-          "direction": "Downside",
-          "chart": "Hourly",
-          "result": "hit",
-          "pnl": 2.75,
-          "note": "2 min to target"
+          "pnl": -1.15,
+          "note": "closed at the deadline"
         }
       ]
     }
@@ -252,20 +253,20 @@
     "min_left": 5,
     "forward_from": "2026-12-11",
     "slippage_pct": 0.05,
-    "checked": 79,
-    "closed": 57,
+    "checked": 81,
+    "closed": 59,
     "kept": 22,
     "helped": 30,
-    "cost": 27,
+    "cost": 29,
     "no_price": 0,
-    "profit_actual": 995.16,
-    "profit_whatif": 1069.38,
-    "profit_whatif_slip": 1042.36,
-    "return_actual": 9.952,
-    "return_whatif": 10.694,
-    "hits_actual": 383,
-    "hits_whatif": 378,
-    "settled": 459,
+    "profit_actual": 996.8,
+    "profit_whatif": 1068.81,
+    "profit_whatif_slip": 1040.98,
+    "return_actual": 9.968,
+    "return_whatif": 10.688,
+    "hits_actual": 393,
+    "hits_whatif": 388,
+    "settled": 473,
     "worst_day_actual": {
       "date": "2026-12-10",
       "profit": -170.96
@@ -274,21 +275,21 @@
       "date": "2026-12-10",
       "profit": -162.71
     },
-    "diff": 74.22,
+    "diff": 72.01,
     "alone_before": 22.0,
-    "alone_forward": -1.16,
+    "alone_forward": -4.19,
     "days_before": 15,
-    "days_forward": 2,
+    "days_forward": 3,
     "calls_before": 312,
-    "calls_forward": 24,
+    "calls_forward": 35,
     "net_before_pct": 0.034,
-    "net_forward_pct": -0.07,
+    "net_forward_pct": -0.06,
     "top_day": {
       "date": "2026-11-20",
-      "share_pct": 106.0
+      "share_pct": 111.0
     },
     "cut_before": 51,
-    "cut_forward": 6,
+    "cut_forward": 8,
     "daily": [
       {"date": "2026-11-19", "actual": 12.92, "whatif": 13.3, "cut": 1, "helped": 1, "cost": 0, "alone": 0.14, "pts": 0.06},
       {"date": "2026-11-20", "actual": 90.64, "whatif": 97.24, "cut": 16, "helped": 13, "cost": 3, "alone": 13.15, "pts": 9.37},
@@ -306,17 +307,18 @@
       {"date": "2026-12-09", "actual": 95.75, "whatif": 79.53, "cut": 3, "helped": 0, "cost": 3, "alone": -18.08, "pts": -2.64},
       {"date": "2026-12-10", "actual": -170.96, "whatif": -162.71, "cut": 7, "helped": 3, "cost": 4, "alone": 8.36, "pts": 0.61},
       {"date": "2026-12-11", "actual": 63.36, "whatif": 63.78, "cut": 0, "helped": 0, "cost": 0, "alone": 0.0, "pts": 0.0},
-      {"date": "2026-12-14", "actual": 33.65, "whatif": 35.48, "cut": 6, "helped": 3, "cost": 3, "alone": -1.16, "pts": -1.67}
+      {"date": "2026-12-14", "actual": 17.26, "whatif": 18.97, "cut": 6, "helped": 3, "cost": 3, "alone": -1.16, "pts": -1.67},
+      {"date": "2026-12-15", "actual": 18.03, "whatif": 15.94, "cut": 2, "helped": 0, "cost": 2, "alone": -3.03, "pts": -0.42}
     ],
     "latest": [
+      {"time": "2026-12-15T10:48", "ticker": "BRK-B", "direction": "Upside", "closed_pct": -0.37, "held_pct": -0.26, "held_result": "miss"},
+      {"time": "2026-12-15T09:48", "ticker": "MTD", "direction": "Upside", "closed_pct": -0.46, "held_pct": -0.15, "held_result": "miss"},
       {"time": "2026-12-14T10:48", "ticker": "JPM", "direction": "Upside", "closed_pct": -0.36, "held_pct": -0.96, "held_result": "miss"},
       {"time": "2026-12-14T09:48", "ticker": "WDC", "direction": "Downside", "closed_pct": -0.59, "held_pct": 0.63, "held_result": "miss"},
       {"time": "2026-12-14T09:48", "ticker": "STX", "direction": "Downside", "closed_pct": -0.52, "held_pct": -0.72, "held_result": "miss"},
       {"time": "2026-12-14T09:48", "ticker": "SNDK", "direction": "Downside", "closed_pct": -0.08, "held_pct": 1.35, "held_result": "hit"},
       {"time": "2026-12-14T09:48", "ticker": "PEP", "direction": "Downside", "closed_pct": -0.61, "held_pct": -0.57, "held_result": "miss"},
-      {"time": "2026-12-14T09:48", "ticker": "INCY", "direction": "Downside", "closed_pct": -0.59, "held_pct": -0.82, "held_result": "miss"},
-      {"time": "2026-12-10T10:48", "ticker": "XYZ", "direction": "Upside", "closed_pct": -0.14, "held_pct": 0.28, "held_result": "hit"},
-      {"time": "2026-12-10T10:48", "ticker": "TEL", "direction": "Upside", "closed_pct": -0.3, "held_pct": -0.62, "held_result": "miss"}
+      {"time": "2026-12-14T09:48", "ticker": "INCY", "direction": "Downside", "closed_pct": -0.59, "held_pct": -0.82, "held_result": "miss"}
     ]
   }
 }
