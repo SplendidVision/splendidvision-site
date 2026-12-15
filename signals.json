@@ -1,7 +1,55 @@
 {
-  "updated": "2026-12-15T10:00:00-05:00",
+  "updated": "2026-12-15T11:00:00-05:00",
   "sample": false,
   "signals": [
+    {
+      "time": "2026-12-15T11:00:00-05:00",
+      "ticker": "DECK",
+      "direction": "Upside",
+      "timeframe": "Hourly"
+    },
+    {
+      "time": "2026-12-15T11:00:00-05:00",
+      "ticker": "DE",
+      "direction": "Upside",
+      "timeframe": "Hourly"
+    },
+    {
+      "time": "2026-12-15T11:00:00-05:00",
+      "ticker": "ORLY",
+      "direction": "Upside",
+      "timeframe": "Hourly"
+    },
+    {
+      "time": "2026-12-15T11:00:00-05:00",
+      "ticker": "JKHY",
+      "direction": "Upside",
+      "timeframe": "Hourly"
+    },
+    {
+      "time": "2026-12-15T11:00:00-05:00",
+      "ticker": "AZO",
+      "direction": "Upside",
+      "timeframe": "Hourly"
+    },
+    {
+      "time": "2026-12-15T11:00:00-05:00",
+      "ticker": "DASH",
+      "direction": "Upside",
+      "timeframe": "Hourly"
+    },
+    {
+      "time": "2026-12-15T11:00:00-05:00",
+      "ticker": "BRK-B",
+      "direction": "Upside",
+      "timeframe": "Hourly"
+    },
+    {
+      "time": "2026-12-15T11:00:00-05:00",
+      "ticker": "MLM",
+      "direction": "Upside",
+      "timeframe": "Hourly"
+    },
     {
       "time": "2026-12-15T10:00:00-05:00",
       "ticker": "HBAN",
@@ -732,60 +780,6 @@
       "time": "2026-12-08T11:00:00-05:00",
       "ticker": "HLT",
       "direction": "Downside",
-      "timeframe": "Hourly"
-    },
-    {
-      "time": "2026-12-08T10:00:00-05:00",
-      "ticker": "PLTR",
-      "direction": "Downside",
-      "timeframe": "Hourly"
-    },
-    {
-      "time": "2026-12-08T10:00:00-05:00",
-      "ticker": "ILMN",
-      "direction": "Downside",
-      "timeframe": "Hourly"
-    },
-    {
-      "time": "2026-12-08T10:00:00-05:00",
-      "ticker": "JKHY",
-      "direction": "Upside",
-      "timeframe": "Hourly"
-    },
-    {
-      "time": "2026-12-08T10:00:00-05:00",
-      "ticker": "CHTR",
-      "direction": "Downside",
-      "timeframe": "Hourly"
-    },
-    {
-      "time": "2026-12-08T10:00:00-05:00",
-      "ticker": "CDNS",
-      "direction": "Downside",
-      "timeframe": "Hourly"
-    },
-    {
-      "time": "2026-12-08T10:00:00-05:00",
-      "ticker": "MSFT",
-      "direction": "Downside",
-      "timeframe": "Hourly"
-    },
-    {
-      "time": "2026-12-08T10:00:00-05:00",
-      "ticker": "AMZN",
-      "direction": "Downside",
-      "timeframe": "Hourly"
-    },
-    {
-      "time": "2026-12-08T10:00:00-05:00",
-      "ticker": "NTAP",
-      "direction": "Downside",
-      "timeframe": "Hourly"
-    },
-    {
-      "time": "2026-12-08T10:00:00-05:00",
-      "ticker": "AXP",
-      "direction": "Upside",
       "timeframe": "Hourly"
     }
   ]
