@@ -24,7 +24,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root {
-  /* Layout idea: one night-sky page. A hero over a canvas sky and ridge line, then the signals table, a four-step method with an illustration, follow links, and a plain disclaimer. */
+  /* Layout idea: one night-sky page. A hero over a canvas sky and ridge line, then the signals table, a four-step method with an illustration, the transparency promise, and a plain disclaimer. */
   --bg: #05070d;
   --panel: #0b101d;
   --line: #1c2539;
@@ -61,23 +61,24 @@ p { margin: 0; }
 /* Hero */
 .hero { position: relative; overflow: hidden; background: var(--bg); }
 #sky { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.hero-inner { position: relative; z-index: 1; padding-bottom: clamp(104px, 17vw, 176px); }
+.hero-inner { position: relative; z-index: 1; padding-bottom: clamp(56px, 8vw, 96px); }
 .topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding-block: 22px; }
 .wordmark { color: var(--ink); text-decoration: none; font-weight: 700; font-size: 1rem; letter-spacing: 0.32em; text-transform: uppercase; }
 .navlinks { display: flex; gap: 22px; font-size: 0.95rem; }
 .navlinks a { color: var(--muted); text-decoration: none; }
 .navlinks a:hover { color: var(--ink); }
 .navlinks a[aria-current="page"] { color: var(--ink); border-bottom: 1px solid var(--accent); }
-.hero-copy { padding-top: clamp(40px, 8vw, 88px); max-width: 720px; }
-.hero h1 { font-size: clamp(2.3rem, 6.4vw, 4rem); letter-spacing: -0.01em; }
-.lede { margin-top: 20px; color: #cdd5e6; font-size: clamp(1.05rem, 2.2vw, 1.2rem); max-width: 60ch; }
-.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.hero-copy { padding-top: clamp(16px, 3vw, 36px); max-width: 880px; }
+#signals.section { padding-top: clamp(20px, 3vw, 36px); }
+.hero h1 { font-size: clamp(1.8rem, 4.2vw, 2.6rem); letter-spacing: -0.01em; }
+.lede { margin-top: 12px; color: #cdd5e6; font-size: 1.02rem; max-width: 64ch; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
 .btn { display: inline-flex; align-items: center; min-height: 46px; padding: 0 20px; border-radius: 999px; font-weight: 600; font-size: 1rem; text-decoration: none; border: 1px solid transparent; }
 .btn.primary { background: var(--accent); color: #1a1205; }
 .btn.primary:hover { background: #f0c887; }
 .btn.ghost { color: var(--ink); border-color: #3a4560; background: rgba(5, 7, 13, 0.45); }
 .btn.ghost:hover { border-color: var(--accent); }
-.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px 28px; margin: 40px 0 0; max-width: 820px; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px 28px; margin: 24px 0 0; max-width: 820px; }
 .facts div { border-top: 1px solid #2a3450; padding-top: 10px; }
 .facts dt { font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
 .facts dd { margin: 4px 0 0; font-size: 0.98rem; }
@@ -86,7 +87,7 @@ p { margin: 0; }
 .section { padding-block: clamp(48px, 8vw, 84px); }
 
 /* Transparency */
-.trust-wrap { padding-top: clamp(32px, 5vw, 56px); }
+.trust-wrap { padding-block: 0 clamp(40px, 6vw, 64px); }
 .trust { display: grid; grid-template-columns: 1fr 1.2fr; gap: 24px clamp(28px, 5vw, 64px); align-items: start; padding: clamp(24px, 4vw, 44px); border: 1px solid var(--line); border-radius: 16px; background: linear-gradient(160deg, #0e1526 0%, var(--panel) 65%); }
 .trust-eyebrow { margin-bottom: 10px; color: var(--accent); font-weight: 700; font-size: 0.8rem; letter-spacing: 0.16em; text-transform: uppercase; }
 .trust h2 { font-size: clamp(1.8rem, 3.8vw, 2.6rem); }
@@ -154,7 +155,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   th, td { padding: 10px 12px; }
 }
 </style>
-<link rel="stylesheet" href="site.css?v=20261214a">
+<link rel="stylesheet" href="site.css?v=20261216b">
 <noscript><style>[data-menu]{display:none}.menu-fallback{display:inline!important}</style></noscript>
 <script src="analytics.js?v=20261214a" defer></script>
 <script src="site.js?v=20261214a" defer></script>
@@ -165,7 +166,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   <canvas id="sky" aria-hidden="true"></canvas>
   <div class="wrap hero-inner">
     <nav class="topbar" aria-label="Primary">
-      <a class="wordmark" href="index.html" data-track="nav_wordmark">Splendidvision</a>
+      <div class="brand"><a class="wordmark" href="index.html" data-track="nav_wordmark">Splendidvision</a><a class="brand-x" href="https://x.com/SpIendidVision" target="_blank" rel="noopener noreferrer" data-x data-track="click_x_header" aria-label="Follow @SpIendidVision on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>@SpIendidVision</span></a></div>
       <div class="navlinks">
         <a class="nav-home" href="index.html" data-track="nav_home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg>Home</a>
         <a href="stock-plays.html" aria-current="page" data-track="nav_stock_plays">Stock Plays</a>
@@ -202,8 +203,6 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
           </div>
           <a class="menu-fallback" href="faq.html" data-track="nav_knowledge_faq">Knowledge</a>
         </div>
-        <a href="#how" data-track="nav_how">How it works</a>
-        <a href="#follow" data-track="nav_follow">Follow</a>
       </div>
     </nav>
     <div class="hero-copy">
@@ -213,6 +212,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         <a class="btn primary" data-x data-track="click_x_hero" href="https://x.com/SpIendidVision" target="_blank" rel="noopener noreferrer">Follow @SpIendidVision on X</a>
         <a class="btn ghost" href="#signals" data-track="click_signals_hero">See the latest signals</a>
         <a class="btn ghost" href="audit.html" data-track="click_audit_hero">Performance audit</a>
+        <a class="btn ghost" href="#how" data-track="click_how_hero">How it works</a>
       </div>
       <dl class="facts">
         <div><dt>Charts</dt><dd>Hourly, daily, weekly, monthly</dd></div>
@@ -224,26 +224,6 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 </header>
 
 <main>
-  <section class="wrap trust-wrap" id="transparency" aria-labelledby="transparency-h">
-    <div class="trust">
-      <div>
-        <p class="trust-eyebrow">Our promise</p>
-        <h2 id="transparency-h">At SplendidVision, transparency matters.</h2>
-      </div>
-      <div>
-        <ul>
-          <li>My charts are authentic.</li>
-          <li>My predictions are timestamped.</li>
-          <li>My results are documented.</li>
-          <li>My performance includes both successes and failures.</li>
-          <li>Graphics may be enhanced for readability, but the underlying market data is never altered.</li>
-        </ul>
-        <p class="credo">Credibility should be earned, not advertised.</p>
-        <a class="trust-link" href="audit.html" data-track="click_audit_transparency">See how calls are scored &rarr;</a>
-      </div>
-    </div>
-  </section>
-
   <section class="wrap section" id="signals" aria-labelledby="signals-h">
     <div class="section-head">
       <h2 id="signals-h">Latest signals</h2>
@@ -329,18 +309,22 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     </div>
   </section>
 
-  <section class="wrap section" id="follow" aria-labelledby="follow-h" style="padding-top:0">
-    <div class="section-head"><h2 id="follow-h">Follow along</h2></div>
-    <div class="cards">
-      <div class="card">
-        <h3>X</h3>
-        <p>The strongest hourly setups, posted as they appear. Names and direction only.</p>
-        <a class="btn primary" data-x data-track="click_x_follow_card" href="https://x.com/SpIendidVision" target="_blank" rel="noopener noreferrer">@SpIendidVision</a>
+  <section class="wrap trust-wrap" id="transparency" aria-labelledby="transparency-h">
+    <div class="trust">
+      <div>
+        <p class="trust-eyebrow">Our promise</p>
+        <h2 id="transparency-h">At SplendidVision, transparency matters.</h2>
       </div>
-      <div class="card" id="discord-card" hidden>
-        <h3>Discord</h3>
-        <p>Every scan, across all four chart sizes.</p>
-        <a class="btn primary" id="discord-link" data-track="click_discord" href="#" target="_blank" rel="noopener noreferrer">Join the Discord</a>
+      <div>
+        <ul>
+          <li>My charts are authentic.</li>
+          <li>My predictions are timestamped.</li>
+          <li>My results are documented.</li>
+          <li>My performance includes both successes and failures.</li>
+          <li>Graphics may be enhanced for readability, but the underlying market data is never altered.</li>
+        </ul>
+        <p class="credo">Credibility should be earned, not advertised.</p>
+        <a class="trust-link" href="audit.html" data-track="click_audit_transparency">See how calls are scored &rarr;</a>
       </div>
     </div>
   </section>
@@ -372,7 +356,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   };
 
   document.querySelectorAll('[data-x]').forEach(function (a) { a.href = CONFIG.X_URL; });
-  if (CONFIG.DISCORD_URL) {
+  if (CONFIG.DISCORD_URL && document.getElementById('discord-card')) {
     document.getElementById('discord-link').href = CONFIG.DISCORD_URL;
     document.getElementById('discord-card').hidden = false;
   }

@@ -32,3 +32,9 @@ header.hero { position: relative; z-index: 20; overflow: visible; }
 
 /* Without JavaScript the dropdown cannot open, so a plain link to the Tools page stands in for it. */
 .menu-fallback { display: none; }
+
+/* Under the wordmark on every page: the X logo and handle, linking to the X profile. */
+.brand { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.topbar .brand-x { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 0.8rem; letter-spacing: 0.02em; text-decoration: none; }
+.topbar .brand-x:hover { color: var(--ink); }
+.brand-x svg { width: 13px; height: 13px; flex: none; fill: currentColor; }
