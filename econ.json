@@ -1,0 +1,292 @@
+{
+ "about": "Scheduled US economic releases for the Market Desk timeline. Times are Eastern. Dates and times come from each agency's published schedule (BLS, Census, BEA, Federal Reserve, Labor Dept). Add the next month before this one runs out.",
+ "updated": "2026-12-16",
+ "covers_through": "2027-01-31",
+ "events": [
+  {
+   "date": "2026-12-16",
+   "time": "08:30",
+   "title": "Retail sales",
+   "source": "Census",
+   "importance": "high",
+   "url": "https://www.census.gov/economic-indicators/",
+   "period": "November"
+  },
+  {
+   "date": "2026-12-16",
+   "time": "10:00",
+   "title": "Business inventories",
+   "source": "Census",
+   "importance": "low",
+   "url": "https://www.census.gov/economic-indicators/",
+   "period": "October"
+  },
+  {
+   "date": "2026-12-17",
+   "time": "08:30",
+   "title": "Housing starts",
+   "source": "Census",
+   "importance": "medium",
+   "url": "https://www.census.gov/economic-indicators/",
+   "period": "November"
+  },
+  {
+   "date": "2026-12-17",
+   "time": "08:30",
+   "title": "Import and export prices",
+   "source": "BLS",
+   "importance": "low",
+   "url": "https://www.bls.gov/schedule/news_release/",
+   "period": "November"
+  },
+  {
+   "date": "2026-12-17",
+   "time": "08:30",
+   "title": "Jobless claims",
+   "source": "Labor Dept",
+   "importance": "medium",
+   "url": "https://www.dol.gov/ui/data.pdf"
+  },
+  {
+   "date": "2026-12-23",
+   "time": "08:30",
+   "title": "Durable goods orders",
+   "source": "Census",
+   "importance": "medium",
+   "url": "https://www.census.gov/economic-indicators/",
+   "period": "November"
+  },
+  {
+   "date": "2026-12-23",
+   "time": "08:30",
+   "title": "GDP, third estimate",
+   "source": "BEA",
+   "importance": "high",
+   "url": "https://www.bea.gov/news/schedule",
+   "period": "Q3 2026"
+  },
+  {
+   "date": "2026-12-23",
+   "time": "08:30",
+   "title": "Personal income and spending (PCE prices)",
+   "source": "BEA",
+   "importance": "high",
+   "url": "https://www.bea.gov/news/schedule",
+   "period": "November"
+  },
+  {
+   "date": "2026-12-23",
+   "time": "10:00",
+   "title": "New home sales",
+   "source": "Census",
+   "importance": "medium",
+   "url": "https://www.census.gov/economic-indicators/",
+   "period": "November"
+  },
+  {
+   "date": "2026-12-24",
+   "time": "08:30",
+   "title": "Jobless claims",
+   "source": "Labor Dept",
+   "importance": "medium",
+   "url": "https://www.dol.gov/ui/data.pdf"
+  },
+  {
+   "date": "2026-12-28",
+   "time": "08:30",
+   "title": "Advance trade and inventories",
+   "source": "Census",
+   "importance": "low",
+   "url": "https://www.census.gov/economic-indicators/",
+   "period": "November"
+  },
+  {
+   "date": "2026-12-31",
+   "time": "08:30",
+   "title": "Jobless claims",
+   "source": "Labor Dept",
+   "importance": "medium",
+   "url": "https://www.dol.gov/ui/data.pdf"
+  },
+  {
+   "date": "2027-01-04",
+   "time": "10:00",
+   "title": "Construction spending",
+   "source": "Census",
+   "importance": "low",
+   "url": "https://www.census.gov/economic-indicators/"
+  },
+  {
+   "date": "2027-01-05",
+   "time": "10:00",
+   "title": "Job openings (JOLTS)",
+   "source": "BLS",
+   "importance": "medium",
+   "url": "https://www.bls.gov/schedule/news_release/",
+   "period": "November"
+  },
+  {
+   "date": "2027-01-07",
+   "time": "08:30",
+   "title": "Jobless claims",
+   "source": "Labor Dept",
+   "importance": "medium",
+   "url": "https://www.dol.gov/ui/data.pdf"
+  },
+  {
+   "date": "2027-01-07",
+   "time": "08:30",
+   "title": "Trade balance",
+   "source": "Census, BEA",
+   "importance": "low",
+   "url": "https://www.census.gov/economic-indicators/"
+  },
+  {
+   "date": "2027-01-07",
+   "time": "10:00",
+   "title": "Factory orders",
+   "source": "Census",
+   "importance": "low",
+   "url": "https://www.census.gov/economic-indicators/"
+  },
+  {
+   "date": "2027-01-08",
+   "time": "08:30",
+   "title": "Jobs report",
+   "source": "BLS",
+   "importance": "high",
+   "url": "https://www.bls.gov/schedule/news_release/",
+   "period": "December"
+  },
+  {
+   "date": "2027-01-13",
+   "time": "08:30",
+   "title": "Consumer prices (CPI)",
+   "source": "BLS",
+   "importance": "high",
+   "url": "https://www.bls.gov/schedule/news_release/",
+   "period": "December"
+  },
+  {
+   "date": "2027-01-14",
+   "time": "08:30",
+   "title": "Jobless claims",
+   "source": "Labor Dept",
+   "importance": "medium",
+   "url": "https://www.dol.gov/ui/data.pdf"
+  },
+  {
+   "date": "2027-01-14",
+   "time": "08:30",
+   "title": "Producer prices (PPI)",
+   "source": "BLS",
+   "importance": "medium",
+   "url": "https://www.bls.gov/schedule/news_release/",
+   "period": "December"
+  },
+  {
+   "date": "2027-01-15",
+   "time": "08:30",
+   "title": "Import and export prices",
+   "source": "BLS",
+   "importance": "low",
+   "url": "https://www.bls.gov/schedule/news_release/",
+   "period": "December"
+  },
+  {
+   "date": "2027-01-15",
+   "time": "08:30",
+   "title": "Retail sales",
+   "source": "Census",
+   "importance": "high",
+   "url": "https://www.census.gov/economic-indicators/",
+   "period": "December"
+  },
+  {
+   "date": "2027-01-15",
+   "time": "09:15",
+   "title": "Industrial production",
+   "source": "Federal Reserve G.17",
+   "importance": "medium",
+   "url": "https://www.federalreserve.gov/releases/g17/",
+   "period": "December"
+  },
+  {
+   "date": "2027-01-15",
+   "time": "10:00",
+   "title": "Business inventories",
+   "source": "Census",
+   "importance": "low",
+   "url": "https://www.census.gov/economic-indicators/"
+  },
+  {
+   "date": "2027-01-20",
+   "time": "08:30",
+   "title": "Housing starts",
+   "source": "Census",
+   "importance": "medium",
+   "url": "https://www.census.gov/economic-indicators/",
+   "period": "December"
+  },
+  {
+   "date": "2027-01-21",
+   "time": "08:30",
+   "title": "Jobless claims",
+   "source": "Labor Dept",
+   "importance": "medium",
+   "url": "https://www.dol.gov/ui/data.pdf"
+  },
+  {
+   "date": "2027-01-27",
+   "time": "08:30",
+   "title": "Advance trade and inventories",
+   "source": "Census",
+   "importance": "low",
+   "url": "https://www.census.gov/economic-indicators/",
+   "period": "December"
+  },
+  {
+   "date": "2027-01-27",
+   "time": "08:30",
+   "title": "Durable goods orders",
+   "source": "Census",
+   "importance": "medium",
+   "url": "https://www.census.gov/economic-indicators/",
+   "period": "December"
+  },
+  {
+   "date": "2027-01-27",
+   "time": "10:00",
+   "title": "New home sales",
+   "source": "Census",
+   "importance": "medium",
+   "url": "https://www.census.gov/economic-indicators/",
+   "period": "December"
+  },
+  {
+   "date": "2027-01-27",
+   "time": "14:00",
+   "title": "Fed rate decision",
+   "source": "Federal Reserve (FOMC)",
+   "importance": "high",
+   "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+  },
+  {
+   "date": "2027-01-28",
+   "time": "08:30",
+   "title": "Jobless claims",
+   "source": "Labor Dept",
+   "importance": "medium",
+   "url": "https://www.dol.gov/ui/data.pdf"
+  },
+  {
+   "date": "2027-01-29",
+   "time": "08:30",
+   "title": "Employment cost index",
+   "source": "BLS",
+   "importance": "medium",
+   "url": "https://www.bls.gov/schedule/news_release/",
+   "period": "Q4 2026"
+  }
+ ]
+}
