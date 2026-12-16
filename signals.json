@@ -1,7 +1,19 @@
 {
-  "updated": "2026-12-16T11:00:00-05:00",
+  "updated": "2026-12-16T12:00:00-05:00",
   "sample": false,
   "signals": [
+    {
+      "time": "2026-12-16T12:00:00-05:00",
+      "ticker": "RVTY",
+      "direction": "Downside",
+      "timeframe": "Hourly"
+    },
+    {
+      "time": "2026-12-16T12:00:00-05:00",
+      "ticker": "DGX",
+      "direction": "Downside",
+      "timeframe": "Hourly"
+    },
     {
       "time": "2026-12-16T11:00:00-05:00",
       "ticker": "WST",
@@ -635,30 +647,6 @@
     {
       "time": "2026-12-09T12:00:00-05:00",
       "ticker": "PEP",
-      "direction": "Upside",
-      "timeframe": "Hourly"
-    },
-    {
-      "time": "2026-12-09T11:00:00-05:00",
-      "ticker": "TMUS",
-      "direction": "Upside",
-      "timeframe": "Hourly"
-    },
-    {
-      "time": "2026-12-09T11:00:00-05:00",
-      "ticker": "TXN",
-      "direction": "Downside",
-      "timeframe": "Hourly"
-    },
-    {
-      "time": "2026-12-09T11:00:00-05:00",
-      "ticker": "EME",
-      "direction": "Downside",
-      "timeframe": "Hourly"
-    },
-    {
-      "time": "2026-12-09T11:00:00-05:00",
-      "ticker": "BRK-B",
       "direction": "Upside",
       "timeframe": "Hourly"
     }
