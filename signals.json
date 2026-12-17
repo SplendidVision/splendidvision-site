@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17T13:00:00-05:00",
+  "updated": "2026-12-17T14:00:00-05:00",
   "sample": false,
   "signals": [
     {
@@ -565,12 +565,6 @@
       "ticker": "BDX",
       "direction": "Upside",
       "timeframe": "Daily"
-    },
-    {
-      "time": "2026-12-10T13:00:00-05:00",
-      "ticker": "TKO",
-      "direction": "Upside",
-      "timeframe": "Hourly"
     }
   ]
 }
