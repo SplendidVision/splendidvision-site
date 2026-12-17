@@ -1,7 +1,15 @@
 {
-  "updated": "2026-12-17T15:00:00-05:00",
+  "updated": "2026-12-17T16:00:00-05:00",
   "sample": false,
   "signals": [
+    {
+      "time": "2026-12-17T16:00:00-05:00",
+      "ticker": "JBL",
+      "direction": "Downside",
+      "timeframe": "Daily",
+      "target": 306.73,
+      "by": "2026-12-18T16:00:00-05:00"
+    },
     {
       "time": "2026-12-17T12:00:00-05:00",
       "ticker": "CTAS",
@@ -185,6 +193,14 @@
       "timeframe": "Hourly",
       "target": 452.41,
       "by": "2026-12-16T11:00:00-05:00"
+    },
+    {
+      "time": "2026-12-15T16:00:00-05:00",
+      "ticker": "ERIE",
+      "direction": "Upside",
+      "timeframe": "Daily",
+      "target": 253.77,
+      "by": "2026-12-16T16:00:00-05:00"
     },
     {
       "time": "2026-12-15T13:00:00-05:00",
