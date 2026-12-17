@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17T12:00:00-05:00",
+  "updated": "2026-12-17T13:00:00-05:00",
   "sample": false,
   "signals": [
     {
@@ -569,24 +569,6 @@
     {
       "time": "2026-12-10T13:00:00-05:00",
       "ticker": "TKO",
-      "direction": "Upside",
-      "timeframe": "Hourly"
-    },
-    {
-      "time": "2026-12-10T12:00:00-05:00",
-      "ticker": "PRU",
-      "direction": "Upside",
-      "timeframe": "Hourly"
-    },
-    {
-      "time": "2026-12-10T12:00:00-05:00",
-      "ticker": "SWK",
-      "direction": "Upside",
-      "timeframe": "Hourly"
-    },
-    {
-      "time": "2026-12-10T12:00:00-05:00",
-      "ticker": "SPX",
       "direction": "Upside",
       "timeframe": "Hourly"
     }
