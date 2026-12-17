@@ -1,7 +1,67 @@
 {
-  "updated": "2026-12-16T16:00:00-05:00",
+  "updated": "2026-12-17T10:00:00-05:00",
   "sample": false,
   "signals": [
+    {
+      "time": "2026-12-17T10:00:00-05:00",
+      "ticker": "ZBRA",
+      "direction": "Downside",
+      "timeframe": "Hourly"
+    },
+    {
+      "time": "2026-12-17T10:00:00-05:00",
+      "ticker": "ALB",
+      "direction": "Downside",
+      "timeframe": "Hourly"
+    },
+    {
+      "time": "2026-12-17T10:00:00-05:00",
+      "ticker": "APO",
+      "direction": "Downside",
+      "timeframe": "Hourly"
+    },
+    {
+      "time": "2026-12-17T10:00:00-05:00",
+      "ticker": "MSFT",
+      "direction": "Downside",
+      "timeframe": "Hourly"
+    },
+    {
+      "time": "2026-12-17T10:00:00-05:00",
+      "ticker": "AMP",
+      "direction": "Downside",
+      "timeframe": "Hourly"
+    },
+    {
+      "time": "2026-12-17T10:00:00-05:00",
+      "ticker": "SPX",
+      "direction": "Downside",
+      "timeframe": "Hourly"
+    },
+    {
+      "time": "2026-12-17T10:00:00-05:00",
+      "ticker": "URI",
+      "direction": "Downside",
+      "timeframe": "Hourly"
+    },
+    {
+      "time": "2026-12-17T10:00:00-05:00",
+      "ticker": "EQIX",
+      "direction": "Downside",
+      "timeframe": "Hourly"
+    },
+    {
+      "time": "2026-12-17T10:00:00-05:00",
+      "ticker": "META",
+      "direction": "Downside",
+      "timeframe": "Hourly"
+    },
+    {
+      "time": "2026-12-17T10:00:00-05:00",
+      "ticker": "TRGP",
+      "direction": "Downside",
+      "timeframe": "Hourly"
+    },
     {
       "time": "2026-12-16T16:00:00-05:00",
       "ticker": "JBL",
