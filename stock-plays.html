@@ -103,19 +103,27 @@ p { margin: 0; }
 .chip { font: inherit; font-size: 0.92rem; color: var(--muted); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; min-height: 36px; cursor: pointer; font-variant-numeric: tabular-nums; }
 .chip:hover { color: var(--ink); border-color: #3a4560; }
 .chip[aria-pressed="true"] { color: #1a1205; background: var(--accent); border-color: var(--accent); font-weight: 600; }
-.table-wrap { border: 1px solid var(--line); border-radius: 12px; background: var(--panel); overflow-x: auto; max-height: 560px; overflow-y: auto; }
-table { width: 100%; border-collapse: collapse; min-width: 420px; font-variant-numeric: tabular-nums; }
+.table-wrap { border: 1px solid var(--line); border-radius: 12px; overflow-x: auto; max-height: 560px; overflow-y: auto;
+  background: linear-gradient(to right, var(--panel) 30%, rgba(0,0,0,0)) 0 0 / 40px 100% no-repeat local,
+              linear-gradient(to left, var(--panel) 30%, rgba(0,0,0,0)) 100% 0 / 40px 100% no-repeat local,
+              radial-gradient(farthest-side at 0 50%, rgba(0,0,0,0.5), rgba(0,0,0,0)) 0 0 / 12px 100% no-repeat scroll,
+              radial-gradient(farthest-side at 100% 50%, rgba(0,0,0,0.5), rgba(0,0,0,0)) 100% 0 / 12px 100% no-repeat scroll,
+              var(--panel); }
+table { width: 100%; border-collapse: collapse; min-width: 680px; font-variant-numeric: tabular-nums; }
 th, td { text-align: left; padding: 11px 16px; white-space: nowrap; }
 thead th { position: sticky; top: 0; background: #0e1424; color: var(--muted); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; border-bottom: 1px solid var(--line); }
 tbody tr + tr td { border-top: 1px solid #141b2d; }
 td.tkr { font-weight: 700; letter-spacing: 0.04em; }
-td.time, td.chart { color: var(--muted); }
+td.time, td.chart, td.by { color: var(--muted); }
+td.target { font-weight: 600; }
+td.na { color: #5d6985; }
 .pill { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 999px; font-size: 0.9rem; font-weight: 600; border: 1px solid transparent; }
 .pill.up { color: var(--up); background: rgba(111, 216, 164, 0.1); border-color: rgba(111, 216, 164, 0.35); }
 .pill.down { color: var(--down); background: rgba(240, 144, 127, 0.1); border-color: rgba(240, 144, 127, 0.35); }
 .empty td { text-align: center; color: var(--muted); padding: 28px 16px; white-space: normal; }
 .legend { margin-top: 14px; color: var(--muted); font-size: 0.95rem; max-width: 76ch; }
 .legend strong { color: var(--ink); }
+.swipe-hint { display: none; }
 
 /* How it works */
 .how { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 56px; align-items: start; }
@@ -153,6 +161,8 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   .how { grid-template-columns: 1fr; }
   .trust { grid-template-columns: 1fr; }
   th, td { padding: 10px 12px; }
+  table { min-width: 0; }
+  .swipe-hint { display: block; margin-top: 10px; }
 }
 </style>
 <link rel="stylesheet" href="site.css?v=20261216b">
@@ -233,17 +243,18 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     <div class="chips" id="chips" role="group" aria-label="Filter signals by chart" hidden></div>
     <div class="table-wrap">
       <table>
-        <caption class="sr-only">Recent signals from the Splendidvision scan, newest first</caption>
+        <caption class="sr-only">Recent signals from the Splendidvision scan, newest first, with each target price and the time it is checked by</caption>
         <thead>
-          <tr><th scope="col">Time (ET)</th><th scope="col">Ticker</th><th scope="col">Direction</th><th scope="col">Chart</th></tr>
+          <tr><th scope="col">Time (ET)</th><th scope="col">Ticker</th><th scope="col">Direction</th><th scope="col">Chart</th><th scope="col">Target price</th><th scope="col">On or before</th></tr>
         </thead>
         <tbody id="rows">
-          <tr class="empty"><td colspan="4">Loading…</td></tr>
+          <tr class="empty"><td colspan="6">Loading…</td></tr>
         </tbody>
       </table>
     </div>
+    <p class="legend swipe-hint">Swipe the table sideways to see the target price and time.</p>
     <noscript><p class="legend">The signals table needs JavaScript. Follow <a href="https://x.com/SpIendidVision">@SpIendidVision on X</a> for updates.</p></noscript>
-    <p class="legend"><strong>Direction</strong> is the side the system is watching for. <strong>Downside</strong> means price has entered an area of strength and a pullback is the setup. <strong>Upside</strong> means price has entered an area of weakness and a bounce is the setup. <strong>Chart</strong> is the bar size the signal was measured on. The table lists names and direction only, with no price levels. See how past calls have fared in the <a href="audit.html" data-track="click_audit_legend">performance audit</a>.</p>
+    <p class="legend"><strong>Direction</strong> is the side the system is watching for. <strong>Downside</strong> means price has entered an area of strength and a pullback is the setup. <strong>Upside</strong> means price has entered an area of weakness and a bounce is the setup. <strong>Chart</strong> is the bar size the signal was measured on. <strong>Target price</strong> is the level each signal is scored against, and <strong>On or before</strong> is the time its check ends, in Eastern time. Daily, weekly and monthly checks end at the 4:00 PM close. A target and a deadline are how a signal is scored, not a promise of any result or a recommendation. Signals posted before these two columns were added show n/a. See how past calls have fared in the <a href="audit.html" data-track="click_audit_legend">performance audit</a>.</p>
   </section>
 
   <section class="wrap section" id="how" aria-labelledby="how-h" style="padding-top:0">
@@ -379,6 +390,12 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     }).format(d);
   }
 
+  function money(v) {
+    var n = typeof v === 'number' ? v : parseFloat(v);
+    if (!isFinite(n) || n <= 0) return '';
+    return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
   function cell(tag, cls, text) {
     var c = document.createElement(tag);
     if (cls) c.className = cls;
@@ -393,7 +410,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       var tr = document.createElement('tr');
       tr.className = 'empty';
       var td = cell('td', '', all.length ? 'No signals in this view.' : 'Signals will appear here after the next scan.');
-      td.colSpan = 4;
+      td.colSpan = 6;
       tr.appendChild(td);
       rowsEl.appendChild(tr);
     }
@@ -411,6 +428,10 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       dtd.appendChild(pill);
       tr.appendChild(dtd);
       tr.appendChild(cell('td', 'chart', s.timeframe));
+      var price = money(s.target);
+      tr.appendChild(price ? cell('td', 'target', price) : cell('td', 'na', 'n/a'));
+      var by = s.by ? fmt(s.by) : '';
+      tr.appendChild(by ? cell('td', 'by', by) : cell('td', 'na', 'n/a'));
       rowsEl.appendChild(tr);
     });
     var shown = Math.min(list.length, CONFIG.MAX_ROWS);
@@ -447,7 +468,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     var tr = document.createElement('tr');
     tr.className = 'empty';
     var td = cell('td', '', 'The latest signals could not be loaded. Follow @SpIendidVision on X for updates.');
-    td.colSpan = 4;
+    td.colSpan = 6;
     tr.appendChild(td);
     rowsEl.appendChild(tr);
     metaEl.textContent = 'Signals unavailable';
