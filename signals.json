@@ -6,565 +6,753 @@
       "time": "2026-12-17T12:00:00-05:00",
       "ticker": "CTAS",
       "direction": "Downside",
-      "timeframe": "Hourly"
+      "timeframe": "Hourly",
+      "target": 222.37,
+      "by": "2026-12-17T13:00:00-05:00"
     },
     {
       "time": "2026-12-17T11:00:00-05:00",
       "ticker": "CNC",
       "direction": "Downside",
-      "timeframe": "Hourly"
+      "timeframe": "Hourly",
+      "target": 61.88,
+      "by": "2026-12-17T12:00:00-05:00"
     },
     {
       "time": "2026-12-17T11:00:00-05:00",
       "ticker": "APO",
       "direction": "Downside",
-      "timeframe": "Hourly"
+      "timeframe": "Hourly",
+      "target": 111.91,
+      "by": "2026-12-17T12:00:00-05:00"
     },
     {
       "time": "2026-12-17T11:00:00-05:00",
       "ticker": "ELV",
       "direction": "Downside",
-      "timeframe": "Hourly"
+      "timeframe": "Hourly",
+      "target": 366.79,
+      "by": "2026-12-17T12:00:00-05:00"
     },
     {
       "time": "2026-12-17T11:00:00-05:00",
       "ticker": "AXP",
       "direction": "Downside",
-      "timeframe": "Hourly"
+      "timeframe": "Hourly",
+      "target": 295.9,
+      "by": "2026-12-17T12:00:00-05:00"
     },
     {
       "time": "2026-12-17T11:00:00-05:00",
       "ticker": "AMP",
       "direction": "Downside",
-      "timeframe": "Hourly"
+      "timeframe": "Hourly",
+      "target": 464.13,
+      "by": "2026-12-17T12:00:00-05:00"
     },
     {
       "time": "2026-12-17T10:00:00-05:00",
       "ticker": "ZBRA",
       "direction": "Downside",
-      "timeframe": "Hourly"
+      "timeframe": "Hourly",
+      "target": 320.35,
+      "by": "2026-12-17T11:00:00-05:00"
     },
     {
       "time": "2026-12-17T10:00:00-05:00",
       "ticker": "ALB",
       "direction": "Downside",
-      "timeframe": "Hourly"
+      "timeframe": "Hourly",
+      "target": 81.55,
+      "by": "2026-12-17T11:00:00-05:00"
     },
     {
       "time": "2026-12-17T10:00:00-05:00",
       "ticker": "APO",
       "direction": "Downside",
-      "timeframe": "Hourly"
+      "timeframe": "Hourly",
+      "target": 109.75,
+      "by": "2026-12-17T11:00:00-05:00"
     },
     {
       "time": "2026-12-17T10:00:00-05:00",
       "ticker": "MSFT",
       "direction": "Downside",
-      "timeframe": "Hourly"
+      "timeframe": "Hourly",
+      "target": 434.65,
+      "by": "2026-12-17T11:00:00-05:00"
     },
     {
       "time": "2026-12-17T10:00:00-05:00",
       "ticker": "AMP",
       "direction": "Downside",
-      "timeframe": "Hourly"
+      "timeframe": "Hourly",
+      "target": 460.76,
+      "by": "2026-12-17T11:00:00-05:00"
     },
     {
       "time": "2026-12-17T10:00:00-05:00",
       "ticker": "SPX",
       "direction": "Downside",
-      "timeframe": "Hourly"
+      "timeframe": "Hourly",
+      "target": 7093.81,
+      "by": "2026-12-17T11:00:00-05:00"
     },
     {
       "time": "2026-12-17T10:00:00-05:00",
       "ticker": "URI",
       "direction": "Downside",
-      "timeframe": "Hourly"
+      "timeframe": "Hourly",
+      "target": 1058.64,
+      "by": "2026-12-17T11:00:00-05:00"
     },
     {
       "time": "2026-12-17T10:00:00-05:00",
       "ticker": "EQIX",
       "direction": "Downside",
-      "timeframe": "Hourly"
+      "timeframe": "Hourly",
+      "target": 1053.56,
+      "by": "2026-12-17T11:00:00-05:00"
     },
     {
       "time": "2026-12-17T10:00:00-05:00",
       "ticker": "META",
       "direction": "Downside",
-      "timeframe": "Hourly"
+      "timeframe": "Hourly",
+      "target": 706.59,
+      "by": "2026-12-17T11:00:00-05:00"
     },
     {
       "time": "2026-12-17T10:00:00-05:00",
       "ticker": "TRGP",
       "direction": "Downside",
-      "timeframe": "Hourly"
+      "timeframe": "Hourly",
+      "target": 297.28,
+      "by": "2026-12-17T11:00:00-05:00"
     },
     {
       "time": "2026-12-16T16:00:00-05:00",
       "ticker": "JBL",
       "direction": "Downside",
-      "timeframe": "Daily"
+      "timeframe": "Daily",
+      "target": 283.13,
+      "by": "2026-12-17T16:00:00-05:00"
     },
     {
       "time": "2026-12-16T12:00:00-05:00",
       "ticker": "RVTY",
       "direction": "Downside",
-      "timeframe": "Hourly"
+      "timeframe": "Hourly",
+      "target": 154.01,
+      "by": "2026-12-16T13:00:00-05:00"
     },
     {
       "time": "2026-12-16T12:00:00-05:00",
       "ticker": "DGX",
       "direction": "Downside",
-      "timeframe": "Hourly"
+      "timeframe": "Hourly",
+      "target": 268.63,
+      "by": "2026-12-16T13:00:00-05:00"
     },
     {
       "time": "2026-12-16T11:00:00-05:00",
       "ticker": "WST",
       "direction": "Downside",
-      "timeframe": "Hourly"
+      "timeframe": "Hourly",
+      "target": 374.65,
+      "by": "2026-12-16T12:00:00-05:00"
     },
     {
       "time": "2026-12-16T11:00:00-05:00",
       "ticker": "RVTY",
       "direction": "Downside",
-      "timeframe": "Hourly"
+      "timeframe": "Hourly",
+      "target": 151.93,
+      "by": "2026-12-16T12:00:00-05:00"
     },
     {
       "time": "2026-12-16T10:00:00-05:00",
       "ticker": "LHX",
       "direction": "Upside",
-      "timeframe": "Hourly"
+      "timeframe": "Hourly",
+      "target": 257.37,
+      "by": "2026-12-16T11:00:00-05:00"
     },
     {
       "time": "2026-12-16T10:00:00-05:00",
       "ticker": "APP",
       "direction": "Downside",
-      "timeframe": "Hourly"
+      "timeframe": "Hourly",
+      "target": 452.41,
+      "by": "2026-12-16T11:00:00-05:00"
     },
     {
       "time": "2026-12-15T13:00:00-05:00",
       "ticker": "NTAP",
       "direction": "Downside",
-      "timeframe": "Hourly"
+      "timeframe": "Hourly",
+      "target": 171.06,
+      "by": "2026-12-15T14:00:00-05:00"
     },
     {
       "time": "2026-12-15T11:00:00-05:00",
       "ticker": "DECK",
       "direction": "Upside",
-      "timeframe": "Hourly"
+      "timeframe": "Hourly",
+      "target": 74.05,
+      "by": "2026-12-15T12:00:00-05:00"
     },
     {
       "time": "2026-12-15T11:00:00-05:00",
       "ticker": "DE",
       "direction": "Upside",
-      "timeframe": "Hourly"
+      "timeframe": "Hourly",
+      "target": 613.19,
+      "by": "2026-12-15T12:00:00-05:00"
     },
     {
       "time": "2026-12-15T11:00:00-05:00",
       "ticker": "ORLY",
       "direction": "Upside",
-      "timeframe": "Hourly"
+      "timeframe": "Hourly",
+      "target": 87.24,
+      "by": "2026-12-15T12:00:00-05:00"
     },
     {
       "time": "2026-12-15T11:00:00-05:00",
       "ticker": "JKHY",
       "direction": "Upside",
-      "timeframe": "Hourly"
+      "timeframe": "Hourly",
+      "target": 147.06,
+      "by": "2026-12-15T12:00:00-05:00"
     },
     {
       "time": "2026-12-15T11:00:00-05:00",
       "ticker": "AZO",
       "direction": "Upside",
-      "timeframe": "Hourly"
+      "timeframe": "Hourly",
+      "target": 3014.18,
+      "by": "2026-12-15T12:00:00-05:00"
     },
     {
       "time": "2026-12-15T11:00:00-05:00",
       "ticker": "DASH",
       "direction": "Upside",
-      "timeframe": "Hourly"
+      "timeframe": "Hourly",
+      "target": 167.65,
+      "by": "2026-12-15T12:00:00-05:00"
     },
     {
       "time": "2026-12-15T11:00:00-05:00",
       "ticker": "BRK-B",
       "direction": "Upside",
-      "timeframe": "Hourly"
+      "timeframe": "Hourly",
+      "target": 556.34,
+      "by": "2026-12-15T12:00:00-05:00"
     },
     {
       "time": "2026-12-15T11:00:00-05:00",
       "ticker": "MLM",
       "direction": "Upside",
-      "timeframe": "Hourly"
+      "timeframe": "Hourly",
+      "target": 554.63,
+      "by": "2026-12-15T12:00:00-05:00"
     },
     {
       "time": "2026-12-15T10:00:00-05:00",
       "ticker": "HBAN",
       "direction": "Upside",
-      "timeframe": "Monthly"
+      "timeframe": "Monthly",
+      "target": 12.96,
+      "by": "2027-01-31T16:00:00-05:00"
     },
     {
       "time": "2026-12-15T10:00:00-05:00",
       "ticker": "UHS",
       "direction": "Downside",
-      "timeframe": "Hourly"
+      "timeframe": "Hourly",
+      "target": 183.27,
+      "by": "2026-12-15T11:00:00-05:00"
     },
     {
       "time": "2026-12-15T10:00:00-05:00",
       "ticker": "CRM",
       "direction": "Upside",
-      "timeframe": "Hourly"
+      "timeframe": "Hourly",
+      "target": 161.89,
+      "by": "2026-12-15T11:00:00-05:00"
     },
     {
       "time": "2026-12-15T10:00:00-05:00",
       "ticker": "WDAY",
       "direction": "Upside",
-      "timeframe": "Hourly"
+      "timeframe": "Hourly",
+      "target": 160.84,
+      "by": "2026-12-15T11:00:00-05:00"
     },
     {
       "time": "2026-12-15T10:00:00-05:00",
       "ticker": "TMO",
       "direction": "Upside",
-      "timeframe": "Hourly"
+      "timeframe": "Hourly",
+      "target": 663.07,
+      "by": "2026-12-15T11:00:00-05:00"
     },
     {
       "time": "2026-12-15T10:00:00-05:00",
       "ticker": "INTU",
       "direction": "Upside",
-      "timeframe": "Hourly"
+      "timeframe": "Hourly",
+      "target": 270.79,
+      "by": "2026-12-15T11:00:00-05:00"
     },
     {
       "time": "2026-12-15T10:00:00-05:00",
       "ticker": "ADBE",
       "direction": "Upside",
-      "timeframe": "Hourly"
+      "timeframe": "Hourly",
+      "target": 198.9,
+      "by": "2026-12-15T11:00:00-05:00"
     },
     {
       "time": "2026-12-15T10:00:00-05:00",
       "ticker": "V",
       "direction": "Upside",
-      "timeframe": "Hourly"
+      "timeframe": "Hourly",
+      "target": 425.43,
+      "by": "2026-12-15T11:00:00-05:00"
     },
     {
       "time": "2026-12-15T10:00:00-05:00",
       "ticker": "BRK-B",
       "direction": "Upside",
-      "timeframe": "Hourly"
+      "timeframe": "Hourly",
+      "target": 558.73,
+      "by": "2026-12-15T11:00:00-05:00"
     },
     {
       "time": "2026-12-15T10:00:00-05:00",
       "ticker": "MTD",
       "direction": "Upside",
-      "timeframe": "Hourly"
+      "timeframe": "Hourly",
+      "target": 1625.33,
+      "by": "2026-12-15T11:00:00-05:00"
     },
     {
       "time": "2026-12-14T16:00:00-05:00",
       "ticker": "SKYD",
       "direction": "Downside",
-      "timeframe": "Daily"
+      "timeframe": "Daily",
+      "target": 7.59,
+      "by": "2026-12-15T16:00:00-05:00"
     },
     {
       "time": "2026-12-14T16:00:00-05:00",
       "ticker": "AFL",
       "direction": "Upside",
-      "timeframe": "Daily"
+      "timeframe": "Daily",
+      "target": 113.24,
+      "by": "2026-12-15T16:00:00-05:00"
     },
     {
       "time": "2026-12-14T16:00:00-05:00",
       "ticker": "MDLZ",
       "direction": "Upside",
-      "timeframe": "Daily"
+      "timeframe": "Daily",
+      "target": 63.23,
+      "by": "2026-12-15T16:00:00-05:00"
     },
     {
       "time": "2026-12-14T12:00:00-05:00",
       "ticker": "NUE",
       "direction": "Upside",
-      "timeframe": "Hourly"
+      "timeframe": "Hourly",
+      "target": 243.76,
+      "by": "2026-12-14T13:00:00-05:00"
     },
     {
       "time": "2026-12-14T12:00:00-05:00",
       "ticker": "JPM",
       "direction": "Upside",
-      "timeframe": "Hourly"
+      "timeframe": "Hourly",
+      "target": 296.24,
+      "by": "2026-12-14T13:00:00-05:00"
     },
     {
       "time": "2026-12-14T11:00:00-05:00",
       "ticker": "STX",
       "direction": "Downside",
-      "timeframe": "Hourly"
+      "timeframe": "Hourly",
+      "target": 541.77,
+      "by": "2026-12-14T12:00:00-05:00"
     },
     {
       "time": "2026-12-14T11:00:00-05:00",
       "ticker": "APP",
       "direction": "Upside",
-      "timeframe": "Hourly"
+      "timeframe": "Hourly",
+      "target": 433.07,
+      "by": "2026-12-14T12:00:00-05:00"
     },
     {
       "time": "2026-12-14T11:00:00-05:00",
       "ticker": "CBOE",
       "direction": "Upside",
-      "timeframe": "Hourly"
+      "timeframe": "Hourly",
+      "target": 367.7,
+      "by": "2026-12-14T12:00:00-05:00"
     },
     {
       "time": "2026-12-14T11:00:00-05:00",
       "ticker": "JPM",
       "direction": "Upside",
-      "timeframe": "Hourly"
+      "timeframe": "Hourly",
+      "target": 299.32,
+      "by": "2026-12-14T12:00:00-05:00"
     },
     {
       "time": "2026-12-14T11:00:00-05:00",
       "ticker": "CAT",
       "direction": "Downside",
-      "timeframe": "Hourly"
+      "timeframe": "Hourly",
+      "target": 539.98,
+      "by": "2026-12-14T12:00:00-05:00"
     },
     {
       "time": "2026-12-14T10:00:00-05:00",
       "ticker": "INCY",
       "direction": "Downside",
-      "timeframe": "Hourly"
+      "timeframe": "Hourly",
+      "target": 122.14,
+      "by": "2026-12-14T11:00:00-05:00"
     },
     {
       "time": "2026-12-14T10:00:00-05:00",
       "ticker": "SNDK",
       "direction": "Downside",
-      "timeframe": "Hourly"
+      "timeframe": "Hourly",
+      "target": 91.31,
+      "by": "2026-12-14T11:00:00-05:00"
     },
     {
       "time": "2026-12-14T10:00:00-05:00",
       "ticker": "WDC",
       "direction": "Downside",
-      "timeframe": "Hourly"
+      "timeframe": "Hourly",
+      "target": 319.97,
+      "by": "2026-12-14T11:00:00-05:00"
     },
     {
       "time": "2026-12-14T10:00:00-05:00",
       "ticker": "ANET",
       "direction": "Downside",
-      "timeframe": "Hourly"
+      "timeframe": "Hourly",
+      "target": 198.72,
+      "by": "2026-12-14T11:00:00-05:00"
     },
     {
       "time": "2026-12-14T10:00:00-05:00",
       "ticker": "STX",
       "direction": "Downside",
-      "timeframe": "Hourly"
+      "timeframe": "Hourly",
+      "target": 531.55,
+      "by": "2026-12-14T11:00:00-05:00"
     },
     {
       "time": "2026-12-14T10:00:00-05:00",
       "ticker": "TSLA",
       "direction": "Downside",
-      "timeframe": "Hourly"
+      "timeframe": "Hourly",
+      "target": 365.54,
+      "by": "2026-12-14T11:00:00-05:00"
     },
     {
       "time": "2026-12-14T10:00:00-05:00",
       "ticker": "ORCL",
       "direction": "Downside",
-      "timeframe": "Hourly"
+      "timeframe": "Hourly",
+      "target": 102.25,
+      "by": "2026-12-14T11:00:00-05:00"
     },
     {
       "time": "2026-12-14T10:00:00-05:00",
       "ticker": "GEV",
       "direction": "Downside",
-      "timeframe": "Hourly"
+      "timeframe": "Hourly",
+      "target": 718.67,
+      "by": "2026-12-14T11:00:00-05:00"
     },
     {
       "time": "2026-12-14T10:00:00-05:00",
       "ticker": "OKTA",
       "direction": "Downside",
-      "timeframe": "Hourly"
+      "timeframe": "Hourly",
+      "target": 204.25,
+      "by": "2026-12-14T11:00:00-05:00"
     },
     {
       "time": "2026-12-14T10:00:00-05:00",
       "ticker": "GILD",
       "direction": "Upside",
-      "timeframe": "Hourly"
+      "timeframe": "Hourly",
+      "target": 160.52,
+      "by": "2026-12-14T11:00:00-05:00"
     },
     {
       "time": "2026-12-14T10:00:00-05:00",
       "ticker": "MRVL",
       "direction": "Downside",
-      "timeframe": "Hourly"
+      "timeframe": "Hourly",
+      "target": 158.49,
+      "by": "2026-12-14T11:00:00-05:00"
     },
     {
       "time": "2026-12-14T10:00:00-05:00",
       "ticker": "TWLO",
       "direction": "Downside",
-      "timeframe": "Hourly"
+      "timeframe": "Hourly",
+      "target": 174.97,
+      "by": "2026-12-14T11:00:00-05:00"
     },
     {
       "time": "2026-12-14T10:00:00-05:00",
       "ticker": "MDLZ",
       "direction": "Upside",
-      "timeframe": "Hourly"
+      "timeframe": "Hourly",
+      "target": 63.02,
+      "by": "2026-12-14T11:00:00-05:00"
     },
     {
       "time": "2026-12-14T10:00:00-05:00",
       "ticker": "PEP",
       "direction": "Downside",
-      "timeframe": "Hourly"
+      "timeframe": "Hourly",
+      "target": 137.11,
+      "by": "2026-12-14T11:00:00-05:00"
     },
     {
       "time": "2026-12-14T10:00:00-05:00",
       "ticker": "BBY",
       "direction": "Upside",
-      "timeframe": "Hourly"
+      "timeframe": "Hourly",
+      "target": 95.12,
+      "by": "2026-12-14T11:00:00-05:00"
     },
     {
       "time": "2026-12-14T10:00:00-05:00",
       "ticker": "JBL",
       "direction": "Downside",
-      "timeframe": "Hourly"
+      "timeframe": "Hourly",
+      "target": 239.8,
+      "by": "2026-12-14T11:00:00-05:00"
     },
     {
       "time": "2026-12-14T10:00:00-05:00",
       "ticker": "MRK",
       "direction": "Upside",
-      "timeframe": "Hourly"
+      "timeframe": "Hourly",
+      "target": 137.68,
+      "by": "2026-12-14T11:00:00-05:00"
     },
     {
       "time": "2026-12-14T10:00:00-05:00",
       "ticker": "ALB",
       "direction": "Downside",
-      "timeframe": "Hourly"
+      "timeframe": "Hourly",
+      "target": 81.09,
+      "by": "2026-12-14T11:00:00-05:00"
     },
     {
       "time": "2026-12-14T10:00:00-05:00",
       "ticker": "AFL",
       "direction": "Upside",
-      "timeframe": "Hourly"
+      "timeframe": "Hourly",
+      "target": 111.42,
+      "by": "2026-12-14T11:00:00-05:00"
     },
     {
       "time": "2026-12-14T10:00:00-05:00",
       "ticker": "CIEN",
       "direction": "Downside",
-      "timeframe": "Hourly"
+      "timeframe": "Hourly",
+      "target": 255.56,
+      "by": "2026-12-14T11:00:00-05:00"
     },
     {
       "time": "2026-12-14T10:00:00-05:00",
       "ticker": "AXP",
       "direction": "Downside",
-      "timeframe": "Hourly"
+      "timeframe": "Hourly",
+      "target": 306.43,
+      "by": "2026-12-14T11:00:00-05:00"
     },
     {
       "time": "2026-12-11T16:00:00-05:00",
       "ticker": "PFG",
       "direction": "Upside",
-      "timeframe": "Weekly"
+      "timeframe": "Weekly",
+      "target": 93.74,
+      "by": "2026-12-18T16:00:00-05:00"
     },
     {
       "time": "2026-12-11T16:00:00-05:00",
       "ticker": "PFG",
       "direction": "Upside",
-      "timeframe": "Daily"
+      "timeframe": "Daily",
+      "target": 92.73,
+      "by": "2026-12-14T16:00:00-05:00"
     },
     {
       "time": "2026-12-11T16:00:00-05:00",
       "ticker": "HAL",
       "direction": "Upside",
-      "timeframe": "Daily"
+      "timeframe": "Daily",
+      "target": 28.35,
+      "by": "2026-12-14T16:00:00-05:00"
     },
     {
       "time": "2026-12-11T16:00:00-05:00",
       "ticker": "NI",
       "direction": "Upside",
-      "timeframe": "Daily"
+      "timeframe": "Daily",
+      "target": 42.75,
+      "by": "2026-12-14T16:00:00-05:00"
     },
     {
       "time": "2026-12-11T16:00:00-05:00",
       "ticker": "PRU",
       "direction": "Upside",
-      "timeframe": "Daily"
+      "timeframe": "Daily",
+      "target": 106.66,
+      "by": "2026-12-14T16:00:00-05:00"
     },
     {
       "time": "2026-12-11T16:00:00-05:00",
       "ticker": "MET",
       "direction": "Upside",
-      "timeframe": "Daily"
+      "timeframe": "Daily",
+      "target": 89.25,
+      "by": "2026-12-14T16:00:00-05:00"
     },
     {
       "time": "2026-12-11T16:00:00-05:00",
       "ticker": "AEE",
       "direction": "Upside",
-      "timeframe": "Daily"
+      "timeframe": "Daily",
+      "target": 106.26,
+      "by": "2026-12-14T16:00:00-05:00"
     },
     {
       "time": "2026-12-11T16:00:00-05:00",
       "ticker": "MET",
       "direction": "Upside",
-      "timeframe": "Weekly"
+      "timeframe": "Weekly",
+      "target": 89.08,
+      "by": "2026-12-18T16:00:00-05:00"
     },
     {
       "time": "2026-12-11T16:00:00-05:00",
       "ticker": "EVRG",
       "direction": "Upside",
-      "timeframe": "Daily"
+      "timeframe": "Daily",
+      "target": 82.14,
+      "by": "2026-12-14T16:00:00-05:00"
     },
     {
       "time": "2026-12-11T16:00:00-05:00",
       "ticker": "ALL",
       "direction": "Upside",
-      "timeframe": "Daily"
+      "timeframe": "Daily",
+      "target": 253.52,
+      "by": "2026-12-14T16:00:00-05:00"
     },
     {
       "time": "2026-12-11T13:00:00-05:00",
       "ticker": "NFLX",
       "direction": "Downside",
-      "timeframe": "Hourly"
+      "timeframe": "Hourly",
+      "target": 61.78,
+      "by": "2026-12-11T14:00:00-05:00"
     },
     {
       "time": "2026-12-11T11:00:00-05:00",
       "ticker": "DG",
       "direction": "Downside",
-      "timeframe": "Hourly"
+      "timeframe": "Hourly",
+      "target": 139.45,
+      "by": "2026-12-11T12:00:00-05:00"
     },
     {
       "time": "2026-12-11T10:00:00-05:00",
       "ticker": "FANG",
       "direction": "Upside",
-      "timeframe": "Hourly"
+      "timeframe": "Hourly",
+      "target": 173.65,
+      "by": "2026-12-11T11:00:00-05:00"
     },
     {
       "time": "2026-12-11T10:00:00-05:00",
       "ticker": "OKE",
       "direction": "Upside",
-      "timeframe": "Hourly"
+      "timeframe": "Hourly",
+      "target": 89.03,
+      "by": "2026-12-11T11:00:00-05:00"
     },
     {
       "time": "2026-12-11T10:00:00-05:00",
       "ticker": "COP",
       "direction": "Upside",
-      "timeframe": "Hourly"
+      "timeframe": "Hourly",
+      "target": 129.51,
+      "by": "2026-12-11T11:00:00-05:00"
     },
     {
       "time": "2026-12-11T10:00:00-05:00",
       "ticker": "DG",
       "direction": "Downside",
-      "timeframe": "Hourly"
+      "timeframe": "Hourly",
+      "target": 137.8,
+      "by": "2026-12-11T11:00:00-05:00"
     },
     {
       "time": "2026-12-10T16:00:00-05:00",
       "ticker": "PRU",
       "direction": "Upside",
-      "timeframe": "Daily"
+      "timeframe": "Daily",
+      "target": 111.09,
+      "by": "2026-12-11T16:00:00-05:00"
     },
     {
       "time": "2026-12-10T16:00:00-05:00",
       "ticker": "PFG",
       "direction": "Upside",
-      "timeframe": "Daily"
+      "timeframe": "Daily",
+      "target": 99.99,
+      "by": "2026-12-11T16:00:00-05:00"
     },
     {
       "time": "2026-12-10T16:00:00-05:00",
       "ticker": "MET",
       "direction": "Upside",
-      "timeframe": "Daily"
+      "timeframe": "Daily",
+      "target": 92.82,
+      "by": "2026-12-11T16:00:00-05:00"
     },
     {
       "time": "2026-12-10T16:00:00-05:00",
       "ticker": "SWK",
       "direction": "Upside",
-      "timeframe": "Daily"
+      "timeframe": "Daily",
+      "target": 101.58,
+      "by": "2026-12-11T16:00:00-05:00"
     },
     {
       "time": "2026-12-10T16:00:00-05:00",
       "ticker": "BDX",
       "direction": "Upside",
-      "timeframe": "Daily"
+      "timeframe": "Daily",
+      "target": 205.1,
+      "by": "2026-12-11T16:00:00-05:00"
     }
   ]
 }
