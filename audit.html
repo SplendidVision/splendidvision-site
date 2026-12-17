@@ -189,6 +189,35 @@ table.cal td.latest.sel { box-shadow: 0 0 0 1px var(--accent), inset 0 0 0 2px v
 .day-note { margin-top: 12px; color: var(--muted); font-size: 0.9rem; }
 .day-sub2 { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); }
 
+/* Account paths */
+.paths-panel { display: flex; flex-direction: column; }
+.paths-legend { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px 18px; order: 2; }
+.paths-legend li { min-width: 0; }
+.pl-name { display: flex; align-items: center; gap: 8px; font-size: 0.92rem; line-height: 1.3; }
+.pkey { flex: none; width: 18px; height: 0; border-top: 3px solid; border-radius: 2px; }
+.pl-fig { margin-top: 2px; padding-left: 26px; color: var(--muted); font-size: 0.82rem; line-height: 1.4; font-variant-numeric: tabular-nums; }
+.pl-fig b { color: var(--ink); font-weight: 600; }
+.paths-panel > h3, .paths-panel > .sub { order: 0; }
+.paths-plot { position: relative; order: 3; margin-top: 14px; border-radius: 8px; touch-action: pan-y; -webkit-tap-highlight-color: transparent; }
+.paths-plot:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.paths-plot svg { display: block; overflow: visible; }
+.paths-plot text { font-family: var(--font-body); font-variant-numeric: tabular-nums; }
+.paths-tip { position: absolute; z-index: 2; min-width: 190px; max-width: 260px; padding: 8px 10px; border: 1px solid #2a3652; border-radius: 8px; background: #0f1627; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45); font-size: 0.82rem; line-height: 1.45; pointer-events: none; }
+.pt-h { margin-bottom: 4px; color: var(--muted); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; }
+.pt-row { display: flex; align-items: center; gap: 8px; padding: 1px 0; }
+.pt-key { flex: none; width: 12px; height: 0; border-top: 3px solid; border-radius: 2px; }
+.pt-v { flex: none; color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pt-n { min-width: 0; color: var(--muted); overflow-wrap: anywhere; }
+.paths-panel > .foot-line { order: 4; }
+.paths-panel > details.tbl { order: 5; }
+@media (max-width: 900px) { .paths-legend { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) {
+  .paths-legend { grid-template-columns: minmax(0, 1fr); order: 4; margin-top: 14px; }
+  .paths-plot { order: 3; margin-top: 10px; }
+  .paths-panel > .foot-line { order: 5; }
+  .paths-panel > details.tbl { order: 6; }
+}
+
 /* Method */
 .method-archive { margin: -6px 0 18px; color: var(--muted); font-size: 0.95rem; }
 .method-archive a { color: var(--accent); text-underline-offset: 3px; }
@@ -365,6 +394,20 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
             <div class="rate-list day-types" id="day-types"></div>
           </div>
           <p class="day-note" id="day-note" hidden></p>
+        </div>
+        <div class="panel paths-panel" id="paths-panel" aria-labelledby="paths-h" hidden>
+          <h3 class="big" id="paths-h">Account paths</h3>
+          <p class="sub" id="paths-sub"></p>
+          <ul class="paths-legend" id="paths-legend"></ul>
+          <div class="paths-plot" id="paths-plot" tabindex="0" role="group" aria-label="Chart of the account value on each scored day for each path. Use the left and right arrow keys to move between days. The same numbers are in the table below.">
+            <span class="sr-only" id="paths-live" aria-live="polite"></span>
+          </div>
+          <div class="foot-line"><span>Hypothetical results on the same scored calls, before costs</span><span id="paths-days"></span></div>
+          <details class="tbl"><summary data-track="audit_paths_table">View the paths as a table</summary>
+            <div class="tbl-scroll" tabindex="0" role="region" aria-label="Account value at the end of every scored day for each path, newest first">
+              <table><thead><tr id="paths-thead"></tr></thead><tbody id="paths-table"></tbody></table>
+            </div>
+          </details>
         </div>
         <div class="main-grid">
           <div class="panel">
@@ -767,12 +810,178 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     v.by_direction.forEach(function (g) { b.appendChild(rateRow(g, '#8a93a6')); });
   }
 
+  /* ---------- Account paths: the same scored calls run four ways, drawn after the Day detail ---------- */
+  var PATH_COLORS = { audit: '#e9edf7', cap_small: '#d28e05', top_scan: '#e24d8b', open_slots: '#9887ef' };
+  var PATH_SHAPES = { audit: 'circle', cap_small: 'square', top_scan: 'diamond', open_slots: 'triangle' };
+  var NUMBER_WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'];
+  var SVGNS = 'http://www.w3.org/2000/svg';
+  var pathsView = null;
+  function svgEl(tag, attrs) { var n = document.createElementNS(SVGNS, tag); for (var k in attrs) n.setAttribute(k, attrs[k]); return n; }
+  function pathMark(kind, cx, cy, r, color) {
+    var n;
+    if (kind === 'square') n = svgEl('rect', { x: cx - r * 0.85, y: cy - r * 0.85, width: r * 1.7, height: r * 1.7 });
+    else if (kind === 'diamond') n = svgEl('polygon', { points: [cx, cy - r * 1.25, cx + r * 1.25, cy, cx, cy + r * 1.25, cx - r * 1.25, cy].join(' ') });
+    else if (kind === 'triangle') n = svgEl('polygon', { points: [cx, cy - r * 1.2, cx + r * 1.15, cy + r * 0.9, cx - r * 1.15, cy + r * 0.9].join(' ') });
+    else n = svgEl('circle', { cx: cx, cy: cy, r: r });
+    n.setAttribute('fill', color); n.setAttribute('stroke-width', '4'); n.setAttribute('paint-order', 'stroke'); n.style.stroke = 'var(--panel)';
+    return n;
+  }
+  /* An audit.json from before the paths existed has no paths block, and the panel stays hidden. A series that does not have one value per day is left out. */
+  function pathData() {
+    var P = doc && doc.paths;
+    if (!P || !P.days || !P.series || !P.days.length || typeof P.start !== 'number') return null;
+    var n = P.days.length, S = [];
+    P.series.forEach(function (s) {
+      if (!s || !s.values || s.values.length !== n) return;
+      for (var i = 0; i < n; i++) if (typeof s.values[i] !== 'number' || !isFinite(s.values[i])) return;
+      var last = s.values[n - 1];
+      S.push({
+        id: s.id, name: String(s.name || ''), color: PATH_COLORS[s.id] || '#8a93a6', shape: PATH_SHAPES[s.id] || 'circle', pts: [P.start].concat(s.values),
+        ret: typeof s.return_pct === 'number' ? s.return_pct : 100 * (last / P.start - 1), calls: typeof s.settled === 'number' ? s.settled : s.calls
+      });
+    });
+    return S.length ? { start: P.start, days: P.days, series: S } : null;
+  }
+  function niceStep(span, want) {
+    var raw = Math.max(span, 1) / want, mag = Math.pow(10, Math.floor(Math.log(raw) / Math.LN10)), f = raw / mag;
+    return Math.max(1, (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * mag);
+  }
+  function usd2(v) { return (v < 0 ? MINUS : '') + '$' + Math.abs(v).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function usdK(v) { return (v < 0 ? MINUS : '') + usd0(Math.abs(v)); }
+  function dayLabel(iso) { return WEEKDAYS[weekdayOf(iso)] + ' ' + dayText(iso); }
+
+  function renderPaths() {
+    var panel = $('paths-panel'), data = pathData();
+    pathsView = null;
+    if (!data) { panel.hidden = true; return; }
+    panel.hidden = false;
+    var S = data.series, n = data.days.length, wrap = $('paths-plot');
+    $('paths-sub').textContent = 'Account value after each scored day, starting at ' + usd0(data.start) + ' · ' + (NUMBER_WORDS[S.length] || String(S.length)) + (S.length === 1 ? ' path' : ' paths') + ' on the same scored calls';
+    $('paths-days').textContent = plural(n, 'scored day', 'scored days');
+
+    var lg = $('paths-legend'); clear(lg);
+    S.forEach(function (s) {
+      var li = el('li'), nm = el('div', 'pl-name'), key = el('span', 'pkey'); key.style.borderTopColor = s.color;
+      nm.appendChild(key); nm.appendChild(el('span', '', s.name)); li.appendChild(nm);
+      var fg = el('div', 'pl-fig'), last = s.pts[n];
+      fg.appendChild(el('b', '', usd2(last))); fg.appendChild(document.createTextNode(' · '));
+      fg.appendChild(el('span', tone(s.ret), retText(s.ret)));
+      if (typeof s.calls === 'number') fg.appendChild(document.createTextNode(' · ' + plural(s.calls, 'call', 'calls')));
+      li.appendChild(fg); lg.appendChild(li);
+    });
+
+    var th = $('paths-thead'), tb = $('paths-table'); clear(th); clear(tb);
+    th.appendChild(el('th', '', 'Day')); th.firstChild.setAttribute('scope', 'col');
+    S.forEach(function (s) { var h = el('th', '', s.name); h.setAttribute('scope', 'col'); th.appendChild(h); });
+    for (var r = n; r >= 0; r--) {
+      var tr = el('tr'); tr.appendChild(el('th', '', r === 0 ? 'Start' : dayLabel(data.days[r - 1]))); tr.firstChild.setAttribute('scope', 'row');
+      S.forEach(function (s) { tr.appendChild(el('td', '', usd2(s.pts[r]))); });
+      tb.appendChild(tr);
+    }
+
+    var old = wrap.querySelector('svg'); if (old) wrap.removeChild(old);
+    var oldTip = wrap.querySelector('.paths-tip'); if (oldTip) wrap.removeChild(oldTip);
+    var W = wrap.clientWidth;
+    if (W < 200) return;
+    var narrow = W < 520, H = narrow ? 250 : 300, T = 12, B = 26;
+    var lo = data.start, hi = data.start;
+    S.forEach(function (s) { s.pts.forEach(function (v) { if (v < lo) lo = v; if (v > hi) hi = v; }); });
+    var pad = (hi - lo) * 0.08, step = niceStep(hi - lo + 2 * pad, narrow ? 5 : 6);
+    var y0 = Math.floor((lo - pad) / step) * step, y1 = Math.ceil((hi + pad) / step) * step;
+    if (y1 <= y0) { y0 -= step; y1 += step; }
+    var widest = 0;
+    for (var q = y0; q <= y1 + step / 2; q += step) widest = Math.max(widest, usdK(q).length);
+    S.forEach(function (s) { widest = Math.max(widest, usdK(s.pts[n]).length); });
+    var L = Math.max(narrow ? 50 : 56, Math.ceil(10 + 6.2 * widest)), R = Math.max(narrow ? 58 : 66, Math.ceil(20 + 6.9 * widest)), pw = W - L - R, ph = H - T - B;
+    if (pw < 60) return;
+    function X(i) { return L + pw * i / n; }
+    function Y(v) { return T + ph * (1 - (v - y0) / (y1 - y0)); }
+
+    var svg = svgEl('svg', { width: W, height: H, viewBox: '0 0 ' + W + ' ' + H, 'aria-hidden': 'true' });
+    for (var t = y0; t <= y1 + step / 2; t += step) {
+      var gy = Y(t), base = Math.abs(t - data.start) < step / 2;
+      svg.appendChild(svgEl('line', { x1: L, x2: L + pw, y1: gy, y2: gy, stroke: base ? '#33405e' : '#172036', 'stroke-width': 1 }));
+      var yl = svgEl('text', { x: L - 8, y: gy + 4, 'text-anchor': 'end', fill: '#9aa5bd', 'font-size': 11.5 }); yl.textContent = usdK(t); svg.appendChild(yl);
+    }
+    svg.appendChild(svgEl('line', { x1: L, x2: L + pw, y1: T + ph, y2: T + ph, stroke: '#1c2539', 'stroke-width': 1 }));
+    var dx = pw / n, every = Math.max(1, Math.ceil(56 / dx)), lastTick = n;
+    for (var i = n; i >= 1; i -= every) { lastTick = i; var xt = svgEl('text', { x: X(i), y: H - 7, 'text-anchor': 'middle', fill: '#9aa5bd', 'font-size': 11.5 }); xt.textContent = dayText(data.days[i - 1]); svg.appendChild(xt); }
+    if (lastTick * dx >= 56) { var st = svgEl('text', { x: X(0), y: H - 7, 'text-anchor': 'middle', fill: '#9aa5bd', 'font-size': 11.5 }); st.textContent = 'Start'; svg.appendChild(st); }
+
+    /* Draw the alternatives first and the audit last, so the audit line is never hidden */
+    var order = S.map(function (s, k) { return k; }).sort(function (a, b) { return (S[a].id === 'audit') - (S[b].id === 'audit') || a - b; });
+    order.forEach(function (k) {
+      var s = S[k], d = s.pts.map(function (v, i) { return (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(v).toFixed(1); }).join('');
+      svg.appendChild(svgEl('path', { d: d, fill: 'none', stroke: s.color, 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }));
+    });
+    /* End labels: the value at the line's end, spread apart where lines finish close together, with a short leader to the line */
+    var ends = S.map(function (s, k) { return { k: k, y: Y(s.pts[n]), ly: Y(s.pts[n]) }; }).sort(function (a, b) { return a.y - b.y; });
+    for (var pass = 0; pass < 12; pass++) {
+      for (var j = 1; j < ends.length; j++) { if (ends[j].ly - ends[j - 1].ly < 15) { var mid = (ends[j].ly + ends[j - 1].ly) / 2; ends[j - 1].ly = mid - 7.5; ends[j].ly = mid + 7.5; } }
+      ends.forEach(function (e) { e.ly = Math.max(T + 6, Math.min(T + ph - 2, e.ly)); });
+    }
+    ends.forEach(function (e) {
+      var s = S[e.k], x = X(n);
+      svg.appendChild(svgEl('polyline', { points: (x + 7) + ',' + e.y + ' ' + (x + 13) + ',' + e.ly, fill: 'none', stroke: '#4a5673', 'stroke-width': 1 }));
+      var lab = svgEl('text', { x: x + 16, y: e.ly + 4, fill: '#e9edf7', 'font-size': 12, 'font-weight': 600 }); lab.textContent = usdK(s.pts[n]); svg.appendChild(lab);
+    });
+    order.forEach(function (k) { var s = S[k]; svg.appendChild(pathMark(s.shape, X(n), Y(s.pts[n]), 4.5, s.color)); });
+    var cross = svgEl('line', { x1: 0, x2: 0, y1: T, y2: T + ph, stroke: '#6b7794', 'stroke-width': 1 }); cross.style.display = 'none'; svg.appendChild(cross);
+    var dots = S.map(function (s) { var c = pathMark('circle', 0, 0, 4.5, s.color); c.style.display = 'none'; svg.appendChild(c); return c; });
+    wrap.insertBefore(svg, wrap.firstChild);
+    var tip = el('div', 'paths-tip'); tip.hidden = true; wrap.appendChild(tip);
+    pathsView = { n: n, W: W, T: T, L: L, pw: pw, X: X, Y: Y, S: S, days: data.days, cross: cross, dots: dots, tip: tip, cur: n };
+  }
+
+  function showPathsAt(i, fromKey) {
+    var v = pathsView; if (!v) return;
+    i = Math.max(0, Math.min(v.n, i)); v.cur = i;
+    var x = v.X(i);
+    v.cross.setAttribute('x1', x); v.cross.setAttribute('x2', x); v.cross.style.display = '';
+    v.S.forEach(function (s, k) {
+      var d = v.dots[k]; d.style.display = '';
+      if (d.tagName === 'circle') { d.setAttribute('cx', x); d.setAttribute('cy', v.Y(s.pts[i])); }
+    });
+    var tip = v.tip; clear(tip);
+    tip.appendChild(el('div', 'pt-h', i === 0 ? 'Start' : dayLabel(v.days[i - 1])));
+    v.S.map(function (s, k) { return { s: s, k: k, val: s.pts[i] }; }).sort(function (a, b) { return b.val - a.val || a.k - b.k; }).forEach(function (r) {
+      var row = el('div', 'pt-row'), key = el('span', 'pt-key'); key.style.borderTopColor = r.s.color;
+      row.appendChild(key); row.appendChild(el('span', 'pt-v', usd2(r.val))); row.appendChild(el('span', 'pt-n', r.s.name)); tip.appendChild(row);
+    });
+    tip.hidden = false;
+    var tw = tip.offsetWidth, left = x + 14;
+    if (left + tw > v.W) left = x - 14 - tw;
+    tip.style.left = Math.max(0, left) + 'px'; tip.style.top = v.T + 'px';
+    if (fromKey) {
+      $('paths-live').textContent = (i === 0 ? 'Start' : dayLabel(v.days[i - 1])) + ': ' + v.S.map(function (s) { return s.name + ' ' + usd2(s.pts[i]); }).join(', ');
+    }
+  }
+  function hidePaths() {
+    var v = pathsView; if (!v) return;
+    v.cross.style.display = 'none'; v.dots.forEach(function (d) { d.style.display = 'none'; }); v.tip.hidden = true;
+  }
+  (function () {
+    var wrap = $('paths-plot');
+    function indexAt(e) { var v = pathsView, r = wrap.getBoundingClientRect(); return Math.round((e.clientX - r.left - v.L) / (v.pw / v.n)); }
+    wrap.addEventListener('pointermove', function (e) { if (pathsView) showPathsAt(indexAt(e)); });
+    wrap.addEventListener('pointerdown', function (e) { if (pathsView) showPathsAt(indexAt(e)); });
+    wrap.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse' && document.activeElement !== wrap) hidePaths(); });
+    wrap.addEventListener('focus', function () { if (pathsView) showPathsAt(pathsView.cur, true); });
+    wrap.addEventListener('blur', hidePaths);
+    wrap.addEventListener('keydown', function (e) {
+      var v = pathsView; if (!v) return;
+      var to = e.key === 'ArrowLeft' ? v.cur - 1 : e.key === 'ArrowRight' ? v.cur + 1 : e.key === 'Home' ? 0 : e.key === 'End' ? v.n : null;
+      if (to === null) return;
+      e.preventDefault(); showPathsAt(to, true);
+    });
+  })();
+
   function render() {
     var v = doc.views.all;
     renderMeta();
     if (!v.settled) { $('board').hidden = true; $('error').textContent = 'No scored calls yet. The first results appear after the next close.'; $('error').hidden = false; return; }
     $('error').hidden = true; $('board').hidden = false;
-    renderKpis(v); renderCalls(v); renderRates(v); renderDetail(v); renderCal(v); renderDays(v); /* calendar first: the chart is sized to the height of the panel beside it */
+    renderKpis(v); renderCalls(v); renderRates(v); renderDetail(v); renderCal(v); renderDays(v); /* calendar first: the chart is sized to the height of the panel beside it */ renderPaths();
   }
 
   var resizeTimer = null, lastW = window.innerWidth;
@@ -780,7 +989,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     if (window.innerWidth === lastW) return;
     lastW = window.innerWidth;
     clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(function () { if (doc && !$('board').hidden) renderDays(doc.views.all); }, 150);
+    resizeTimer = setTimeout(function () { if (doc && !$('board').hidden) { renderDays(doc.views.all); renderPaths(); } }, 150);
   });
 
   function stepMonth(by) { return function () { if (!doc) return; calMonth += by; renderCal(doc.views.all); }; }
