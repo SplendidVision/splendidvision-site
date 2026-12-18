@@ -1,7 +1,47 @@
 {
-  "updated": "2026-12-18T11:00:00-05:00",
+  "updated": "2026-12-18T12:00:00-05:00",
   "sample": false,
   "signals": [
+    {
+      "time": "2026-12-18T12:00:00-05:00",
+      "ticker": "UHS",
+      "direction": "Downside",
+      "timeframe": "Hourly",
+      "target": 189.05,
+      "by": "2026-12-18T13:00:00-05:00"
+    },
+    {
+      "time": "2026-12-18T12:00:00-05:00",
+      "ticker": "RTX",
+      "direction": "Downside",
+      "timeframe": "Hourly",
+      "target": 201.99,
+      "by": "2026-12-18T13:00:00-05:00"
+    },
+    {
+      "time": "2026-12-18T12:00:00-05:00",
+      "ticker": "AAPL",
+      "direction": "Downside",
+      "timeframe": "Hourly",
+      "target": 337.6,
+      "by": "2026-12-18T13:00:00-05:00"
+    },
+    {
+      "time": "2026-12-18T12:00:00-05:00",
+      "ticker": "RMD",
+      "direction": "Downside",
+      "timeframe": "Hourly",
+      "target": 244.23,
+      "by": "2026-12-18T13:00:00-05:00"
+    },
+    {
+      "time": "2026-12-18T12:00:00-05:00",
+      "ticker": "AIZ",
+      "direction": "Downside",
+      "timeframe": "Hourly",
+      "target": 302.96,
+      "by": "2026-12-18T13:00:00-05:00"
+    },
     {
       "time": "2026-12-18T11:00:00-05:00",
       "ticker": "CRWD",
@@ -1009,14 +1049,6 @@
       "timeframe": "Hourly",
       "target": 61.78,
       "by": "2026-12-11T14:00:00-05:00"
-    },
-    {
-      "time": "2026-12-11T11:00:00-05:00",
-      "ticker": "DG",
-      "direction": "Downside",
-      "timeframe": "Hourly",
-      "target": 139.45,
-      "by": "2026-12-11T12:00:00-05:00"
     }
   ]
 }
