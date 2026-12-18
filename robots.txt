@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
 
+User-agent: Twitterbot
+Disallow: /$
+
 Sitemap: https://splendidvision.com/sitemap.xml
