@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18T13:00:00-05:00",
+  "updated": "2026-12-18T14:00:00-05:00",
   "sample": false,
   "signals": [
     {
@@ -1041,14 +1041,6 @@
       "timeframe": "Daily",
       "target": 253.52,
       "by": "2026-12-14T16:00:00-05:00"
-    },
-    {
-      "time": "2026-12-11T13:00:00-05:00",
-      "ticker": "NFLX",
-      "direction": "Downside",
-      "timeframe": "Hourly",
-      "target": 61.78,
-      "by": "2026-12-11T14:00:00-05:00"
     }
   ]
 }
