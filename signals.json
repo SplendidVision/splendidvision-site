@@ -1,7 +1,15 @@
 {
-  "updated": "2026-12-18T15:00:00-05:00",
+  "updated": "2026-12-18T16:00:00-05:00",
   "sample": false,
   "signals": [
+    {
+      "time": "2026-12-18T16:00:00-05:00",
+      "ticker": "LEN",
+      "direction": "Upside",
+      "timeframe": "Weekly",
+      "target": 64.87,
+      "by": "2026-12-25T16:00:00-05:00"
+    },
     {
       "time": "2026-12-18T12:00:00-05:00",
       "ticker": "UHS",
