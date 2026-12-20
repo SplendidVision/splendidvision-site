@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18T16:00:00-05:00",
+  "updated": "2026-12-20T18:00:00-05:00",
   "sample": false,
   "signals": [
     {
@@ -969,86 +969,6 @@
       "timeframe": "Hourly",
       "target": 306.43,
       "by": "2026-12-14T11:00:00-05:00"
-    },
-    {
-      "time": "2026-12-11T16:00:00-05:00",
-      "ticker": "PFG",
-      "direction": "Upside",
-      "timeframe": "Weekly",
-      "target": 93.74,
-      "by": "2026-12-18T16:00:00-05:00"
-    },
-    {
-      "time": "2026-12-11T16:00:00-05:00",
-      "ticker": "PFG",
-      "direction": "Upside",
-      "timeframe": "Daily",
-      "target": 92.73,
-      "by": "2026-12-14T16:00:00-05:00"
-    },
-    {
-      "time": "2026-12-11T16:00:00-05:00",
-      "ticker": "HAL",
-      "direction": "Upside",
-      "timeframe": "Daily",
-      "target": 28.35,
-      "by": "2026-12-14T16:00:00-05:00"
-    },
-    {
-      "time": "2026-12-11T16:00:00-05:00",
-      "ticker": "NI",
-      "direction": "Upside",
-      "timeframe": "Daily",
-      "target": 42.75,
-      "by": "2026-12-14T16:00:00-05:00"
-    },
-    {
-      "time": "2026-12-11T16:00:00-05:00",
-      "ticker": "PRU",
-      "direction": "Upside",
-      "timeframe": "Daily",
-      "target": 106.66,
-      "by": "2026-12-14T16:00:00-05:00"
-    },
-    {
-      "time": "2026-12-11T16:00:00-05:00",
-      "ticker": "MET",
-      "direction": "Upside",
-      "timeframe": "Daily",
-      "target": 89.25,
-      "by": "2026-12-14T16:00:00-05:00"
-    },
-    {
-      "time": "2026-12-11T16:00:00-05:00",
-      "ticker": "AEE",
-      "direction": "Upside",
-      "timeframe": "Daily",
-      "target": 106.26,
-      "by": "2026-12-14T16:00:00-05:00"
-    },
-    {
-      "time": "2026-12-11T16:00:00-05:00",
-      "ticker": "MET",
-      "direction": "Upside",
-      "timeframe": "Weekly",
-      "target": 89.08,
-      "by": "2026-12-18T16:00:00-05:00"
-    },
-    {
-      "time": "2026-12-11T16:00:00-05:00",
-      "ticker": "EVRG",
-      "direction": "Upside",
-      "timeframe": "Daily",
-      "target": 82.14,
-      "by": "2026-12-14T16:00:00-05:00"
-    },
-    {
-      "time": "2026-12-11T16:00:00-05:00",
-      "ticker": "ALL",
-      "direction": "Upside",
-      "timeframe": "Daily",
-      "target": 253.52,
-      "by": "2026-12-14T16:00:00-05:00"
     }
   ]
 }
