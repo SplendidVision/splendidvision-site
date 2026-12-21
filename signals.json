@@ -1,7 +1,15 @@
 {
-  "updated": "2026-12-21T13:00:00-05:00",
+  "updated": "2026-12-21T14:00:00-05:00",
   "sample": false,
   "signals": [
+    {
+      "time": "2026-12-21T14:00:00-05:00",
+      "ticker": "FSLR",
+      "direction": "Downside",
+      "timeframe": "Hourly",
+      "target": 154.35,
+      "by": "2026-12-21T15:00:00-05:00"
+    },
     {
       "time": "2026-12-21T13:00:00-05:00",
       "ticker": "PLTR",
