@@ -1,7 +1,15 @@
 {
-  "updated": "2026-12-21T12:00:00-05:00",
+  "updated": "2026-12-21T13:00:00-05:00",
   "sample": false,
   "signals": [
+    {
+      "time": "2026-12-21T13:00:00-05:00",
+      "ticker": "PLTR",
+      "direction": "Downside",
+      "timeframe": "Hourly",
+      "target": 208.71,
+      "by": "2026-12-21T14:00:00-05:00"
+    },
     {
       "time": "2026-12-21T11:00:00-05:00",
       "ticker": "XYZ",
@@ -777,22 +785,6 @@
       "timeframe": "Daily",
       "target": 63.23,
       "by": "2026-12-15T16:00:00-05:00"
-    },
-    {
-      "time": "2026-12-14T12:00:00-05:00",
-      "ticker": "NUE",
-      "direction": "Upside",
-      "timeframe": "Hourly",
-      "target": 243.76,
-      "by": "2026-12-14T13:00:00-05:00"
-    },
-    {
-      "time": "2026-12-14T12:00:00-05:00",
-      "ticker": "JPM",
-      "direction": "Upside",
-      "timeframe": "Hourly",
-      "target": 296.24,
-      "by": "2026-12-14T13:00:00-05:00"
     }
   ]
 }
