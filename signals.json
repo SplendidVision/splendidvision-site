@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21T11:00:00-05:00",
+  "updated": "2026-12-21T12:00:00-05:00",
   "sample": false,
   "signals": [
     {
@@ -793,46 +793,6 @@
       "timeframe": "Hourly",
       "target": 296.24,
       "by": "2026-12-14T13:00:00-05:00"
-    },
-    {
-      "time": "2026-12-14T11:00:00-05:00",
-      "ticker": "STX",
-      "direction": "Downside",
-      "timeframe": "Hourly",
-      "target": 541.77,
-      "by": "2026-12-14T12:00:00-05:00"
-    },
-    {
-      "time": "2026-12-14T11:00:00-05:00",
-      "ticker": "APP",
-      "direction": "Upside",
-      "timeframe": "Hourly",
-      "target": 433.07,
-      "by": "2026-12-14T12:00:00-05:00"
-    },
-    {
-      "time": "2026-12-14T11:00:00-05:00",
-      "ticker": "CBOE",
-      "direction": "Upside",
-      "timeframe": "Hourly",
-      "target": 367.7,
-      "by": "2026-12-14T12:00:00-05:00"
-    },
-    {
-      "time": "2026-12-14T11:00:00-05:00",
-      "ticker": "JPM",
-      "direction": "Upside",
-      "timeframe": "Hourly",
-      "target": 299.32,
-      "by": "2026-12-14T12:00:00-05:00"
-    },
-    {
-      "time": "2026-12-14T11:00:00-05:00",
-      "ticker": "CAT",
-      "direction": "Downside",
-      "timeframe": "Hourly",
-      "target": 539.98,
-      "by": "2026-12-14T12:00:00-05:00"
     }
   ]
 }
