@@ -3,5 +3,6 @@ Allow: /
 
 User-agent: Twitterbot
 Disallow: /$
+Disallow: /plays
 
 Sitemap: https://splendidvision.com/sitemap.xml
