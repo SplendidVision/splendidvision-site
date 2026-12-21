@@ -1,7 +1,15 @@
 {
-  "updated": "2026-12-20T18:00:00-05:00",
+  "updated": "2026-12-21T10:00:00-05:00",
   "sample": false,
   "signals": [
+    {
+      "time": "2026-12-21T10:00:00-05:00",
+      "ticker": "STZ",
+      "direction": "Upside",
+      "timeframe": "Hourly",
+      "target": 134.2,
+      "by": "2026-12-21T11:00:00-05:00"
+    },
     {
       "time": "2026-12-18T16:00:00-05:00",
       "ticker": "LEN",
