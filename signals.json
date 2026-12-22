@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22T11:00:00-05:00",
+  "updated": "2026-12-22T12:00:00-05:00",
   "sample": false,
   "signals": [
     {
@@ -649,70 +649,6 @@
       "timeframe": "Hourly",
       "target": 171.06,
       "by": "2026-12-15T14:00:00-05:00"
-    },
-    {
-      "time": "2026-12-15T11:00:00-05:00",
-      "ticker": "DECK",
-      "direction": "Upside",
-      "timeframe": "Hourly",
-      "target": 74.05,
-      "by": "2026-12-15T12:00:00-05:00"
-    },
-    {
-      "time": "2026-12-15T11:00:00-05:00",
-      "ticker": "DE",
-      "direction": "Upside",
-      "timeframe": "Hourly",
-      "target": 613.19,
-      "by": "2026-12-15T12:00:00-05:00"
-    },
-    {
-      "time": "2026-12-15T11:00:00-05:00",
-      "ticker": "ORLY",
-      "direction": "Upside",
-      "timeframe": "Hourly",
-      "target": 87.24,
-      "by": "2026-12-15T12:00:00-05:00"
-    },
-    {
-      "time": "2026-12-15T11:00:00-05:00",
-      "ticker": "JKHY",
-      "direction": "Upside",
-      "timeframe": "Hourly",
-      "target": 147.06,
-      "by": "2026-12-15T12:00:00-05:00"
-    },
-    {
-      "time": "2026-12-15T11:00:00-05:00",
-      "ticker": "AZO",
-      "direction": "Upside",
-      "timeframe": "Hourly",
-      "target": 3014.18,
-      "by": "2026-12-15T12:00:00-05:00"
-    },
-    {
-      "time": "2026-12-15T11:00:00-05:00",
-      "ticker": "DASH",
-      "direction": "Upside",
-      "timeframe": "Hourly",
-      "target": 167.65,
-      "by": "2026-12-15T12:00:00-05:00"
-    },
-    {
-      "time": "2026-12-15T11:00:00-05:00",
-      "ticker": "BRK-B",
-      "direction": "Upside",
-      "timeframe": "Hourly",
-      "target": 556.34,
-      "by": "2026-12-15T12:00:00-05:00"
-    },
-    {
-      "time": "2026-12-15T11:00:00-05:00",
-      "ticker": "MLM",
-      "direction": "Upside",
-      "timeframe": "Hourly",
-      "target": 554.63,
-      "by": "2026-12-15T12:00:00-05:00"
     }
   ]
 }
