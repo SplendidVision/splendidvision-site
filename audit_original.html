@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Performance audit, original method (archived) · Splendidvision</title>
-<meta name="description" content="The Splendidvision performance audit as it stood after the Dec 11 close, under the method used until then. Archived and no longer updated.">
+<title>Performance audit, prior method · Splendidvision</title>
+<meta name="description" content="The Splendidvision performance audit counted the way it was until Dec 11, kept on its own page and updated after each trading day’s close.">
 <meta name="theme-color" content="#05070d">
 <link rel="canonical" href="https://splendidvision.com/audit_original.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Splendidvision">
 <meta property="og:url" content="https://splendidvision.com/audit_original.html">
-<meta property="og:title" content="Performance audit, original method (archived) · Splendidvision">
-<meta property="og:description" content="The audit as it stood after the Dec 11 close, before the method changed. Archived.">
+<meta property="og:title" content="Performance audit, prior method · Splendidvision">
+<meta property="og:description" content="The audit counted the way it was until Dec 11, updated after each trading day’s close.">
 <meta property="og:image" content="https://splendidvision.com/og-card.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -290,16 +290,16 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       </div>
     </nav>
     <div class="hero-copy">
-      <p class="eyebrow">Performance audit · archived</p>
+      <p class="eyebrow">Performance audit · prior method</p>
       <h1>Every call, scored in the open.</h1>
-      <p class="lede">Every call the scan posted through Dec 11 was checked afterwards against real prices.</p>
+      <p class="lede">Every call the scan has posted was checked afterwards against real prices.</p>
     </div>
   </div>
 </header>
 
 <main>
   <div class="wrap archived">
-    <div class="note" id="archived-note" role="note"><strong>Archived page.</strong> This is the audit as it stood after the close on Dec 11, 2026, under the method used until then. It is kept as it was and is no longer updated. The current audit counts calls differently and says how. <a href="audit.html" data-track="click_audit_current">See the current audit &rarr;</a></div>
+    <div class="note" id="archived-note" role="note"><strong>Prior method.</strong> This page keeps counting the audit the way it was counted until Dec 11, 2026. It is refreshed after each trading day’s close. The current audit counts calls differently and says how. <a href="audit.html" data-track="click_audit_current">See the current audit &rarr;</a></div>
   </div>
   <section class="wrap section" id="results" aria-labelledby="results-h">
     <h2 class="sr-only-h" id="results-h">Results</h2>
@@ -516,7 +516,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     var v = doc.views[view], bits = [];
     if (doc.scored_through) bits.push('Scored through ' + dayText(doc.scored_through));
     if (doc.updated) bits.push('updated ' + updatedText(doc.updated));
-    $('meta').textContent = bits.join(' · ') + (bits.length ? ' · ' : '') + 'archived, no longer updated';
+    $('meta').textContent = bits.join(' · ') + (bits.length ? ' · ' : '') + 'refreshed after each trading day’s close';
     var all = doc.views.all, cur = doc.views.current;
     if (view === 'all') {
       $('view-note').textContent = 'Every call the scan has posted since ' + dayText(doc.first_day) + ', scored the same way. The first two days (Nov 19–20) came before the minimum-distance rule added on Nov 20, so they include some very small targets that are no longer posted. Switch to “Under the Dec 11 filters” to see all days with that rule applied.';

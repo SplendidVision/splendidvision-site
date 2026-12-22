@@ -430,7 +430,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 
   <section class="wrap section" id="method" aria-labelledby="method-h" style="padding-top:0">
     <div class="section-head"><h2 id="method-h">How calls are scored</h2></div>
-    <p class="method-archive" id="prior-method">The audit as it stood after the Dec 11 close, under the method used until then, is kept as it was. <a href="audit_original.html" data-track="click_audit_original">See prior method results &rarr;</a></p>
+    <p class="method-archive" id="prior-method">The audit as it was counted until Dec 11 is kept on its own page and updated each day. <a href="audit_original.html" data-track="click_audit_original">See prior method results &rarr;</a></p>
     <ol class="method">
       <li>
         <h3>Recorded when posted</h3>
@@ -438,7 +438,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       </li>
       <li>
         <h3>What is left out</h3>
-        <p>Two kinds of calls are not counted in the totals. One is a call whose target sits closer to the price than the scan's minimum distance (a target at least $0.20 from the call price, or more than 1% away; SPX exempt), a rule the scan added on Nov 20. The other is a call the scan flags, a marker it began using on Dec 12. Both rules are applied to every day, earlier days included, so results from before they existed are re-scored in hindsight. The $10,000 account is shared out among the calls that remain, so each of them carries more of it than it would if the left-out calls were counted.</p>
+        <p>Three kinds of calls are not counted in the totals. One is a call whose target sits closer to the price than the scan's minimum distance (a target at least $0.20 from the call price, or more than 1% away; SPX exempt), a rule the scan added on Nov 20. The second is a call the scan flags, a marker it began using on Dec 12. The third is a repeat: when the scan calls the same stock in the same direction again later the same day, only the first call counts, a rule added on Dec 22. All three rules are applied to every day, earlier days included, so results from before they existed are re-scored in hindsight. The $10,000 account is shared out among the calls that remain, so each of them carries more of it than it would if the left-out calls were counted.</p>
       </li>
       <li>
         <h3>Scored against real prices</h3>
@@ -558,8 +558,8 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     if (doc.scored_through) bits.push('Scored through ' + dayText(doc.scored_through));
     if (doc.updated) bits.push('updated ' + updatedText(doc.updated));
     $('meta').textContent = bits.join(' · ') + (bits.length ? ' · ' : '') + 'refreshed after each trading day’s close';
-    var out = doc.left_out || {}, close = out.distance || 0, flagged = out.flagged || 0, waiting = doc.awaiting_flag || 0;
-    var posted = typeof doc.posted_calls === 'number' ? doc.posted_calls : v.calls + close + flagged + waiting;
+    var out = doc.left_out || {}, close = out.distance || 0, flagged = out.flagged || 0, repeats = out.repeat || 0, waiting = doc.awaiting_flag || 0;
+    var posted = typeof doc.posted_calls === 'number' ? doc.posted_calls : v.calls + close + flagged + repeats + waiting;
     var note = 'The calls the scan has posted since ' + dayText(doc.first_day) + ', scored the same way: ' + posted + ' posted, ' + v.calls + ' counted here.';
     if (waiting) note += ' ' + plural(waiting, 'call is', 'calls are') + ' waiting for a market check and not counted yet.';
     $('view-note').textContent = note;
