@@ -1,7 +1,15 @@
 {
-  "updated": "2026-12-23T10:00:00-05:00",
+  "updated": "2026-12-23T11:00:00-05:00",
   "sample": false,
   "signals": [
+    {
+      "time": "2026-12-23T11:00:00-05:00",
+      "ticker": "CASY",
+      "direction": "Downside",
+      "timeframe": "Hourly",
+      "target": 784.88,
+      "by": "2026-12-23T12:00:00-05:00"
+    },
     {
       "time": "2026-12-23T10:00:00-05:00",
       "ticker": "MOS",
@@ -649,22 +657,6 @@
       "timeframe": "Hourly",
       "target": 151.93,
       "by": "2026-12-16T12:00:00-05:00"
-    },
-    {
-      "time": "2026-12-16T10:00:00-05:00",
-      "ticker": "LHX",
-      "direction": "Upside",
-      "timeframe": "Hourly",
-      "target": 257.37,
-      "by": "2026-12-16T11:00:00-05:00"
-    },
-    {
-      "time": "2026-12-16T10:00:00-05:00",
-      "ticker": "APP",
-      "direction": "Downside",
-      "timeframe": "Hourly",
-      "target": 452.41,
-      "by": "2026-12-16T11:00:00-05:00"
     }
   ]
 }
