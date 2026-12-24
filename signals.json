@@ -1,7 +1,71 @@
 {
-  "updated": "2026-12-23T16:00:00-05:00",
+  "updated": "2026-12-24T10:00:00-05:00",
   "sample": false,
   "signals": [
+    {
+      "time": "2026-12-24T10:00:00-05:00",
+      "ticker": "SNDK",
+      "direction": "Downside",
+      "timeframe": "Hourly",
+      "target": 90.25,
+      "by": "2026-12-24T11:00:00-05:00"
+    },
+    {
+      "time": "2026-12-24T10:00:00-05:00",
+      "ticker": "GNRC",
+      "direction": "Downside",
+      "timeframe": "Hourly",
+      "target": 234.68,
+      "by": "2026-12-24T11:00:00-05:00"
+    },
+    {
+      "time": "2026-12-24T10:00:00-05:00",
+      "ticker": "TPR",
+      "direction": "Downside",
+      "timeframe": "Hourly",
+      "target": 127.04,
+      "by": "2026-12-24T11:00:00-05:00"
+    },
+    {
+      "time": "2026-12-24T10:00:00-05:00",
+      "ticker": "V",
+      "direction": "Downside",
+      "timeframe": "Hourly",
+      "target": 444.42,
+      "by": "2026-12-24T11:00:00-05:00"
+    },
+    {
+      "time": "2026-12-24T10:00:00-05:00",
+      "ticker": "MELI",
+      "direction": "Downside",
+      "timeframe": "Hourly",
+      "target": 1532.95,
+      "by": "2026-12-24T11:00:00-05:00"
+    },
+    {
+      "time": "2026-12-24T10:00:00-05:00",
+      "ticker": "MA",
+      "direction": "Downside",
+      "timeframe": "Hourly",
+      "target": 679.56,
+      "by": "2026-12-24T11:00:00-05:00"
+    },
+    {
+      "time": "2026-12-24T10:00:00-05:00",
+      "ticker": "META",
+      "direction": "Downside",
+      "timeframe": "Hourly",
+      "target": 740.73,
+      "by": "2026-12-24T11:00:00-05:00"
+    },
+    {
+      "time": "2026-12-24T10:00:00-05:00",
+      "ticker": "APP",
+      "direction": "Downside",
+      "timeframe": "Hourly",
+      "target": 504.07,
+      "by": "2026-12-24T11:00:00-05:00"
+    },
     {
       "time": "2026-12-23T11:00:00-05:00",
       "ticker": "CASY",
@@ -617,14 +681,6 @@
       "timeframe": "Hourly",
       "target": 297.28,
       "by": "2026-12-17T11:00:00-05:00"
-    },
-    {
-      "time": "2026-12-16T16:00:00-05:00",
-      "ticker": "JBL",
-      "direction": "Downside",
-      "timeframe": "Daily",
-      "target": 283.13,
-      "by": "2026-12-17T16:00:00-05:00"
     }
   ]
 }
