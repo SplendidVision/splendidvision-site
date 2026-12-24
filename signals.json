@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T12:00:00-05:00",
+  "updated": "2026-12-24T13:00:00-05:00",
   "sample": false,
   "signals": [
     {
@@ -617,14 +617,6 @@
       "timeframe": "Daily",
       "target": 306.73,
       "by": "2026-12-18T16:00:00-05:00"
-    },
-    {
-      "time": "2026-12-17T12:00:00-05:00",
-      "ticker": "CTAS",
-      "direction": "Downside",
-      "timeframe": "Hourly",
-      "target": 222.37,
-      "by": "2026-12-17T13:00:00-05:00"
     }
   ]
 }
