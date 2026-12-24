@@ -1,7 +1,71 @@
 {
-  "updated": "2026-12-24T10:00:00-05:00",
+  "updated": "2026-12-24T11:00:00-05:00",
   "sample": false,
   "signals": [
+    {
+      "time": "2026-12-24T11:00:00-05:00",
+      "ticker": "TRGP",
+      "direction": "Downside",
+      "timeframe": "Hourly",
+      "target": 316.82,
+      "by": "2026-12-24T12:00:00-05:00"
+    },
+    {
+      "time": "2026-12-24T11:00:00-05:00",
+      "ticker": "LLY",
+      "direction": "Downside",
+      "timeframe": "Hourly",
+      "target": 1347.92,
+      "by": "2026-12-24T12:00:00-05:00"
+    },
+    {
+      "time": "2026-12-24T11:00:00-05:00",
+      "ticker": "J",
+      "direction": "Downside",
+      "timeframe": "Hourly",
+      "target": 148.17,
+      "by": "2026-12-24T12:00:00-05:00"
+    },
+    {
+      "time": "2026-12-24T11:00:00-05:00",
+      "ticker": "TMUS",
+      "direction": "Downside",
+      "timeframe": "Hourly",
+      "target": 172.68,
+      "by": "2026-12-24T12:00:00-05:00"
+    },
+    {
+      "time": "2026-12-24T11:00:00-05:00",
+      "ticker": "LII",
+      "direction": "Downside",
+      "timeframe": "Hourly",
+      "target": 355.7,
+      "by": "2026-12-24T12:00:00-05:00"
+    },
+    {
+      "time": "2026-12-24T11:00:00-05:00",
+      "ticker": "IBM",
+      "direction": "Downside",
+      "timeframe": "Hourly",
+      "target": 285.16,
+      "by": "2026-12-24T12:00:00-05:00"
+    },
+    {
+      "time": "2026-12-24T11:00:00-05:00",
+      "ticker": "BIIB",
+      "direction": "Downside",
+      "timeframe": "Hourly",
+      "target": 304.42,
+      "by": "2026-12-24T12:00:00-05:00"
+    },
+    {
+      "time": "2026-12-24T11:00:00-05:00",
+      "ticker": "IDXX",
+      "direction": "Downside",
+      "timeframe": "Hourly",
+      "target": 730.85,
+      "by": "2026-12-24T12:00:00-05:00"
+    },
     {
       "time": "2026-12-24T10:00:00-05:00",
       "ticker": "SNDK",
@@ -601,86 +665,6 @@
       "timeframe": "Hourly",
       "target": 464.13,
       "by": "2026-12-17T12:00:00-05:00"
-    },
-    {
-      "time": "2026-12-17T10:00:00-05:00",
-      "ticker": "ZBRA",
-      "direction": "Downside",
-      "timeframe": "Hourly",
-      "target": 320.35,
-      "by": "2026-12-17T11:00:00-05:00"
-    },
-    {
-      "time": "2026-12-17T10:00:00-05:00",
-      "ticker": "ALB",
-      "direction": "Downside",
-      "timeframe": "Hourly",
-      "target": 81.55,
-      "by": "2026-12-17T11:00:00-05:00"
-    },
-    {
-      "time": "2026-12-17T10:00:00-05:00",
-      "ticker": "APO",
-      "direction": "Downside",
-      "timeframe": "Hourly",
-      "target": 109.75,
-      "by": "2026-12-17T11:00:00-05:00"
-    },
-    {
-      "time": "2026-12-17T10:00:00-05:00",
-      "ticker": "MSFT",
-      "direction": "Downside",
-      "timeframe": "Hourly",
-      "target": 434.65,
-      "by": "2026-12-17T11:00:00-05:00"
-    },
-    {
-      "time": "2026-12-17T10:00:00-05:00",
-      "ticker": "AMP",
-      "direction": "Downside",
-      "timeframe": "Hourly",
-      "target": 460.76,
-      "by": "2026-12-17T11:00:00-05:00"
-    },
-    {
-      "time": "2026-12-17T10:00:00-05:00",
-      "ticker": "SPX",
-      "direction": "Downside",
-      "timeframe": "Hourly",
-      "target": 7093.81,
-      "by": "2026-12-17T11:00:00-05:00"
-    },
-    {
-      "time": "2026-12-17T10:00:00-05:00",
-      "ticker": "URI",
-      "direction": "Downside",
-      "timeframe": "Hourly",
-      "target": 1058.64,
-      "by": "2026-12-17T11:00:00-05:00"
-    },
-    {
-      "time": "2026-12-17T10:00:00-05:00",
-      "ticker": "EQIX",
-      "direction": "Downside",
-      "timeframe": "Hourly",
-      "target": 1053.56,
-      "by": "2026-12-17T11:00:00-05:00"
-    },
-    {
-      "time": "2026-12-17T10:00:00-05:00",
-      "ticker": "META",
-      "direction": "Downside",
-      "timeframe": "Hourly",
-      "target": 706.59,
-      "by": "2026-12-17T11:00:00-05:00"
-    },
-    {
-      "time": "2026-12-17T10:00:00-05:00",
-      "ticker": "TRGP",
-      "direction": "Downside",
-      "timeframe": "Hourly",
-      "target": 297.28,
-      "by": "2026-12-17T11:00:00-05:00"
     }
   ]
 }
