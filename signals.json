@@ -1,7 +1,23 @@
 {
-  "updated": "2026-12-24T13:00:00-05:00",
+  "updated": "2026-12-24T14:00:00-05:00",
   "sample": false,
   "signals": [
+    {
+      "time": "2026-12-24T14:00:00-05:00",
+      "ticker": "AON",
+      "direction": "Upside",
+      "timeframe": "Hourly",
+      "target": 309.74,
+      "by": "2026-12-24T15:00:00-05:00"
+    },
+    {
+      "time": "2026-12-24T14:00:00-05:00",
+      "ticker": "UDR",
+      "direction": "Downside",
+      "timeframe": "Hourly",
+      "target": 39.73,
+      "by": "2026-12-24T15:00:00-05:00"
+    },
     {
       "time": "2026-12-24T11:00:00-05:00",
       "ticker": "TRGP",
