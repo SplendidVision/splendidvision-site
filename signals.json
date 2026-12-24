@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T11:00:00-05:00",
+  "updated": "2026-12-24T12:00:00-05:00",
   "sample": false,
   "signals": [
     {
@@ -625,46 +625,6 @@
       "timeframe": "Hourly",
       "target": 222.37,
       "by": "2026-12-17T13:00:00-05:00"
-    },
-    {
-      "time": "2026-12-17T11:00:00-05:00",
-      "ticker": "CNC",
-      "direction": "Downside",
-      "timeframe": "Hourly",
-      "target": 61.88,
-      "by": "2026-12-17T12:00:00-05:00"
-    },
-    {
-      "time": "2026-12-17T11:00:00-05:00",
-      "ticker": "APO",
-      "direction": "Downside",
-      "timeframe": "Hourly",
-      "target": 111.91,
-      "by": "2026-12-17T12:00:00-05:00"
-    },
-    {
-      "time": "2026-12-17T11:00:00-05:00",
-      "ticker": "ELV",
-      "direction": "Downside",
-      "timeframe": "Hourly",
-      "target": 366.79,
-      "by": "2026-12-17T12:00:00-05:00"
-    },
-    {
-      "time": "2026-12-17T11:00:00-05:00",
-      "ticker": "AXP",
-      "direction": "Downside",
-      "timeframe": "Hourly",
-      "target": 295.9,
-      "by": "2026-12-17T12:00:00-05:00"
-    },
-    {
-      "time": "2026-12-17T11:00:00-05:00",
-      "ticker": "AMP",
-      "direction": "Downside",
-      "timeframe": "Hourly",
-      "target": 464.13,
-      "by": "2026-12-17T12:00:00-05:00"
     }
   ]
 }
