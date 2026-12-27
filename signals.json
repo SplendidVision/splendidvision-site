@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25T16:00:00-05:00",
+  "updated": "2026-12-27T18:00:00-05:00",
   "sample": false,
   "signals": [
     {
@@ -297,14 +297,6 @@
       "timeframe": "Hourly",
       "target": 134.2,
       "by": "2026-12-21T11:00:00-05:00"
-    },
-    {
-      "time": "2026-12-18T16:00:00-05:00",
-      "ticker": "LEN",
-      "direction": "Upside",
-      "timeframe": "Weekly",
-      "target": 64.87,
-      "by": "2026-12-25T16:00:00-05:00"
     }
   ]
 }
