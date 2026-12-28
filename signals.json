@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28T13:00:00-05:00",
+  "updated": "2026-12-28T14:00:00-05:00",
   "sample": false,
   "signals": [
     {
@@ -337,14 +337,6 @@
       "timeframe": "Hourly",
       "target": 154.35,
       "by": "2026-12-21T15:00:00-05:00"
-    },
-    {
-      "time": "2026-12-21T13:00:00-05:00",
-      "ticker": "PLTR",
-      "direction": "Downside",
-      "timeframe": "Hourly",
-      "target": 208.71,
-      "by": "2026-12-21T14:00:00-05:00"
     }
   ]
 }
