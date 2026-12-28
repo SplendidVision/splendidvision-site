@@ -1,7 +1,87 @@
 {
-  "updated": "2026-12-27T18:00:00-05:00",
+  "updated": "2026-12-28T10:00:00-05:00",
   "sample": false,
   "signals": [
+    {
+      "time": "2026-12-28T10:00:00-05:00",
+      "ticker": "MRNA",
+      "direction": "Upside",
+      "timeframe": "Hourly",
+      "target": 236.47,
+      "by": "2026-12-28T11:00:00-05:00"
+    },
+    {
+      "time": "2026-12-28T10:00:00-05:00",
+      "ticker": "DLTR",
+      "direction": "Downside",
+      "timeframe": "Hourly",
+      "target": 152.54,
+      "by": "2026-12-28T11:00:00-05:00"
+    },
+    {
+      "time": "2026-12-28T10:00:00-05:00",
+      "ticker": "NFLX",
+      "direction": "Upside",
+      "timeframe": "Hourly",
+      "target": 64.33,
+      "by": "2026-12-28T11:00:00-05:00"
+    },
+    {
+      "time": "2026-12-28T10:00:00-05:00",
+      "ticker": "HSY",
+      "direction": "Downside",
+      "timeframe": "Hourly",
+      "target": 179.14,
+      "by": "2026-12-28T11:00:00-05:00"
+    },
+    {
+      "time": "2026-12-28T10:00:00-05:00",
+      "ticker": "SHOP",
+      "direction": "Upside",
+      "timeframe": "Hourly",
+      "target": 174.11,
+      "by": "2026-12-28T11:00:00-05:00"
+    },
+    {
+      "time": "2026-12-28T10:00:00-05:00",
+      "ticker": "TSLA",
+      "direction": "Upside",
+      "timeframe": "Hourly",
+      "target": 383.35,
+      "by": "2026-12-28T11:00:00-05:00"
+    },
+    {
+      "time": "2026-12-28T10:00:00-05:00",
+      "ticker": "ASML",
+      "direction": "Downside",
+      "timeframe": "Hourly",
+      "target": 1369.5,
+      "by": "2026-12-28T11:00:00-05:00"
+    },
+    {
+      "time": "2026-12-28T10:00:00-05:00",
+      "ticker": "SPCX",
+      "direction": "Upside",
+      "timeframe": "Hourly",
+      "target": 153.87,
+      "by": "2026-12-28T11:00:00-05:00"
+    },
+    {
+      "time": "2026-12-28T10:00:00-05:00",
+      "ticker": "CBOE",
+      "direction": "Downside",
+      "timeframe": "Hourly",
+      "target": 377.92,
+      "by": "2026-12-28T11:00:00-05:00"
+    },
+    {
+      "time": "2026-12-28T10:00:00-05:00",
+      "ticker": "APP",
+      "direction": "Upside",
+      "timeframe": "Hourly",
+      "target": 496.1,
+      "by": "2026-12-28T11:00:00-05:00"
+    },
     {
       "time": "2026-12-25T10:00:00-05:00",
       "ticker": "AON",
