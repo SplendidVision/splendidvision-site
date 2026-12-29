@@ -1,7 +1,23 @@
 {
-  "updated": "2026-12-29T11:00:00-05:00",
+  "updated": "2026-12-29T12:00:00-05:00",
   "sample": false,
   "signals": [
+    {
+      "time": "2026-12-29T12:00:00-05:00",
+      "ticker": "VLO",
+      "direction": "Downside",
+      "timeframe": "Hourly",
+      "target": 373.68,
+      "by": "2026-12-29T13:00:00-05:00"
+    },
+    {
+      "time": "2026-12-29T12:00:00-05:00",
+      "ticker": "PSX",
+      "direction": "Downside",
+      "timeframe": "Hourly",
+      "target": 259.56,
+      "by": "2026-12-29T13:00:00-05:00"
+    },
     {
       "time": "2026-12-29T11:00:00-05:00",
       "ticker": "SPCX",
@@ -345,14 +361,6 @@
       "timeframe": "Hourly",
       "target": 235.51,
       "by": "2026-12-22T16:00:00-05:00"
-    },
-    {
-      "time": "2026-12-22T11:00:00-05:00",
-      "ticker": "EXE",
-      "direction": "Downside",
-      "timeframe": "Hourly",
-      "target": 84.9,
-      "by": "2026-12-22T12:00:00-05:00"
     }
   ]
 }
