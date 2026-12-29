@@ -1,7 +1,23 @@
 {
-  "updated": "2026-12-28T16:00:00-05:00",
+  "updated": "2026-12-29T10:00:00-05:00",
   "sample": false,
   "signals": [
+    {
+      "time": "2026-12-29T10:00:00-05:00",
+      "ticker": "RDDT",
+      "direction": "Upside",
+      "timeframe": "Hourly",
+      "target": 109.91,
+      "by": "2026-12-29T11:00:00-05:00"
+    },
+    {
+      "time": "2026-12-29T10:00:00-05:00",
+      "ticker": "MELI",
+      "direction": "Upside",
+      "timeframe": "Hourly",
+      "target": 1503.11,
+      "by": "2026-12-29T11:00:00-05:00"
+    },
     {
       "time": "2026-12-28T10:00:00-05:00",
       "ticker": "MRNA",
@@ -321,14 +337,6 @@
       "timeframe": "Hourly",
       "target": 306.47,
       "by": "2026-12-22T11:00:00-05:00"
-    },
-    {
-      "time": "2026-12-21T16:00:00-05:00",
-      "ticker": "GM",
-      "direction": "Downside",
-      "timeframe": "Daily",
-      "target": 90.11,
-      "by": "2026-12-22T16:00:00-05:00"
     }
   ]
 }
