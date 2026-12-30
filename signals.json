@@ -1,7 +1,103 @@
 {
-  "updated": "2026-12-29T16:00:00-05:00",
+  "updated": "2026-12-30T10:00:00-05:00",
   "sample": false,
   "signals": [
+    {
+      "time": "2026-12-30T10:00:00-05:00",
+      "ticker": "DDOG",
+      "direction": "Downside",
+      "timeframe": "Hourly",
+      "target": 201.86,
+      "by": "2026-12-30T11:00:00-05:00"
+    },
+    {
+      "time": "2026-12-30T10:00:00-05:00",
+      "ticker": "PLTR",
+      "direction": "Downside",
+      "timeframe": "Hourly",
+      "target": 214.69,
+      "by": "2026-12-30T11:00:00-05:00"
+    },
+    {
+      "time": "2026-12-30T10:00:00-05:00",
+      "ticker": "ABT",
+      "direction": "Downside",
+      "timeframe": "Hourly",
+      "target": 111.53,
+      "by": "2026-12-30T11:00:00-05:00"
+    },
+    {
+      "time": "2026-12-30T10:00:00-05:00",
+      "ticker": "DAL",
+      "direction": "Downside",
+      "timeframe": "Hourly",
+      "target": 85.23,
+      "by": "2026-12-30T11:00:00-05:00"
+    },
+    {
+      "time": "2026-12-30T10:00:00-05:00",
+      "ticker": "TWLO",
+      "direction": "Downside",
+      "timeframe": "Hourly",
+      "target": 180.27,
+      "by": "2026-12-30T11:00:00-05:00"
+    },
+    {
+      "time": "2026-12-30T10:00:00-05:00",
+      "ticker": "NOW",
+      "direction": "Downside",
+      "timeframe": "Hourly",
+      "target": 81.9,
+      "by": "2026-12-30T11:00:00-05:00"
+    },
+    {
+      "time": "2026-12-30T10:00:00-05:00",
+      "ticker": "CRWD",
+      "direction": "Downside",
+      "timeframe": "Hourly",
+      "target": 277.68,
+      "by": "2026-12-30T11:00:00-05:00"
+    },
+    {
+      "time": "2026-12-30T10:00:00-05:00",
+      "ticker": "PANW",
+      "direction": "Downside",
+      "timeframe": "Hourly",
+      "target": 533.67,
+      "by": "2026-12-30T11:00:00-05:00"
+    },
+    {
+      "time": "2026-12-30T10:00:00-05:00",
+      "ticker": "UAL",
+      "direction": "Downside",
+      "timeframe": "Hourly",
+      "target": 112.16,
+      "by": "2026-12-30T11:00:00-05:00"
+    },
+    {
+      "time": "2026-12-30T10:00:00-05:00",
+      "ticker": "DELL",
+      "direction": "Downside",
+      "timeframe": "Hourly",
+      "target": 365.0,
+      "by": "2026-12-30T11:00:00-05:00"
+    },
+    {
+      "time": "2026-12-30T10:00:00-05:00",
+      "ticker": "APP",
+      "direction": "Downside",
+      "timeframe": "Hourly",
+      "target": 505.75,
+      "by": "2026-12-30T11:00:00-05:00"
+    },
+    {
+      "time": "2026-12-30T10:00:00-05:00",
+      "ticker": "MSCI",
+      "direction": "Downside",
+      "timeframe": "Hourly",
+      "target": 656.55,
+      "by": "2026-12-30T11:00:00-05:00"
+    },
     {
       "time": "2026-12-29T12:00:00-05:00",
       "ticker": "VLO",
