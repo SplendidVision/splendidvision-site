@@ -1,7 +1,47 @@
 {
-  "updated": "2026-12-30T10:00:00-05:00",
+  "updated": "2026-12-30T11:00:00-05:00",
   "sample": false,
   "signals": [
+    {
+      "time": "2026-12-30T11:00:00-05:00",
+      "ticker": "VST",
+      "direction": "Upside",
+      "timeframe": "Hourly",
+      "target": 144.5,
+      "by": "2026-12-30T12:00:00-05:00"
+    },
+    {
+      "time": "2026-12-30T11:00:00-05:00",
+      "ticker": "CAT",
+      "direction": "Upside",
+      "timeframe": "Hourly",
+      "target": 578.41,
+      "by": "2026-12-30T12:00:00-05:00"
+    },
+    {
+      "time": "2026-12-30T11:00:00-05:00",
+      "ticker": "LRCX",
+      "direction": "Upside",
+      "timeframe": "Hourly",
+      "target": 176.4,
+      "by": "2026-12-30T12:00:00-05:00"
+    },
+    {
+      "time": "2026-12-30T11:00:00-05:00",
+      "ticker": "GS",
+      "direction": "Upside",
+      "timeframe": "Hourly",
+      "target": 806.85,
+      "by": "2026-12-30T12:00:00-05:00"
+    },
+    {
+      "time": "2026-12-30T11:00:00-05:00",
+      "ticker": "AAPL",
+      "direction": "Upside",
+      "timeframe": "Hourly",
+      "target": 340.82,
+      "by": "2026-12-30T12:00:00-05:00"
+    },
     {
       "time": "2026-12-30T10:00:00-05:00",
       "ticker": "DDOG",
@@ -425,30 +465,6 @@
       "timeframe": "Hourly",
       "target": 784.88,
       "by": "2026-12-23T12:00:00-05:00"
-    },
-    {
-      "time": "2026-12-23T10:00:00-05:00",
-      "ticker": "MOS",
-      "direction": "Downside",
-      "timeframe": "Hourly",
-      "target": 22.83,
-      "by": "2026-12-23T11:00:00-05:00"
-    },
-    {
-      "time": "2026-12-23T10:00:00-05:00",
-      "ticker": "DIS",
-      "direction": "Downside",
-      "timeframe": "Hourly",
-      "target": 133.71,
-      "by": "2026-12-23T11:00:00-05:00"
-    },
-    {
-      "time": "2026-12-23T10:00:00-05:00",
-      "ticker": "LMT",
-      "direction": "Downside",
-      "timeframe": "Hourly",
-      "target": 620.6,
-      "by": "2026-12-23T11:00:00-05:00"
     }
   ]
 }
