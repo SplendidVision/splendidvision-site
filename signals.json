@@ -1,7 +1,15 @@
 {
-  "updated": "2026-12-31T13:00:00-05:00",
+  "updated": "2026-12-31T14:00:00-05:00",
   "sample": false,
   "signals": [
+    {
+      "time": "2026-12-31T14:00:00-05:00",
+      "ticker": "LYV",
+      "direction": "Upside",
+      "timeframe": "Hourly",
+      "target": 186.91,
+      "by": "2026-12-31T15:00:00-05:00"
+    },
     {
       "time": "2026-12-31T12:00:00-05:00",
       "ticker": "TRGP",
