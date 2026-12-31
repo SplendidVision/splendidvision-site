@@ -1,7 +1,71 @@
 {
-  "updated": "2026-12-30T16:00:00-05:00",
+  "updated": "2026-12-31T10:00:00-05:00",
   "sample": false,
   "signals": [
+    {
+      "time": "2026-12-31T10:00:00-05:00",
+      "ticker": "LII",
+      "direction": "Upside",
+      "timeframe": "Hourly",
+      "target": 334.11,
+      "by": "2026-12-31T11:00:00-05:00"
+    },
+    {
+      "time": "2026-12-31T10:00:00-05:00",
+      "ticker": "SBUX",
+      "direction": "Upside",
+      "timeframe": "Hourly",
+      "target": 106.07,
+      "by": "2026-12-31T11:00:00-05:00"
+    },
+    {
+      "time": "2026-12-31T10:00:00-05:00",
+      "ticker": "ANT",
+      "direction": "Upside",
+      "timeframe": "Hourly",
+      "target": 147.58,
+      "by": "2026-12-31T11:00:00-05:00"
+    },
+    {
+      "time": "2026-12-31T10:00:00-05:00",
+      "ticker": "MAS",
+      "direction": "Upside",
+      "timeframe": "Hourly",
+      "target": 75.14,
+      "by": "2026-12-31T11:00:00-05:00"
+    },
+    {
+      "time": "2026-12-31T10:00:00-05:00",
+      "ticker": "ALLE",
+      "direction": "Upside",
+      "timeframe": "Hourly",
+      "target": 180.51,
+      "by": "2026-12-31T11:00:00-05:00"
+    },
+    {
+      "time": "2026-12-31T10:00:00-05:00",
+      "ticker": "MAR",
+      "direction": "Upside",
+      "timeframe": "Hourly",
+      "target": 403.2,
+      "by": "2026-12-31T11:00:00-05:00"
+    },
+    {
+      "time": "2026-12-31T10:00:00-05:00",
+      "ticker": "HON",
+      "direction": "Upside",
+      "timeframe": "Hourly",
+      "target": 230.24,
+      "by": "2026-12-31T11:00:00-05:00"
+    },
+    {
+      "time": "2026-12-31T10:00:00-05:00",
+      "ticker": "TT",
+      "direction": "Upside",
+      "timeframe": "Hourly",
+      "target": 384.92,
+      "by": "2026-12-31T11:00:00-05:00"
+    },
     {
       "time": "2026-12-30T13:00:00-05:00",
       "ticker": "TMUS",
