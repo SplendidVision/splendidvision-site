@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01T10:00:00-05:00",
+  "updated": "2027-01-01T11:00:00-05:00",
   "sample": false,
   "signals": [
     {
@@ -433,38 +433,6 @@
       "timeframe": "Hourly",
       "target": 496.1,
       "by": "2026-12-28T11:00:00-05:00"
-    },
-    {
-      "time": "2026-12-25T10:00:00-05:00",
-      "ticker": "AON",
-      "direction": "Upside",
-      "timeframe": "Hourly",
-      "target": 309.29,
-      "by": "2026-12-25T11:00:00-05:00"
-    },
-    {
-      "time": "2026-12-25T10:00:00-05:00",
-      "ticker": "IEX",
-      "direction": "Upside",
-      "timeframe": "Hourly",
-      "target": 220.49,
-      "by": "2026-12-25T11:00:00-05:00"
-    },
-    {
-      "time": "2026-12-25T10:00:00-05:00",
-      "ticker": "KKR",
-      "direction": "Upside",
-      "timeframe": "Hourly",
-      "target": 89.61,
-      "by": "2026-12-25T11:00:00-05:00"
-    },
-    {
-      "time": "2026-12-25T10:00:00-05:00",
-      "ticker": "REG",
-      "direction": "Downside",
-      "timeframe": "Hourly",
-      "target": 74.22,
-      "by": "2026-12-25T11:00:00-05:00"
     }
   ]
 }
